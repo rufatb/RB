@@ -50,6 +50,17 @@
       print. From the record's side that reads as a missed run, as day-100
       intends.
     * Today one name (CNR.TO) failed the same check; 20 were recorded.
+* **The noon check** went at 12:00 ET (Gmail `1a22d668d60375d3`): SHORT ERO.TO
+  −1.63% since 09:45, XMA.TO +0.82%.
+* **The rescue's setup-test email: a second attempt, not passed**
+  (`ROUTINE_RESCUE.md`).
+  * Fired once at 12:02 ET with the email-only test as appended text; the
+    stored prompt and keys were untouched.
+  * Its session (`cse_01DF2UjcjwGLtbxZE7ZMfFZR`) ended in 58 s and cost $1.32.
+    It sent no test email, and no takeover announcement: the stand-down held.
+  * Why the appended test did not run cannot be seen from here.
+  * The backup is still not verified end to end. Do not fire it again with
+    appended text without knowing why this one did not run.
 
 ## Day156g — Part 4 names a position it can never score (2026-11-27 evening)
 

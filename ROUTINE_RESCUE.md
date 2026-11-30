@@ -1,6 +1,7 @@
 # The morning rescue — a fresh session, on its own machine (2026-11-11)
 
-**STATUS: LIVE CONFIGURATION VERIFIED; EMAIL TEST BLOCKED BY ACCOUNT LIMIT.**
+**STATUS: LIVE CONFIGURATION VERIFIED; EMAIL TEST NOT YET PASSED** (11-11: the
+account limit; 11-30: the appended test did not run).
 On 2026-11-11, the existing backup `trig_0149j21hvLZnN8zKTBV7NzaQ` was saved
 and reopened to verify: active weekdays at 08:56 ET, repository `rufatb/RB`,
 Gmail attached, Opus 5.5 pinned, and complete production instructions restored.
@@ -78,6 +79,22 @@ ignored by all five takeover guards. Start no research or publication in this
 test. Never call the backup end-to-end verified until its run and Gmail IDs
 are checked. The backup protects against the primary session stalling; it
 still shares Claude account usage limits.
+
+**A second attempt, 2026-11-30 12:02 ET: no test email.**
+* **What was done.** The backup was fired once (`fire_trigger`), with the
+  email-only test as appended text. Its stored prompt and keys were left
+  untouched.
+* **What happened.** Its session (`cse_01DF2UjcjwGLtbxZE7ZMfFZR`) ended in 58 s
+  and cost $1.32. It sent nothing:
+  * no test email;
+  * no takeover announcement either, correctly, since today's emails existed.
+    The stand-down path held again.
+* **Why the test did not run is not known.** A trigger-fired session's
+  transcript cannot be read from the owner's session.
+* **So:** the backup is still not verified end to end. The method above
+  remains: a temporary email-only prompt, then the production instructions
+  restored. Do not fire it again with appended text without knowing why this
+  one did not run.
 
 **Synced 2026-11-26 (owner).** Step E gained the owner's session's rules for the
 report's send: the Gmail-call marker (`gmail_delivery.py --calling`), a
