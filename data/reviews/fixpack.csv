@@ -185,3 +185,8 @@ session,period,kind,ticker,side,etf,invalid_at,entry,atr_pct,reach_atr,gate,reas
 2026-11-27,test,live,FM.TO,SHORT,XMA.TO,,26.63,8.1416,,dropped,no wrong-if,74,0,1,2026-11-27T16:22:29-05:00
 2026-11-27,test,round1,ATD.TO,LONG,XCD.TO,84.99,,,,,,109,0,1,2026-11-27T16:22:29-05:00
 2026-11-27,test,round1,CNQ.TO,LONG,XEG.TO,65.08,,,,,,-22,0,2,2026-11-27T16:22:29-05:00
+2026-11-30,test,final,BAM.TO,LONG,XFN.TO,75.16,,,,,,65,0,2,2026-11-30T16:23:01-05:00
+2026-11-30,test,final,ERO.TO,SHORT,XMA.TO,,,,,,,-28,0,1,2026-11-30T16:23:01-05:00
+2026-11-30,test,live,ERO.TO,SHORT,XMA.TO,,30.74,8.0884,,dropped,no wrong-if,-28,0,1,2026-11-30T16:23:01-05:00
+2026-11-30,test,round1,BAM.TO,LONG,XFN.TO,75.16,,,,,,65,0,2,2026-11-30T16:23:01-05:00
+2026-11-30,test,round1,ERO.TO,SHORT,XMA.TO,,,,,,,-28,0,1,2026-11-30T16:23:01-05:00
