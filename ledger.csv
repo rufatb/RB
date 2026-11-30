@@ -733,3 +733,12 @@ date,ticker,side,p_sided,confidence,p945,role,leg,weight,shares,spread_bps,r1,hi
 2026-11-26,SLF.TO,SHORT,0.572,dense,100.3500,board,,,,12.0,0.169,0
 2026-11-26,BCE.TO,SHORT,0.564,dense,31.5700,pair,primary,0.2161,342,3.2,-1.140,1
 2026-11-26,BNS.TO,SHORT,0.561,dense,119.9900,pair,extra,0.2828,118,4.2,0.183,0
+2026-11-30,CVE.TO,LONG,0.614,mid,39.8000,pair,extra,0.2278,286,7.5,,
+2026-11-30,ABX.TO,LONG,0.605,sparse,51.1600,board,,,,0.0,,
+2026-11-30,CNQ.TO,LONG,0.600,dense,66.8800,pair,primary,0.2706,202,1.5,,
+2026-11-30,AEM.TO,LONG,0.587,sparse,244.0750,board,,,,33.6,,
+2026-11-30,MFC.TO,SHORT,0.613,dense,60.8700,pair,extra,0.3246,267,6.6,,
+2026-11-30,AC.TO,SHORT,0.586,dense,21.7000,pair,primary,0.1746,402,18.4,,
+2026-11-30,SHOP.TO,SHORT,0.565,sparse,193.2000,board,,,,,,
+2026-11-30,BCE.TO,SHORT,0.565,mid,30.8750,board,,,,3.2,,
+2026-11-30,CP.TO,SHORT,0.562,dense,133.1300,board,,,,8.3,,
