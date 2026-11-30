@@ -6373,3 +6373,36 @@ Day-143's cache, downloaded again first (amendment 1); no model.
 * **So:** no tie-break by the setup and no pass-over of a Claude pick that
   follows one. Nothing live changes, and no prompt is re-worded.
 * **Counts:** 72 rejections through day-155c; 5 adoptions.
+
+## Day-156h: REJECTION #73 — the sector-fund hedge on the live record: underpowered; the swing holds, the money cannot be seen
+
+Council lab item 18, registered 11-27 (`PREREGISTER_day156_hedge_live.md`), run
+once on 11-30 by `hedge_live.py` (8988219, committed before it ran). Read
+`AUDIT_day156_hedge_live.md`; summary `data/hedge_live_day156.json`. The
+committed execution lab only, pinned at 150a72c.
+* **The question.** Under every one-sided Top 2 the hedge line prints the lab's
+  live running record ("made 0.23% a pick more … swung 21% less") beside
+  day-130 H2's replay failure. Does the live sentence hold, net of the hedge's
+  own leg?
+* **The population:** the line's own rows, 09-17 → 11-26, measured both ways:
+  181 positions over 44 sessions, as registered.
+* **UNDERPOWERED.**
+  * Net of the hedge's own leg (0.13% × |beta|): +0.105% a position, t = 0.73
+    (bar: ≥ −0.05% with t > −2). Gross +0.23%, t = 1.61.
+  * The swing ratio 1.27 (bootstrap 5th percentile 1.10): the hedged position
+    swung 21% less. Both halves hold (ratios 1.19 and 1.31; d +0.13% and
+    +0.08%).
+  * A planted 0.20% cost shows only at t = 1.38; the smallest detectable
+    effect is 0.41%.
+* **Beside it:**
+  * the Top 2's own 19 picks: 9% less swing, −0.10% net; on one-sided
+    mornings, the line's own occasion, 3 positions;
+  * hedged with a sector fund (155 positions): ratio 1.34, +0.14%; with XIU.TO
+    where no sector fund applies (26): ratio 0.93, −0.12% (t = −1.70). The
+    index did not damp the swing;
+  * longs and shorts alike; 50% of positions improved net.
+* **So:** nothing live changes. The swing half of the line's live sentence
+  holds; "made 0.23% a pick more" is a gross mean the record cannot tell from
+  zero. A wording correction goes to the owner as a proposal; the line stays as
+  it is until they say yes.
+* **Counts:** 73 rejections through day-156h; 5 adoptions.

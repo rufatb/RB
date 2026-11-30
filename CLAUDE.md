@@ -1,5 +1,56 @@
 # Working notes for this repo
 
+## Day156h — lab item 18: the hedge on the live record, UNDERPOWERED, rejection #73; 11-30's morning (2026-11-30)
+
+* **The result.** `hedge_live.py --run` (8988219, committed before it ran);
+  read `AUDIT_day156_hedge_live.md`, summary `data/hedge_live_day156.json`.
+  The lab as pinned at 150a72c: 0.7 s, no cost.
+  * 181 positions over 44 sessions, as registered.
+  * Net of the hedge's own leg (0.13% × |beta|): +0.105% a position, t = 0.73.
+    Gross +0.23%, t = 1.61.
+  * The swing ratio 1.27 (bootstrap 5th percentile 1.10): the hedged position
+    swung 21% less. Both halves hold (1.19 and 1.31).
+  * A planted 0.20% cost shows only at t = 1.38 (smallest detectable 0.41%), so
+    UNDERPOWERED as registered.
+  * Beside it:
+    * the Top 2's own 19 picks swung only 9% less;
+    * the line's own occasion, a one-sided Top 2, holds 3 positions;
+    * where the hedge was XIU.TO (no sector fund applies, 26 positions) the
+      swing did not fall (ratio 0.93).
+* **So:** nothing live changes.
+  * The swing half of the line's live sentence holds.
+  * "Made 0.23% a pick more" is a gross mean the record cannot tell from zero.
+  * A wording correction goes to the owner as a proposal; the line stays until
+    they say yes.
+* **A false start, with no look.** The first command called `/usr/bin/time`,
+  which is not installed here. Bash failed before Python started, and no
+  output existed; the run then happened once.
+* **Next lab step:** no free row is left again; the next slot proposes and
+  registers a new free item.
+* **11-30's morning was on time.** The machine restarted at 10:13 ET, with the
+  disk intact, when the lab's trigger fired.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a22cbf5e1eeae64` | SHORT ERO.TO, no long |
+  | Open check | 09:31 | `1a22cde4b396a501` | KEEP |
+  | Report | 09:48 | `1a22ceef3053fb27` | NEWS DESK PARTIAL |
+
+  * **The Top 2:** SHORT ERO.TO (Claude 0.53, 4 of 4 endorse). Claude's longs,
+    BAM.TO and CNQ.TO, followed runs.
+  * **The edition** (`355c7e3d46b1…`): PARTIAL, 2 verified reads across 6
+    candidates, featuring LONG NXE.TO (a Newsfile release).
+    * The received HTML VERIFIED; the audit exited 6 for the status alone.
+    * One primary email in Sent.
+    * The research arm: LONG CF.TO 0.65, SHORT ENB.TO 0.55.
+  * **The page carries "RECORD HAS A HOLE … 2026-11-27".**
+    * The 11-27 run did happen. Only 12 of its 21 baseline names passed
+      validation, most lacking the prior session's close.
+    * That is below the 80% floor, so it wrote no ledger row and no universe
+      print. From the record's side that reads as a missed run, as day-100
+      intends.
+    * Today one name (CNR.TO) failed the same check; 20 were recorded.
+
 ## Day156g — Part 4 names a position it can never score (2026-11-27 evening)
 
 * **The defect** (open in day-156e). Part 4 printed "Still holding: LONG TC.TO
@@ -125,6 +176,7 @@
     own commit at 15:33 ET on 11-27, before any return, and runs once with
     `--run` next weekday (11-30). Its population was counted on the pinned file
     with no return read: 181 positions over 44 sessions, as registered.
+  * It ran on 11-30: UNDERPOWERED, rejection #73 (day-156h).
 * **The page** printed Part 6's "**UNAVAILABLE**" raw. `report_page._inline`
   renders bold and links as `email_render._inline` does.
 * `tests/test_news_research_fallback.py`: 8 tests; 7 fail with the fix reverted.
@@ -4849,12 +4901,13 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **72 rejections through
-day-155c (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **73 rejections through
+day-156h (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
-desk's top two and its material calls, day-155b); 5 adoptions** (skipping the morning's widest-swinging names
+desk's top two and its material calls, day-155b; #73 the hedge line's live
+record, day-156h); 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On
 day-150 the owner added a quality floor to Claude's Top 2, also a decision. Almost every "obvious improvement" in this space has already been
