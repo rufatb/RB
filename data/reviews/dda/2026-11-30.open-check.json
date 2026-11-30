@@ -1,0 +1,23 @@
+{
+ "exported_at": "2026-11-30T09:31:02.624241-05:00",
+ "open_check": {
+  "prepared_at": "2026-11-30T09:31:02.001564-05:00",
+  "rows": [
+   {
+    "at": "09:30",
+    "atr_pct": 8.0884,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": 0.17457924339133535,
+    "price": 30.95,
+    "reach": null,
+    "side": "SHORT",
+    "ticker": "ERO.TO",
+    "verdict": "NOT CHECKED"
+   }
+  ],
+  "session": "2026-11-30"
+ },
+ "schema_version": 1,
+ "session": "2026-11-30"
+}
