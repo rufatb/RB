@@ -1,5 +1,46 @@
 # Working notes for this repo
 
+## Day157 — lab item 19 registered: a heavy-volume move against the sector; 12-01's morning (2026-12-01)
+
+* **Lab item 19 registered** (`PREREGISTER_day157_volume_relative.md`).
+  * **Why.** Claude's only pick on 11-30 (SHORT ERO.TO) and on 12-01 (SHORT
+    EMP-A.TO) rested on one reading: "heavy-volume relative weakness can
+    persist after the open".
+  * **The test.** Day-137 H1's population (|rel| ≥ 1%) cut to rvol ≥ 1.5,
+    following rel, 09:45 → close against the sector's median the next
+    session.
+    * Cached bars, 2024-01 → 2026-10-29: 7,580 setups over 698 sessions,
+      counted from prior-session data only.
+    * The ten-year daily panel and the point-in-time S&P 500 (market-relative:
+      no sector labels there) are beside it.
+  * **The bar** is item 17's at seed 157, with a planted 0.20%.
+    * FOLLOWS → a proposed tie-break among Claude's nominations.
+    * REVERSES → a proposed remove-only pass-over.
+    * Anything else is rejection #74.
+  * **Not blind:** the parent's overall lean (reversal, #53) is known. No volume
+    split was ever computed.
+  * `volume_relative.py --count` is committed with it (7 tests). The scoring
+    goes in its own commit before it runs, next weekday.
+* **12-01's morning was on time.**
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:58 | `1a231e6301aeca06` | SHORT EMP-A.TO, no long |
+  | Open check | 09:31 | `1a23204ad806d3f3` | KEEP |
+  | Report | 09:48 | `1a23214355006253` | NEWS DESK PARTIAL |
+
+  * **The Top 2:** SHORT EMP-A.TO (Claude 0.35, 4 of 4 endorse), standing on
+    the floor's endorsement leg. Claude's longs, HUT.TO and ATZ.TO, followed
+    runs.
+  * **The edition** (`739820623d7a…`): PARTIAL, 3 verified reads across 17
+    candidates, featuring LONG STN.TO (Stantec acquires Triton).
+    * The received HTML VERIFIED; the audit exited 6 for the status alone.
+    * One primary email in Sent.
+    * The research arm: LONG EFR.TO 0.70, LONG HMMC.TO 0.70, LONG CURA.TO
+      0.65, LONG LUN.TO 0.60.
+  * The 08:56 rescue never announced itself. The 09:38 watchdog and the 09:50
+    bridge found the report sent and did nothing.
+
 ## Day156h — lab item 18: the hedge on the live record, UNDERPOWERED, rejection #73; 11-30's morning (2026-11-30)
 
 * **The result.** `hedge_live.py --run` (8988219, committed before it ran);
