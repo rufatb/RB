@@ -19,8 +19,10 @@
     * Anything else is rejection #74.
   * **Not blind:** the parent's overall lean (reversal, #53) is known. No volume
     split was ever computed.
-  * `volume_relative.py --count` is committed with it (7 tests). The scoring
-    goes in its own commit before it runs, next weekday.
+  * `volume_relative.py --count` was committed with it (d177eae). The
+    scoring followed in its own commit (694519f, 11 tests), before any return
+    was computed. `--run` takes the one look next weekday and refuses a
+    second.
 * **12-01's morning was on time.**
 
   | Email | Sent (ET) | Gmail id | Note |
