@@ -1,0 +1,23 @@
+{
+ "exported_at": "2026-12-01T09:31:02.627458-05:00",
+ "open_check": {
+  "prepared_at": "2026-12-01T09:31:00.084851-05:00",
+  "rows": [
+   {
+    "at": "09:30",
+    "atr_pct": 2.3722,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": 0.3002490145226866,
+    "price": 48.79,
+    "reach": null,
+    "side": "SHORT",
+    "ticker": "EMP-A.TO",
+    "verdict": "NOT CHECKED"
+   }
+  ],
+  "session": "2026-12-01"
+ },
+ "schema_version": 1,
+ "session": "2026-12-01"
+}
