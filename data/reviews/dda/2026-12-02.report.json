@@ -1,0 +1,115 @@
+{
+ "exported_at": "2026-12-02T09:46:21.012933-05:00",
+ "report": {
+  "generated_at": "2026-12-02T09:46:16.289575-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 0,
+    "calls": [],
+    "candidates": 11,
+    "edition": "morning",
+    "edition_id": "25349143dd536a84d5da6dd833b5d8d694afcf8fca0aa7a64faa65643e4f26e2",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-02T06:01:00-05:00",
+      "material": true,
+      "reason": "Dividend increase of 6% signals financial strength and shareholder returns, likely to be viewed positively, while director appointment is neutral; overall news supports modest upward move.",
+      "session": "2026-12-02",
+      "side": "LONG",
+      "ticker": "BMO.TO",
+      "title": "BMO Appoints Jay Forbes to Board of Directors",
+      "url": "https://www.newswire.ca/news-releases/bmo-appoints-jay-forbes-to-board-of-directors-835651668.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-02T07:00:00-05:00",
+      "material": false,
+      "reason": "Completion of normal course issuer bid is routine and often seen as mixed; without details of price or impact, share price may drift lower after announcement as buying support diminishes.",
+      "session": "2026-12-02",
+      "side": "SHORT",
+      "ticker": "CHR.TO",
+      "title": "Chorus Aviation announces completion of normal course issuer bid",
+      "url": "https://www.newswire.ca/news-releases/chorus-aviation-announces-completion-of-normal-course-issuer-bid-888453144.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.65,
+      "first_at": "2026-12-02T06:58:00-05:00",
+      "material": true,
+      "reason": "Dividend increase and financial guidance are positive catalysts, while leadership changes are unlikely to offset the constructive outlook; expect continued strength.",
+      "session": "2026-12-02",
+      "side": "LONG",
+      "ticker": "ENB.TO",
+      "title": "Enbridge Announces Leadership Team Changes Effective January 1, 2027",
+      "url": "https://www.newswire.ca/news-releases/enbridge-announces-leadership-team-changes-effective-january-1-2027-847837622.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-02T06:30:00-05:00",
+      "material": false,
+      "reason": "Industry recognition as a leader may provide minor positive sentiment but lacks immediate financial impact; modest upside possible.",
+      "session": "2026-12-02",
+      "side": "LONG",
+      "ticker": "GIB-A.TO",
+      "title": "CGI named a Leader in the 2026 IDC MarketScape for Worldwide Cloud Professional Services in the AI Era",
+      "url": "https://www.newswire.ca/news-releases/cgi-named-a-leader-in-the-2026-idc-marketscape-for-worldwide-cloud-professional-services-in-the-ai-era-833203660.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-01T16:30:00-05:00",
+      "material": false,
+      "reason": "Quarterly dividend declaration is routine and expected, providing no new catalyst; share price likely to remain flat or slightly decline on lack of news.",
+      "session": "2026-12-02",
+      "side": "SHORT",
+      "ticker": "TOU.TO",
+      "title": "TOURMALINE DECLARES QUARTERLY DIVIDEND",
+      "url": "https://www.newswire.ca/news-releases/tourmaline-declares-quarterly-dividend-876173595.html"
+     }
+    ],
+    "sealed_at": "2026-12-02T09:31:46.482347-05:00",
+    "status": "UNAVAILABLE",
+    "window_end": "2026-12-02T09:30:00-05:00",
+    "window_start": "2026-12-01T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.53; council 4 of 4 endorse",
+      "confidence": 0.53,
+      "invalid_at": null,
+      "reason": "CA: CNR closed 184.55, near prev_high 184.62, at a 52-week high (range52_pos 1.0) on a +1.13 ATR move, rsi 64.9; a prior-day trend has not been shown to be fully priced by 09:46.",
+      "side": "LONG",
+      "ticker": "CNR.TO"
+     },
+     {
+      "agreement": "Claude 0.53; council 1 of 4 endorse",
+      "confidence": 0.53,
+      "invalid_at": null,
+      "reason": "CA: OTEX closed at its low 33.02 (prev_low 33.00), below vwap 33.23, on a -1.11 ATR move, rel_sector -4.6%, macd_hist negative; no news, so the weakness may persist after the open.",
+      "side": "SHORT",
+      "ticker": "OTEX.TO"
+     }
+    ],
+    "reason": "",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-02"
+ },
+ "schema_version": 1,
+ "session": "2026-12-02"
+}
