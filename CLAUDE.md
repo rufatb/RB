@@ -91,6 +91,18 @@
   * The Top 2: LONG CNR.TO (Claude 0.53, 4 of 4 endorse) and SHORT OTEX.TO
     (Claude 0.53, 1 of 4).
   * The report went at 09:50, not 09:48: pasting its HTML took two minutes.
+* **12-02's evening job** ran whole: record fc905cf (29 picks scored, the
+  wire's 58 releases, 31 tickers filled). The evening note went at 16:25 ET
+  (Gmail `1a238a666a875335`, HTML OK).
+  * **It listed BNS.TO as "Tonight or before the open".** Scotiabank had
+    reported before that morning's open. FMP had posted its revenue
+    (C$10.172B) but not its EPS, and `events_note.reporters` read only
+    `epsActual`.
+  * **Fixed** (`events_note.posted`): a report dated today counts as out once
+    FMP posts its EPS or its revenue. A test fails with the fix reverted; the
+    full suite passed: 3,547 tests.
+  * A report out before the open that FMP has posted nothing for still reads
+    as tonight's; the note already says to check the company's own notice.
 
 ## Day157 — lab item 19 registered: a heavy-volume move against the sector; 12-01's morning (2026-12-01)
 

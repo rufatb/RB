@@ -129,6 +129,19 @@ def test_reporters_are_the_lists_names_dated_in_the_window_or_due_tonight():
         ('2026-11-09', 'AAA.TO'), ('2026-11-11', 'CCC.TO')]
 
 
+def test_a_report_out_this_morning_with_only_its_revenue_posted_is_not_due_tonight():
+    # 2026-12-02: FMP posted Scotiabank's revenue (C$10.172B) before its EPS.
+    # The report was out before the open; the note listed it as due that night.
+    today, days = dt.date(2026, 12, 2), [dt.date(2026, 12, 3)]
+    cal = [{'symbol': 'BNS.TO', 'date': '2026-12-02', 'epsActual': None, 'revenueActual': 10172000000},
+           {'symbol': 'EQB.TO', 'date': '2026-12-02', 'epsActual': None, 'revenueActual': None},
+           {'symbol': 'BMO.TO', 'date': '2026-12-02', 'epsActual': 3.74, 'revenueActual': 9869822000},
+           {'symbol': 'RY.TO', 'date': '2026-12-03', 'epsActual': None, 'revenueActual': None}]
+    assert N.reporters(cal, {'BNS.TO', 'EQB.TO', 'BMO.TO', 'RY.TO'}, today, days) == [
+        ('2026-12-02', 'EQB.TO'), ('2026-12-03', 'RY.TO')]
+    assert N.posted({'revenueActual': 0.0}) and not N.posted({'epsActual': None, 'revenueActual': 'n/a'})
+
+
 def note(tmp_path, **kw):
     jumps = {'2026-08-05': (6.0, 9000.0), '2026-05-06': (-4.0, 9000.0), '2026-02-04': (3.0, 9000.0),
              '2025-11-05': (-2.0, 9000.0), '2025-08-06': (5.0, 9000.0), '2025-05-07': (1.0, 9000.0)}

@@ -234,16 +234,25 @@ def typical(moves):
     return (st.median(abs(x) for x in last) if len(last) >= MIN_REPORTS else None, last[-4:], len(last))
 
 
+def posted(r):
+    """Whether FMP has posted any result for a calendar row: its EPS or its
+    revenue. On 2026-12-02 FMP posted Scotiabank's revenue before its EPS, and
+    a report already out that morning read as due that night."""
+    return any(_num(r.get(k)) is not None for k in ('epsActual', 'revenueActual'))
+
+
 def reporters(calendar, names, today, days):
     """[(fmp date, ticker)] for the list's names FMP dates a report for on one
-    of the sessions, or today with no result posted yet (out after the close)."""
+    of the sessions, or today with no result posted yet (out after the close).
+    A report out before today's open that FMP has posted nothing for still
+    reads as tonight's: the note says to check the company's own notice."""
     want = {d.isoformat() for d in days}
     out = set()
     for r in calendar or []:
         if not isinstance(r, dict) or r.get('symbol') not in names:
             continue
         d = str(r.get('date') or '')[:10]
-        if d in want or (d == today.isoformat() and _num(r.get('epsActual')) is None):
+        if d in want or (d == today.isoformat() and not posted(r)):
             out.add((d, r['symbol']))
     return sorted(out)
 
