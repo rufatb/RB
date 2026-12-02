@@ -24,6 +24,16 @@ The News Desk timers read and record status without sending email.
 The existing interactive morning runner can use the final capture and edition
 without the timers. Persistent capture and timed alerts require the host.
 
+Issuer text (day-157, 2026-12-02): newswire.ca refuses its release pages to
+this host, so a CNW release is verified from FMP's copy of the same release:
+FMP's press row at the same address or, since FMP's copies sit on PR Newswire,
+with the same normalized title, published within five minutes, at least 300
+characters (`news_edition.fmp_issuer_text`). PR Newswire is an allowed
+publisher. A CNW release whose opening names no symbol takes the issuer's
+sitemap tags (`newswire.fill_tickers`). On 12-02 these would have verified
+BMO, Enbridge, CGI, Manulife and TELUS instead of nothing. A TSX-only issuer
+(no US listing, so no FMP copy) on CNW still cannot be verified from here.
+
 A verified quiet morning requires complete receipts from both configured
 source reads. The FMP receipt gives the checked and expected counts for the
 same-ISIN cross-listed universe. If FMP times out, returns unreadable rows, or

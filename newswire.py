@@ -275,6 +275,42 @@ def append(rows, root=None):
     return written
 
 
+def fill_tickers(fill, root=None, now=None):
+    """Day-157: a release archived from a feed whose opening named no TSX symbol
+    takes the issuer's tagged tickers from the sitemap (amendment 2's rule:
+    "its opening when read, else the first of the issuer's tags"). Before this,
+    the sitemap's tags reached only releases the sitemap alone held, so on
+    2026-12-02 Scotiabank's and BMO's results and TELUS's sale stayed without a
+    symbol and no desk asked about them.
+
+    `fill` maps url -> {'tickers': [...], 'stock_tickers': '...'}. Only a row
+    that names no symbol is changed: it takes those two fields, `tickers_from`
+    'tag' and `tickers_filled_at`. Each day file is rewritten whole and
+    atomically. Returns the number of rows filled."""
+    if not fill:
+        return 0
+    stamp_ = (now or dt.datetime.now(ET)).isoformat(timespec='seconds')
+    root = Path(root or ARCHIVE)
+    filled = 0
+    for f in (sorted(root.glob('*.jsonl')) if root.exists() else []):
+        lines, changed = f.read_text().splitlines(), False
+        for i, line in enumerate(lines):
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            add = fill.get(r.get('url'))
+            if add and not r.get('tickers'):
+                r.update(add, tickers_from='tag', tickers_filled_at=stamp_)
+                lines[i] = json.dumps(r, sort_keys=True)
+                changed = True
+                filled += 1
+        if changed:
+            tmp = f.with_name(f.name + '.tmp')
+            tmp.write_text('\n'.join(lines) + '\n')
+            os.replace(tmp, f)
+    return filled
+
+
 _INDEX = {}
 
 
@@ -501,7 +537,9 @@ def collect(since, *, today=None, root=None, fetch=None, max_pages=MAX_PAGES,
        opening, so its symbols are found as a list card's were.
     2. The news sitemap (`collect_sitemap`): every release of about the last
        72 hours, with its minute, title and the issuer's tagged tickers. A
-       release already archived from a feed keeps that row (the URL dedupes).
+       release already archived from a feed keeps that row (the URL dedupes);
+       if its opening named no TSX symbol, it takes the issuer's tags
+       (`fill_tickers`, day-157; counted in `tickers_filled`).
     3. The list walk (`collect_list`), only when the sitemap could not be read
        whole back to `since`. newswire.ca refuses it to this collector, and the
        walk asks for release pages, which it refuses too, so a normal run makes
@@ -525,6 +563,7 @@ def collect(since, *, today=None, root=None, fetch=None, max_pages=MAX_PAGES,
             out[name] = got
             out['archived'] += got['archived']
             out['with_tsx_symbol'] += got['with_tsx_symbol']
+            out['tickers_filled'] = out.get('tickers_filled', 0) + got.get('tickers_filled', 0)
             out['failed'] += got['failed']
             for k, v in got['failures'].items():
                 out['failures'][k] = out['failures'].get(k, 0) + v
@@ -771,8 +810,9 @@ def collect_sitemap(*, root=None, fetch=None, now=None, state_dir=None, pause=0.
         return out
     out['pages'] = len(pages)
     out['pages_advertised'] = len(advertised)
-    known = {r['url'] for r in read(root)}
-    rows, times = [], []
+    archived = {r['url']: r for r in read(root)}
+    known = set(archived)
+    rows, times, fill = [], [], {}
     for page in pages:
         if pause:
             time.sleep(POLITE_PAUSE)
@@ -796,6 +836,11 @@ def collect_sitemap(*, root=None, fetch=None, now=None, state_dir=None, pause=0.
                 out['failures'][key] = out['failures'].get(key, 0) + 1
                 continue
             if url in known:
+                prior = archived.get(url)
+                if prior is not None and not prior.get('tickers') and not NOT_ISSUER.match(title or ''):
+                    symbols = tagged_symbols(tickers)
+                    if symbols:              # day-157: the opening named none; the issuer tagged one
+                        fill[url] = {'tickers': symbols, 'stock_tickers': (tickers or '')[:400]}
                 continue
             try:
                 row = sitemap_row(url, at, title, tickers, keywords)
@@ -806,6 +851,7 @@ def collect_sitemap(*, root=None, fetch=None, now=None, state_dir=None, pause=0.
             rows.append(row)
     out['archived'] = append(rows, root)
     out['with_tsx_symbol'] = sum(1 for r in rows if r['tickers'])
+    out['tickers_filled'] = fill_tickers(fill, root, now)
     out['failed'] = sum(out['failures'].values())
     if times:
         out['oldest'] = min(times).isoformat()

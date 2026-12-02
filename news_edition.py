@@ -29,7 +29,10 @@ PRESS_LIMIT = 15
 MORNING_TITLE = 'Part 6 — The News Desk'
 ADDENDUM_TITLE = 'Late News Desk update'
 PUBLISHERS = {'newswire.ca', 'www.newswire.ca', 'globenewswire.com', 'www.globenewswire.com',
-              'businesswire.com', 'www.businesswire.com', 'newsfilecorp.com', 'www.newsfilecorp.com'}
+              'businesswire.com', 'www.businesswire.com', 'newsfilecorp.com', 'www.newsfilecorp.com',
+              # day-157: FMP's copies of Cision's releases sit on PR Newswire, newswire.ca's US arm
+              'prnewswire.com', 'www.prnewswire.com'}
+FMP_MATCH_WINDOW = dt.timedelta(minutes=5)
 
 
 def local_now():
@@ -188,33 +191,56 @@ def releases(root, start, end, *, archive=None, press_archive=None):
             for ticker, rows in groups.items()}
 
 
-def issuer_text(release, ticker, root, *, timeout, get=None):
-    """Accept same-release FMP text or a publisher body from the allowed wire."""
+def fmp_issuer_text(release, ticker, root, *, timeout, get=None):
+    """(text, source) from FMP's copy of this same release, or ValueError.
+
+    The same release is FMP's row at the same address, or (day-157) FMP's row
+    with the same normalized title: the issuer's own text, distributed by PR
+    Newswire where newswire.ca carries it. Either way it must be published
+    within five minutes of the release and carry at least 300 characters.
+    On 2026-12-02 no FMP row shared newswire.ca's address, so BMO's, Enbridge's,
+    TELUS's and CGI's releases were set aside as 'issuer body unavailable'
+    while FMP held their text."""
     import fmp_client
-    from urllib.parse import urlsplit
     from us_preopen import load_twins
     from diagnostics import safe_detail
 
     at = stamp(release['published_at'])
     twin = load_twins().get(ticker) or {}
     source_url = release['url']
+    title = normalized_title(release.get('title') or '')
     try:
         read = get or fmp_client.get
         rows = read('news/press-releases', key=fmp_client.load_key(root), timeout=timeout, retries=0,
-                    symbols=twin.get('us') or ticker, limit=15)
+                    symbols=twin.get('us') or ticker, limit=PRESS_LIMIT)
     except (OSError, ValueError):
         rows = []
     for row in rows if isinstance(rows, list) else []:
         if not isinstance(row, dict):
             continue
         try:
-            matched = canonical_url(row.get('url')) == source_url
+            same_url = canonical_url(row.get('url')) == source_url
         except (ValueError, TypeError):
-            matched = False
+            same_url = False
+        same_title = bool(title) and normalized_title(str(row.get('title') or '')) == title
         published = press_time(row.get('publishedDate'))
         text = ' '.join(str(row.get('text') or '').split())
-        if matched and published and abs(published - at) <= dt.timedelta(minutes=5) and len(text) >= MIN_BODY:
-            return safe_detail(text, desk.BODY_CHARS), 'Matched FMP issuer text'
+        if ((same_url or same_title) and at and published and abs(published - at) <= FMP_MATCH_WINDOW
+                and len(text) >= MIN_BODY):
+            return (safe_detail(text, desk.BODY_CHARS),
+                    'Matched FMP issuer text' if same_url else 'Matched FMP issuer text (same title)')
+    raise ValueError('FMP_TEXT_UNMATCHED')
+
+
+def issuer_text(release, ticker, root, *, timeout, get=None):
+    """Accept same-release FMP text or a publisher body from the allowed wire."""
+    from urllib.parse import urlsplit
+
+    try:
+        return fmp_issuer_text(release, ticker, root, timeout=timeout, get=get)
+    except ValueError:
+        pass
+    source_url = release['url']
     if urlsplit(source_url).hostname not in {'newswire.ca', 'www.newswire.ca'}:
         raise ValueError('ISSUER_BODY_UNAVAILABLE')
     import requests

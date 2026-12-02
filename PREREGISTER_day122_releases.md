@@ -158,3 +158,14 @@ release pages (from 11-04) to the collector.
   'opening' calls beside the whole.
 
 The full statement is amendment 2 of `PREREGISTER_day155b_newsdesk_confidence.md`.
+
+## Amendment (2026-12-02, before any session it covers): the tags as stated, and FMP's copy
+
+From the 2026-12-03 session:
+* A release a feed holds, whose opening names no symbol, takes the issuer's
+  tagged tickers from the sitemap, as the 11-26 amendment states.
+* When newswire.ca refuses a release's body, the FULL arm reads FMP's copy of
+  the same release: the same address or the same title, within five minutes,
+  at least 300 characters. Otherwise the title alone, as before.
+
+The full statement is amendment 3 of `PREREGISTER_day155b_newsdesk_confidence.md`.

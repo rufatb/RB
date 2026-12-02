@@ -200,3 +200,52 @@ that will have a highest score".
     it, as a description.
 * **Nothing is known of a 'tag' call's return:** none was recorded before
   11-27.
+
+## Amendment 3 (2026-12-02, before any session it covers): the tags as amendment 2 states them; FMP's copy of a refused release
+
+* **Why.** On 2026-12-02 Part 6's edition read UNAVAILABLE (0 verified reads
+  across 11 candidates: newswire.ca refuses release pages to this host), and
+  the research arm's 09:31 calls missed the morning's biggest releases.
+  * Scotiabank's and BMO's fourth-quarter results and TELUS's sale of a TELUS
+    Health business reached the archive from the RSS feeds with no symbol.
+    Their openings name none, and the sitemap's tags reached only releases the
+    sitemap alone held.
+  * Amendment 2's rule covers them ("the release's first symbol from its
+    opening when read, else the first of the issuer's tags"). The collector
+    fell short of it.
+  * Every body was refused, so the FULL arm read each release by its title
+    alone. Its BMO call (LONG 0.60) was made without BMO's results.
+* **From the 2026-12-03 session:**
+  1. **The symbol, as amendment 2 states it** (a correction of the collector,
+     `newswire.fill_tickers`).
+     * A release a feed holds, whose opening names no TSX symbol, takes the
+       issuer's tagged Toronto and Venture tickers from the sitemap
+       (`tickers_from` 'tag').
+     * A regulator's notice still takes none.
+     * A release whose opening named a symbol is never changed.
+  2. **FMP's copy of a refused release (new).** When newswire.ca refuses a
+     release's body, the FULL arm reads FMP's copy of the same release. The
+     day-139 pre-open arm, which asks the same question, does the same.
+     * The copy is FMP's press row for the issuer's US listing, at the same
+       address or with the same normalized title.
+     * It must be published within five minutes and carry at least 300
+       characters. This is the edition's own match
+       (`news_edition.fmp_issuer_text`).
+     * FMP holds copies only for the 81 names with a US listing. Any other
+       release still goes with its title only, as registered.
+     * The HEADLINE arm is unchanged.
+* **Measured before this amendment** (12-02's window, on a scratch copy of the
+  archive; no return was looked at):
+  * the sitemap filled 26 archived releases that had no symbol. Among them
+    were Scotiabank's results and its dividend notice, BMO's results, TELUS's
+    sale, and Manulife's and Bell's releases;
+  * FMP held the text of 8 of the 24 candidate releases: BMO 2, Enbridge 3,
+    CGI, Manulife and TELUS. It held none of Scotiabank's.
+* **The verdicts read every call, unchanged, and the bars are unchanged.**
+  * Each call keeps `tickers_from`.
+  * The FULL arm's text source is counted per staging (`bodies_from_fmp` in
+    the staged file), not per call.
+* **Nothing is known of a return under this amendment:** no call was recorded
+  under it before 12-03.
+* **The 12-02 rerun is not in the ledger.** It was asked at 09:58 ET with this
+  rule applied by hand, emailed to the owner, and labelled.

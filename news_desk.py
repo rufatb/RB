@@ -230,6 +230,33 @@ def body(url, cache, *, fetch=None):
     return text
 
 
+FMP_TIMEOUT = 6
+
+
+def _memo_fmp_get():
+    """fmp_client.get, asked once per (path, symbols) in one staging."""
+    cache = {}
+
+    def get(path, key=None, **params):
+        k = (path, params.get('symbols'))
+        if k not in cache:
+            import fmp_client
+            cache[k] = fmp_client.get(path, key, **params)
+        return cache[k]
+    return get
+
+
+def fmp_copy(release, ticker, state_dir, *, get=None):
+    """Amendment 3 of PREREGISTER_day155b (day-157): when newswire.ca refuses a
+    release's body, the FULL arm reads FMP's copy of the same release, matched
+    as the edition matches it (`news_edition.fmp_issuer_text`: same address or
+    same title, within five minutes, at least 300 characters). ValueError when
+    FMP holds no copy; the item then goes with its title only, as before."""
+    import news_edition
+    text, _ = news_edition.fmp_issuer_text(release, ticker, state_dir, timeout=FMP_TIMEOUT, get=get)
+    return text
+
+
 def items(evs, arm, texts):
     """The request items for one arm. `texts` maps url -> body (full arm only)."""
     out = []
@@ -339,13 +366,19 @@ def stage(state_dir, now=None, *, chart=daily_chart, archive=None, client=None,
         import prepare_deepseek
         prepare_deepseek.load_private_key(state_dir)
     evs, excluded = events(session, chart=chart, archive=archive, pending_ok=True)
-    texts, body_failed = {}, collections.Counter()
+    texts, body_failed, from_fmp = {}, collections.Counter(), 0
+    fmp_get = _memo_fmp_get()
     for e in evs:
         for r in e['releases']:
             try:
                 texts[r['url']] = body(r['url'], Path(state_dir) / 'news_bodies')
-            except Exception as exc:     # counted; the item goes with its title only
+            except Exception as exc:     # counted; FMP's copy of the release, else its title only
                 body_failed[type(exc).__name__] += 1
+                try:
+                    texts[r['url']] = fmp_copy(r, e['ticker'], state_dir, get=fmp_get)
+                    from_fmp += 1
+                except Exception:        # counted below as bodies_failed less bodies_from_fmp
+                    pass
     arms = {}
     for arm in ARMS:
         calls, problems, model = answer(evs, arm, texts, client=client)
@@ -373,7 +406,7 @@ def stage(state_dir, now=None, *, chart=daily_chart, archive=None, client=None,
         wire = {'error': type(exc).__name__}
     out = {'session': session.isoformat(), 'staged_at': now.isoformat(),
            'prompt_version': PROMPT_VERSION, 'events': len(evs), 'excluded': excluded,
-           'bodies_failed': dict(body_failed),
+           'bodies_failed': dict(body_failed), 'bodies_from_fmp': from_fmp,
            'problems': {a: arms[a]['problems'] for a in ARMS},
            'calls': [r for r in rows if r['arm'] == 'full'],
            'headline': {r['ticker']: r['side'] for r in rows if r['arm'] == 'headline'},
@@ -413,13 +446,19 @@ def stage_preopen(state_dir, now=None, *, chart=daily_chart, archive=None, clien
         import prepare_deepseek
         prepare_deepseek.load_private_key(state_dir)
     evs, excluded = events(session, chart=chart, archive=archive, pending_ok=True, until=now)
-    texts, body_failed = {}, collections.Counter()
+    texts, body_failed, from_fmp = {}, collections.Counter(), 0
+    fmp_get = _memo_fmp_get()
     for e in evs:
         for r in e['releases']:
             try:
                 texts[r['url']] = body(r['url'], Path(state_dir) / 'news_bodies')
-            except Exception as exc:     # counted; the item goes with its title only
+            except Exception as exc:     # counted; FMP's copy of the release, else its title only
                 body_failed[type(exc).__name__] += 1
+                try:
+                    texts[r['url']] = fmp_copy(r, e['ticker'], state_dir, get=fmp_get)
+                    from_fmp += 1
+                except Exception:
+                    pass
     calls, problems, model = answer(evs, 'full', texts, client=client)
     answered = clock()
     if answered.astimezone(ET).time() >= PREOPEN_CUTOFF:
@@ -444,6 +483,7 @@ def stage_preopen(state_dir, now=None, *, chart=daily_chart, archive=None, clien
     out = {'session': session.isoformat(), 'status': 'RECORDED', 'asked_from': now.isoformat(),
            'answered_at': answered.isoformat(), 'prompt_version': PREOPEN_VERSION,
            'events': len(evs), 'excluded': excluded, 'bodies_failed': dict(body_failed),
+           'bodies_from_fmp': from_fmp,
            'problems': problems, 'calls': rows, 'added': len(added)}
     Path(state_dir, PREOPEN_STAGED).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     return out
