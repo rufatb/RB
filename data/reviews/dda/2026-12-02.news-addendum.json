@@ -1,0 +1,59 @@
+{
+ "exported_at": "2026-12-02T10:13:35.099223-05:00",
+ "news_addendum": {
+  "answered": 5,
+  "calls": [
+   {
+    "answered_at": "2026-12-02T10:13:18.312427-05:00",
+    "arm": "full",
+    "asked_at": "2026-12-02T10:13:07.173061-05:00",
+    "confidence": 0.75,
+    "evidence_quote": "Reported earnings per share (EPS)2 of $3.40, an increase of 14% from $2.97; adjusted EPS1, 2 of $3.74, an increase of 14% from $3.28",
+    "first_at": "2026-12-02T06:00:00-05:00",
+    "invalid_at": null,
+    "invalidation": "Market had already priced in the beat and the stock sells off on profit-taking or concerns about CET1 ratio decline.",
+    "material": true,
+    "model": "deepseek-v4-pro",
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "BMO's Q4 and fiscal 2026 results beat expectations with strong EPS growth, improved credit quality, and a dividend hike, likely supporting continued positive momentum after the open.",
+    "session": "2026-12-02",
+    "side": "LONG",
+    "ticker": "BMO.TO",
+    "title": "BMO Financial Group Reports Fourth Quarter and Fiscal 2026 Results",
+    "url": "https://www.newswire.ca/news-releases/bmo-financial-group-reports-fourth-quarter-and-fiscal-2026-results-830278666.html"
+   },
+   {
+    "answered_at": "2026-12-02T10:13:23.758159-05:00",
+    "arm": "full",
+    "asked_at": "2026-12-02T10:13:18.312463-05:00",
+    "confidence": 0.7,
+    "evidence_quote": "net proceeds to be used exclusively for balance sheet deleveraging",
+    "first_at": "2026-12-02T06:45:00-05:00",
+    "invalid_at": null,
+    "invalidation": "If investors perceive the divested business as a high-growth segment and react negatively to the loss of future earnings, the stock could decline.",
+    "material": true,
+    "model": "deepseek-v4-pro",
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "The sale of TELUS Health's Retirement and Benefits Solutions business for approximately C$725 million with proceeds used to reduce debt is a strategic divestiture that strengthens the balance sheet and sharpens focus on core telecom, which ",
+    "session": "2026-12-02",
+    "side": "LONG",
+    "ticker": "T.TO",
+    "title": "TELUS announces agreement to sell TELUS Health's Retirement and Benefits Solutions business to Birch Hill",
+    "url": "https://www.newswire.ca/news-releases/telus-announces-agreement-to-sell-telus-health-s-retirement-and-benefits-solutions-business-to-birch-hill-825598290.html"
+   }
+  ],
+  "candidates": 18,
+  "edition": "addendum",
+  "edition_id": "50f716a0acb8841ef6ff954de06976ce0294cc0db24625eb85a16928b0686d8b",
+  "edition_version": "news-desk-edition-v1",
+  "parent_edition_id": "25349143dd536a84d5da6dd833b5d8d694afcf8fca0aa7a64faa65643e4f26e2",
+  "prompt_version": "news-desk-edition-v1",
+  "reason": "issuer body unavailable",
+  "sealed_at": "2026-12-02T10:13:23.758571-05:00",
+  "status": "LATE",
+  "window_end": "2026-12-02T09:30:00-05:00",
+  "window_start": "2026-12-01T16:00:00-05:00"
+ },
+ "schema_version": 1,
+ "session": "2026-12-02"
+}
