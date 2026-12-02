@@ -1,5 +1,97 @@
 # Working notes for this repo
 
+## Day157b — the news desk read UNAVAILABLE again: a rerun, a resend, a verified addendum, and the cause fixed; lab item 19, rejection #74; 12-02's morning (2026-12-02)
+
+* **The owner, after the 09:50 report:** "The news desk gave both UNAVAILABLE
+  again What the fuck? … give me the news desk picks now rerun anything you
+  need to rerun", then "Resend the email and make sure this unavailable error
+  never happens again".
+* **Three causes, all found on 12-02's own data.**
+  1. **Untagged releases.** Scotiabank's and BMO's Q4 results and TELUS's sale
+     were archived from the RSS feeds with no ticker: their openings name no
+     TSX symbol. The sitemap's tags reached only releases the sitemap alone
+     held, although amendment 2's rule is "its opening when read, else the
+     first of the issuer's tags".
+     * No desk asked about BNS or T.TO. The 09:31 BMO call (LONG 0.60) was
+       made without BMO's results.
+  2. **The edition's FMP match was address-only.** FMP's copies of Cision
+     releases sit on prnewswire.com, never at newswire.ca's address. Every one
+     of the 11 candidates fell through to newswire.ca, which answered 403.
+  3. **prnewswire.com was not an allowed publisher,** so FMP's own rows for
+     BMO's results and TELUS's sale were never candidates.
+* **What the owner got, in order (all 12-02):**
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | News desk rerun | 10:00 | `1a2374556de4f4f8` | day-122's question, outside the ledger |
+  | Corrected resend of the report | 10:05 | `1a2374a17fbc32f8` | Part 6 = the rerun; subject avoids "RB Daily Report — <date>" |
+  | Late News Desk update (addendum) | 10:14 | `1a23751dac2ae47c` | in the report's thread; the edition's own path |
+
+  * **The rerun** (09:58, DeepSeek, day-122 prompt). It took symbols from the
+    sitemap tags and gave the model FMP's text, plus FMP's results against
+    consensus, labelled, for the banks. Material calls:
+    * LONG BMO.TO 0.75;
+    * SHORT BNS.TO 0.75 (revenue C$10.17B against C$10.31B; EPS not posted;
+      it opened −3.2%);
+    * LONG ENB.TO 0.70, LONG T.TO 0.65;
+    * LONG CSH-UN.TO 0.60, LONG GFR.TO 0.60, LONG H.TO 0.55.
+  * **The addendum** (`news_edition.py final-capture`, `addendum`,
+    `dda_desk.py --export news-addendum --publish` (c1fb19c),
+    `claim-addendum`, a reply in the thread). Edition `50f716a0acb8…`, LATE,
+    5 verified reads across 18 candidates:
+    * LONG BMO.TO 0.75 and LONG T.TO 0.70 (both featured, quoting the
+      issuer);
+    * LONG ENB.TO 0.60;
+    * routine: GIB-A.TO 0.60, MFC.TO 0.50.
+  * The morning edition (`25349143dd53…`, UNAVAILABLE) and the ledger's 09:31
+    calls stand as recorded.
+* **The fix** (42f2851; amendment 3 of
+  `PREREGISTER_day155b_newsdesk_confidence.md`, before 12-03).
+  * `newswire.fill_tickers`: a feed's release whose opening named no symbol
+    takes the issuer's sitemap tags, in place (`tickers_from` 'tag',
+    `tickers_filled_at`). A row with a symbol is never changed.
+  * `news_edition.fmp_issuer_text`: FMP's copy at the same address, or with
+    the same normalized title, within five minutes and 300 characters or
+    more. PR Newswire is an allowed publisher.
+  * `news_desk.fmp_copy`: the FULL and pre-open arms read that copy when
+    newswire.ca refuses the body; the staged files count `bodies_from_fmp`.
+  * **Measured on 12-02's real data** (scratch archive): 26 rows filled, and 8
+    of 24 candidate releases gained the issuer's text (BMO 2, Enbridge 3, CGI,
+    Manulife, TELUS).
+  * `tests/test_news_desk_day157.py`: 11 tests, all failing with the fix
+    reverted. The 127 tests of the news desk, wire, edition, export and lab files pass; the full suite's result is below.
+* **It can still read UNAVAILABLE:** on a morning when every liquid release is
+  a CNW release from a company with no US listing, so no FMP copy. Over the 16
+  sessions since FMP's press archive began, 14 had at least one release with
+  an FMP copy (before the tag fill).
+  * The full cure is a CNW full-text source: a licensed Cision feed, or the
+    Azure worker's read (`cnw_body_probe.py`). That is the owner's call.
+* **Lab item 19: NULL, rejection #74** (`AUDIT_day157_volume_relative.md`;
+  `volume_relative.py --run`, scoring 694519f; `data/volume_relative_day157.json`).
+  * Following a heavy-volume move against the sector, 09:45 → close against
+    the sector's median: −0.087% a setup over 7,487 setups, t = −2.88. The
+    blocks were +0.00/−0.20/−0.01/−0.15%, and the placebo put it below every
+    draw.
+  * It leans toward reversal but misses REVERSES (t ≤ −3 and four negative
+    blocks).
+  * Powered: a planted 0.20% shows at t = 6.58.
+  * The heavier the volume, the more it reversed. Nothing live changes.
+* **⚠ OpenRouter is out of credit:** $1.11 left of $40.
+  * Claude's desk answered at 08:55, then the ballot and the web scout got
+    HTTP 402. The ballot was the session's fallback, sealed 09:01.
+  * Tell the owner every morning until topped up.
+* **12-02's morning:**
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 09:02 | `1a23710608a43f5c` | LONG CNR.TO, SHORT OTEX.TO |
+  | Open check | 09:31 | `1a2372af8aff34ea` | KEEP both |
+  | Report | 09:50 | `1a2373c1d27aa68c` | NEWS DESK UNAVAILABLE |
+
+  * The Top 2: LONG CNR.TO (Claude 0.53, 4 of 4 endorse) and SHORT OTEX.TO
+    (Claude 0.53, 1 of 4).
+  * The report went at 09:50, not 09:48: pasting its HTML took two minutes.
+
 ## Day157 — lab item 19 registered: a heavy-volume move against the sector; 12-01's morning (2026-12-01)
 
 * **Lab item 19 registered** (`PREREGISTER_day157_volume_relative.md`).
@@ -4955,13 +5047,14 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **73 rejections through
-day-156h (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **74 rejections through
+day-157 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
 desk's top two and its material calls, day-155b; #73 the hedge line's live
-record, day-156h); 5 adoptions** (skipping the morning's widest-swinging names
+record, day-156h; #74 a heavy-volume move against the sector, day-157);
+5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On
 day-150 the owner added a quality floor to Claude's Top 2, also a decision. Almost every "obvious improvement" in this space has already been

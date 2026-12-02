@@ -6406,3 +6406,39 @@ committed execution lab only, pinned at 150a72c.
   zero. A wording correction goes to the owner as a proposal; the line stays as
   it is until they say yes.
 * **Counts:** 73 rejections through day-156h; 5 adoptions.
+
+## Day-157: REJECTION #74 — a heavy-volume move against the sector, Claude's recurring short thesis: null, and it leans toward reversal
+
+Council lab item 19, registered 12-01 (`PREREGISTER_day157_volume_relative.md`),
+run once on 12-02 by `volume_relative.py --run` (scoring 694519f, committed
+before any return). Read `AUDIT_day157_volume_relative.md`; summary
+`data/volume_relative_day157.json`. Cached bars only, plus FMP daily bars for
+the live count.
+* **The question.** Claude's only picks on 11-30 (SHORT ERO.TO) and 12-01
+  (SHORT EMP-A.TO) rested on "heavy-volume relative weakness can persist after
+  the open". Does a move of 1% or more against the sector on 1.5 times normal
+  volume carry into the next session after 09:45?
+* **The population:** day-137 H1's (|rel| ≥ 1%) cut to rvol ≥ 1.5, the 150
+  names, 2024-01 → 2026-10-29: 7,580 setups over 698 sessions, as registered;
+  7,487 scored.
+* **NULL, powered.**
+  * Following the move, 09:45 → close against the sector's median: −0.087% a
+    setup, t = −2.88, 47% right.
+  * The blocks were +0.00, −0.20, −0.01 and −0.15%. The placebo put it below
+    every draw.
+  * REVERSES missed on t (−2.88, not −3) and on the first block. FOLLOWS
+    missed on every leg.
+  * A planted 0.20% shows at t = 6.58; the smallest detectable effect is
+    0.085%.
+* **Beside it:**
+  * the ten-year panel −0.04% (t = −1.64); the point-in-time S&P 500 −0.04%
+    (t = −2.09), where the longs reversed (−0.09%, t = −3.99);
+  * the heavier the volume, the more it reversed: rvol under 1 −0.02%, 1–1.5
+    −0.06%, 1.5–2 −0.08%, 2 and over −0.09%;
+  * 2025 and 2026 leaned hardest (−0.12% and −0.14%);
+  * Claude's 40 live nominations on the setup made +0.22% (22 right): an
+    anecdote, leaning the other way.
+* **So:** nothing live changes. Claude's thesis is not supported; on history
+  it leans the wrong way, short of the bar. The reversal lean matches #53 and
+  #67 and is not a finding.
+* **Counts:** 74 rejections through day-157; 5 adoptions.
