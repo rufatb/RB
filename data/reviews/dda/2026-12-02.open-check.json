@@ -1,0 +1,35 @@
+{
+ "exported_at": "2026-12-02T09:31:04.821213-05:00",
+ "open_check": {
+  "prepared_at": "2026-12-02T09:31:03.919329-05:00",
+  "rows": [
+   {
+    "at": "09:31",
+    "atr_pct": 1.5713,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": -0.24489466792321998,
+    "price": 184.08,
+    "reach": null,
+    "side": "LONG",
+    "ticker": "CNR.TO",
+    "verdict": "NOT CHECKED"
+   },
+   {
+    "at": "09:30",
+    "atr_pct": 3.0501,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": -0.0794326112690539,
+    "price": 33.23,
+    "reach": null,
+    "side": "SHORT",
+    "ticker": "OTEX.TO",
+    "verdict": "NOT CHECKED"
+   }
+  ],
+  "session": "2026-12-02"
+ },
+ "schema_version": 1,
+ "session": "2026-12-02"
+}
