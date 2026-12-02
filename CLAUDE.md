@@ -59,7 +59,7 @@
     of 24 candidate releases gained the issuer's text (BMO 2, Enbridge 3, CGI,
     Manulife, TELUS).
   * `tests/test_news_desk_day157.py`: 11 tests, all failing with the fix
-    reverted. The 127 tests of the news desk, wire, edition, export and lab files pass; the full suite's result is below.
+    reverted. The full suite passed: 3,546 tests.
 * **It can still read UNAVAILABLE:** on a morning when every liquid release is
   a CNW release from a company with no US listing, so no FMP copy. Over the 16
   sessions since FMP's press archive began, 14 had at least one release with
