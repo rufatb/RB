@@ -1,0 +1,245 @@
+{
+ "exported_at": "2026-12-03T09:46:21.164438-05:00",
+ "report": {
+  "generated_at": "2026-12-03T09:46:15.820111-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 4,
+    "calls": [
+     {
+      "answered_at": "2026-12-03T09:32:01.169221-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-03T09:31:50.819708-05:00",
+      "confidence": 0.7,
+      "evidence_quote": "$12 billion in share repurchases planned at $1 billion per month",
+      "first_at": "2026-12-02T17:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If share buyback was already widely expected or oil prices fall sharply, stock may not rally.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "2027 guidance includes $12B share repurchases at $1B/month, a massive return of capital; production near record levels; strongly positive for shareholders.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "SU.TO",
+      "title": "Suncor Energy announces 2027 guidance including $12 billion of share repurchases",
+      "url": "https://www.newsfilecorp.com/release/326936/Suncor-Energy-announces-2027-guidance-including-12-billion-of-share-repurchases"
+     },
+     {
+      "answered_at": "2026-12-03T09:32:01.169221-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-03T09:31:50.819708-05:00",
+      "confidence": 0.65,
+      "evidence_quote": "Net income of $61.5 million, a decrease of 19.6% compared to last year, primarily due to tariffs; Normalized EBITDA [1] of $252.5 million, a decrease of 22.5%",
+      "first_at": "2026-12-03T06:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If market already expected weak results and guidance, stock could rebound.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Net income down 19.6% and normalized EBITDA down 22.5% due to tariffs; full-year guidance revised to ~$9.6B revenue and ~$4.25 EPS, implying lower expectations; negative surprise likely pressures stock.",
+      "session": "2026-12-03",
+      "side": "SHORT",
+      "ticker": "DOO.TO",
+      "title": "BRP PRESENTS ITS THIRD QUARTER RESULTS FOR FISCAL YEAR 2027",
+      "url": "https://www.newswire.ca/news-releases/brp-presents-its-third-quarter-results-for-fiscal-year-2027-824133379.html"
+     }
+    ],
+    "candidates": 24,
+    "edition": "morning",
+    "edition_id": "d37a5f535b0c3b7a2390d32dc98f5269d47ac0862f7401dc6729d87271689293",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, liquidity unavailable",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-03T08:00:00-05:00",
+      "material": true,
+      "reason": "Exclusive licensing agreement for YUVEZZI in Canada represents a new product opportunity, likely positive for Apotex.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "APTX.TO",
+      "title": "Apotex announces exclusive licensing agreement with Tenpoint Therapeutics for YUVEZZI™ in Canada",
+      "url": "https://www.newswire.ca/news-releases/apotex-announces-exclusive-licensing-agreement-with-tenpoint-therapeutics-for-yuvezzi-tm-in-canada-885002476.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-02T17:00:00-05:00",
+      "material": true,
+      "reason": "AT1 capital notes issue increases leverage and may dilute existing shareholders' claims, negative for equity.",
+      "session": "2026-12-03",
+      "side": "SHORT",
+      "ticker": "BMO.TO",
+      "title": "Bank of Montreal Announces AT1 Limited Recourse Capital Notes Issue",
+      "url": "https://www.newswire.ca/news-releases/bank-of-montreal-announces-at1-limited-recourse-capital-notes-issue-883718001.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.7,
+      "first_at": "2026-12-03T05:25:00-05:00",
+      "material": true,
+      "reason": "Fourth quarter results and dividend increase signal financial strength and shareholder returns, likely positive.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "CM.TO",
+      "title": "CIBC Increases Dividends for the Quarter Ending January 31, 2027",
+      "url": "https://www.newswire.ca/news-releases/cibc-increases-dividends-for-the-quarter-ending-january-31-2027-858715649.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-03T08:30:00-05:00",
+      "material": true,
+      "reason": "Record November grain volumes demonstrate operational strength and revenue growth potential.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "CP.TO",
+      "title": "CPKC sets new November grain records",
+      "url": "https://www.newswire.ca/news-releases/cpkc-sets-new-november-grain-records-870486425.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-02T17:01:00-05:00",
+      "material": false,
+      "reason": "Being named a top employer is positive for reputation but not material to financials.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "EFN.TO",
+      "title": "Element named one of Greater Toronto's Top Employers for 2027",
+      "url": "https://www.newswire.ca/news-releases/element-named-one-of-greater-toronto-s-top-employers-for-2027-804891950.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.7,
+      "first_at": "2026-12-02T17:05:00-05:00",
+      "material": true,
+      "reason": "Record revenues with a full quarter from PC Financial and dividend increase indicate strong performance.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "EQB.TO",
+      "title": "EQB reports fourth quarter and fiscal 2026 results with record revenues including a full quarter contribution from PC Financial, and announces dividend increase",
+      "url": "https://www.newswire.ca/news-releases/eqb-reports-fourth-quarter-and-fiscal-2026-results-with-record-revenues-including-a-full-quarter-contribution-from-pc-financial-and-announces-dividend-increase-836985477.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-03T08:25:00-05:00",
+      "material": false,
+      "reason": "The article highlights positive sentiment for gold miners, but it's a market commentary, not company-specific news.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "EQX.TO",
+      "title": "Gold Miners ETF Climbs 16% in Under Two Weeks as Precious Metals Rebound",
+      "url": "https://www.newswire.ca/news-releases/gold-miners-etf-climbs-16-in-under-two-weeks-as-precious-metals-rebound-861471983.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-03T08:51:00-05:00",
+      "material": false,
+      "reason": "The article discusses broader industry AI lease trends, not specific company news for Hut 8.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "HUT.TO",
+      "title": "Two AI Leases Worth $35 Billion Show How Far Bitcoin Miners Have Moved",
+      "url": "https://www.newswire.ca/news-releases/two-ai-leases-worth-35-billion-show-how-far-bitcoin-miners-have-moved-886674697.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-02T21:30:00-05:00",
+      "material": true,
+      "reason": "Sanctioning Vicuña Stage 1 with BHP is a major project advancement, positive for future production.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "LUN.TO",
+      "title": "Lundin Mining and BHP Sanction Vicuña Stage 1, Construction Activities to Ramp Up in the First Quarter of 2027",
+      "url": "https://www.newswire.ca/news-releases/lundin-mining-and-bhp-sanction-vicuna-stage-1-construction-activities-to-ramp-up-in-the-first-quarter-of-2027-875780157.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-03T08:00:00-05:00",
+      "material": false,
+      "reason": "Partnership for funeral planning is a minor service enhancement, not material to earnings.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "MFC.TO",
+      "title": "Manulife Canada partners with Everest Funeral Concierge to help families navigate funeral planning",
+      "url": "https://www.newswire.ca/news-releases/manulife-canada-partners-with-everest-funeral-concierge-to-help-families-navigate-funeral-planning-862151997.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.7,
+      "first_at": "2026-12-03T06:00:00-05:00",
+      "material": true,
+      "reason": "Fourth quarter results and dividend declaration suggest solid performance, likely positive for the stock.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "RY.TO",
+      "title": "Royal Bank of Canada declares dividends",
+      "url": "https://www.newswire.ca/news-releases/royal-bank-of-canada-declares-dividends-803639588.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-03T06:30:00-05:00",
+      "material": true,
+      "reason": "Quarterly results declaration can move shares; no details provided, but dividend announcement is routine, so side based on results release.",
+      "session": "2026-12-03",
+      "side": "LONG",
+      "ticker": "TD.TO",
+      "title": "TD BANK GROUP DECLARES DIVIDENDS",
+      "url": "https://www.newswire.ca/news-releases/td-bank-group-declares-dividends-825679463.html"
+     }
+    ],
+    "sealed_at": "2026-12-03T09:32:01.169429-05:00",
+    "status": "PARTIAL",
+    "window_end": "2026-12-03T09:30:00-05:00",
+    "window_start": "2026-12-02T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.50; council 4 of 4 endorse",
+      "confidence": 0.5,
+      "invalid_at": null,
+      "reason": "CA: range52_pos 1.0, rvol 1.71, macd_hist +0.37 and close at prev_high 78.69 above vwap 78.04; trend persistence is not a gap effect priced at the open.",
+      "side": "LONG",
+      "ticker": "BAM.TO"
+     },
+     {
+      "agreement": "Claude 0.50; council 0 of 4 endorse, 3 object",
+      "confidence": 0.5,
+      "invalid_at": 69.17,
+      "reason": "CA: WTI -2.09% premarket and VIX +13.3%; CNQ already lagged its sector (rel -0.33) and sits below sma50 (-3.1%). The open may not fully price a producer drift lower.",
+      "side": "SHORT",
+      "ticker": "CNQ.TO"
+     }
+    ],
+    "reason": "",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-03"
+ },
+ "schema_version": 1,
+ "session": "2026-12-03"
+}
