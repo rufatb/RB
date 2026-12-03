@@ -1,5 +1,51 @@
 # Working notes for this repo
 
+## Day158 — lab item 20 registered: a close at the 52-week extreme; 12-03's morning (2026-12-03)
+
+* **Lab item 20 registered** (`PREREGISTER_day158_range52.md`).
+  * **Why.** Claude's longs on 12-02 (CNR.TO, CP.TO) and 12-03 (BAM.TO), each
+    at `range52_pos` 1.0, rested on one reading: a close at the 52-week high
+    carries on after the open. Its shorts GIL.TO (0.04) and IVN.TO (0.025)
+    read the mirror.
+  * **The test.** pos ≥ 0.95 LONG and pos ≤ 0.05 SHORT, with the brief's own
+    arithmetic (`daily_technicals.context`: 252 closes ending at d−1). The
+    outcome is 09:45 → close against XIU the next session.
+    * Cached bars, 2024-01 → 2026-10-29: 25,466 setups on all 711 sessions,
+      counted from prior-session closes only. **89% are LONG.**
+    * The ten-year daily panel (77,727) and the point-in-time S&P 500
+      (267,283 on 655 names) are beside it.
+  * **The bar** is item 19's at seed 158, with a planted 0.20%, plus both
+    legs' means of the verdict's sign: a survivor drift (day-138) lifts the
+    LONG leg and sinks the SHORT one, so it cannot make both agree.
+    * FOLLOWS → a proposed tie-break among Claude's nominations.
+    * REVERSES → a proposed remove-only pass-over.
+    * Anything else is rejection #75.
+  * **Not blind:** day-85/86 H5 (#39, US, 5 and 20 sessions, leaned toward
+    reversal) and day-117's field scan (the position ranks nothing) are known.
+    No split by the 52-week extreme was ever computed.
+  * `range52_extreme.py --count` was committed with it (4 tests). The scoring
+    follows in its own commit before the one look, next weekday.
+* **12-03's morning was on time.** The machine restarted at 08:13 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:58 | `1a23c32ed488b56d` | LONG BAM.TO, SHORT CNQ.TO |
+  | Open check | 09:31 | `1a23c516aa82783e` | KEEP both |
+  | Report | 09:48 | `1a23c613c800dc25` | NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG BAM.TO (Claude 0.50, 4 of 4 endorse) and SHORT CNQ.TO
+    (Claude 0.50, 0 of 4 endorse, 3 object; it stands on the floor's
+    confidence leg). Claude's first long, TRP.TO, followed a six-session run.
+  * **The edition** (`d37a5f535b0c…`): PARTIAL, 4 verified reads across 24
+    candidates, featuring LONG SU.TO and SHORT DOO.TO.
+    * The received HTML VERIFIED; the audit exited 6 for the status alone;
+      one primary email in Sent.
+    * The 12-02 tag fill worked: CIBC's and TD's Q4 results reached the
+      08:12 pre-open desk and the research arm.
+  * Claude's desk (sealed 08:55:29) and ballot came through OpenRouter.
+  * Record 3f5dbfd; the open check's rows ffdc7ea.
+
 ## Day157b — the news desk read UNAVAILABLE again: a rerun, a resend, a verified addendum, and the cause fixed; lab item 19, rejection #74; 12-02's morning (2026-12-02)
 
 * **The owner, after the 09:50 report:** "The news desk gave both UNAVAILABLE
