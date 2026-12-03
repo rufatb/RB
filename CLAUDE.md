@@ -47,6 +47,20 @@
       08:12 pre-open desk and the research arm.
   * Claude's desk (sealed 08:55:29) and ballot came through OpenRouter.
   * Record 3f5dbfd; the open check's rows ffdc7ea.
+* **12-03's later emails** (each HTML-checked OK and recorded):
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Noon check | 12:00 | `1a23cd9a5293ab33` | LONG BAM.TO +2.13%, SHORT CNQ.TO +0.01% since 09:45 |
+  | Event desk | 15:16 | `1a23d8d93dcb1a70` | NA.TO reports 12-04: no side (record 034a378) |
+  | Evening note | 16:23 | `1a23dca9abb0fc3a` | for 12-04: both countries' jobs reports, NA.TO |
+
+  * **The evening job ran whole:** record cebf42f. 30 picks scored, every
+    scorer filling blanks only; the wire's 92 releases, read whole by the
+    clock; no LESSON row.
+  * **The Top 2 went 2 of 2:** LONG BAM.TO +3.10%, SHORT CNQ.TO +0.81%. The
+    council's own choice (SHORT IVN.TO −2.35%, LONG SU.TO −0.04%) lost both.
+    The Top 2's record reads 25/59 (42%), −0.35% a pick: still a coin flip.
 
 ## Day157b — the news desk read UNAVAILABLE again: a rerun, a resend, a verified addendum, and the cause fixed; lab item 19, rejection #74; 12-02's morning (2026-12-02)
 
