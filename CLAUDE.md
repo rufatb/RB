@@ -24,7 +24,9 @@
     reversal) and day-117's field scan (the position ranks nothing) are known.
     No split by the 52-week extreme was ever computed.
   * `range52_extreme.py --count` was committed with it (4 tests). The scoring
-    follows in its own commit before the one look, next weekday.
+    followed in its own commit (c23b154, 10 more tests), before any return was
+    computed. `--run` takes the one look next weekday (12-04) and refuses a
+    second.
 * **12-03's morning was on time.** The machine restarted at 08:13 ET with the
   disk intact; the four keys matched the 11-26 fingerprints.
 
