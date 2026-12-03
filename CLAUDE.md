@@ -76,10 +76,11 @@
     blocks).
   * Powered: a planted 0.20% shows at t = 6.58.
   * The heavier the volume, the more it reversed. Nothing live changes.
-* **⚠ OpenRouter is out of credit:** $1.11 left of $40.
+* **OpenRouter ran out of credit on 12-02:** $1.11 left of $40.
   * Claude's desk answered at 08:55, then the ballot and the web scout got
     HTTP 402. The ballot was the session's fallback, sealed 09:01.
-  * Tell the owner every morning until topped up.
+  * **Topped up by 08:15 ET on 12-03:** $50 bought, $38.89 used, $11.11
+    left, about 13 mornings at ~$0.86 (so by about 12-21).
 * **12-02's morning:**
 
   | Email | Sent (ET) | Gmail id | Note |
