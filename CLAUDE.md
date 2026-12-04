@@ -1,5 +1,76 @@
 # Working notes for this repo
 
+## Day158b — lab item 20: NULL, rejection #75; Part 6 UNAVAILABLE again: a rerun and two fixes; 12-04's morning (2026-12-04)
+
+* **Lab item 20: NULL, rejection #75** (`AUDIT_day158_range52.md`;
+  `range52_extreme.py --run`, scoring c23b154; `data/range52_day158.json`;
+  29 s, no model).
+  * Following a close at the 52-week extreme (pos ≥ 0.95 LONG, ≤ 0.05
+    SHORT), 09:45 → close against XIU: −0.013% a setup over 25,153 setups,
+    t = −0.58, 50.2% right. The blocks disagree; LONG +0.002%, SHORT −0.13%.
+  * Powered: a planted 0.20% shows at t = 8.77 (smallest detectable 0.064%).
+  * The placebo draws average +0.03%, the list's long drift (89% of setups
+    are LONG); the survivor guard caught it. The S&P 500 panel −0.01%, the
+    list's ten years +0.04% (a long rule on today's list).
+  * Beside it: from the open to 09:45, before any entry, the extreme carries
+    (+0.040%, t = 3.12). At the exact extreme −0.07% (t = −2.00).
+  * Nothing live changes; the setup stays in the brief as context.
+* **Next lab step:** no free row is left again; the next slot proposes and
+  registers a new free item.
+* **12-04's morning was on time.**
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:56 | `1a24157c268fce8d` | LONG CM.TO, SHORT DOO.TO |
+  | Open check | 09:31 | `1a24177add3f7362` | KEEP CM.TO, DROP DOO.TO (past its "wrong if" at the open) |
+  | Report | 09:48 | `1a2418746419e732` | NEWS DESK UNAVAILABLE |
+  | News desk rerun | 09:56 | `1a2418e6c0f87950` | at the owner's request; outside the ledger |
+
+  * **The Top 2:** LONG CM.TO (Claude 0.40, 3 of 4 endorse) and SHORT DOO.TO
+    (Claude 0.40, 4 of 4), both standing on the floor's endorsement leg.
+  * Records b2006f5 (report run) and 25c9a1f (open check); the pre-open desk
+    1c86f78.
+* **The owner, after the 09:48 report:** "What the fuck it happened again
+  PART 6 — THE NEWS DESK UNAVAILABLE … Quick rerun give me the news desk".
+* **Why Part 6 was empty** (edition `f6e3256c2640…`, 10 candidate issuers):
+  * 5 were under the liquidity or price floors;
+  * 4 had no issuer text: newswire.ca refuses the body here and FMP holds no
+    copy (IGM, National Bank and TD among them);
+  * the one with text, Baytex (a Newsfile release via FMP's press feed), got
+    no valid answer twice. Re-asked at 10:00, the model quoted 'sell its
+    non-core Viking assets for cash consideration of $253 million', leaving
+    out the release's '(the "Assets")', and the verbatim check refused it.
+  * Separately, the 09:32 research arm answered National Bank's id twice
+    ("id answered twice": 2), so its results went unrecorded.
+* **The rerun** (09:54–09:58, day-122's FULL-arm question, the best text
+  reachable: the feed openings, FMP's results against consensus for National
+  Bank, labelled; Baytex on FMP's text). All four material:
+  * LONG NA.TO 0.70: EPS 3.35 against 3.26; the dividend up 11 cents to
+    $1.43. It was +3.9% on its prior close by 09:45;
+  * LONG BTE.TO 0.70: the Viking sale, $253M;
+  * LONG IGM.TO 0.60: November AUM $342.4B (+10%), $2.6B net inflows;
+  * LONG TD.TO 0.60: the NCIB amendment. A weak call: at 09:32 the same text
+    read routine (SHORT 0.55).
+  * HTML checked OK. Not in the ledger.
+* **The two fixes** (eacb4fc; the full suite passed, 3,570 tests).
+  * `news_edition.verbatim_span`: an exact excerpt stands; otherwise the quote
+    is matched with curly quotes, dashes and spacing folded, then with the
+    text's parenthetical asides skipped. The edition prints the text's own
+    span, asides included. A paraphrase ("sale of its" for "sell its") still
+    fails.
+  * `news_desk.answer`: an event a reply lost (not answered, answered twice,
+    an invalid side or confidence) is asked once more; the first valid answer
+    stands; a failed request is not asked again. The first ask's problems
+    print as "asked again: …", and the research section reads PARTIAL only
+    for what is left (`news_desk.unresolved`).
+  * Registered as amendment 4 of `PREREGISTER_day155b_newsdesk_confidence.md`
+    (notes in day-122 and day-139), from the 12-07 session.
+  * `tests/test_news_desk_day158.py`: 9 tests; 8 fail with the fixes
+    reverted.
+* **What can still read UNAVAILABLE:** a morning whose liquid releases are all
+  CNW releases from issuers with no US listing. That needs a CNW full-text
+  source, still the owner's call.
+
 ## Day158 — lab item 20 registered: a close at the 52-week extreme; 12-03's morning (2026-12-03)
 
 * **Lab item 20 registered** (`PREREGISTER_day158_range52.md`).
@@ -5122,13 +5193,14 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **74 rejections through
-day-157 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **75 rejections through
+day-158 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
 desk's top two and its material calls, day-155b; #73 the hedge line's live
-record, day-156h; #74 a heavy-volume move against the sector, day-157);
+record, day-156h; #74 a heavy-volume move against the sector, day-157; #75 a
+close at the 52-week extreme, day-158);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On

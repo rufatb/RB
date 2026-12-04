@@ -6442,3 +6442,42 @@ the live count.
   it leans the wrong way, short of the bar. The reversal lean matches #53 and
   #67 and is not a finding.
 * **Counts:** 74 rejections through day-157; 5 adoptions.
+
+## Day-158: REJECTION #75 — a close at the 52-week extreme, Claude's trend-persistence thesis: null, and what it carries is gone by 09:45
+
+Council lab item 20, registered 12-03 (`PREREGISTER_day158_range52.md`), run
+once on 12-04 by `range52_extreme.py --run` (scoring c23b154, committed before
+any return). Read `AUDIT_day158_range52.md`; summary
+`data/range52_day158.json`. Cached bars only, plus FMP daily bars for the live
+count.
+* **The question.** Claude's longs on 12-02 (CNR.TO, CP.TO) and 12-03 (BAM.TO)
+  rested on a close at the 52-week high (`range52_pos` 1.0) carrying on after
+  the open; its shorts GIL.TO and IVN.TO on the mirror. Does following the
+  52-week extreme (pos ≥ 0.95 LONG, ≤ 0.05 SHORT) earn anything from 09:45 to
+  the close, against XIU, the next session?
+* **The population:** the 150 names, 2024-01 → 2026-10-29: 25,466 setups on
+  711 sessions (89% LONG), as registered; 25,153 scored.
+* **NULL, powered.**
+  * Following the extreme: −0.013% a setup, t = −0.58, 50.2% right.
+  * The blocks disagree (+0.03, −0.08, +0.02, −0.02%). LONG leg +0.002%,
+    SHORT leg −0.13% (t = −1.37).
+  * The placebo put it below every draw, but the draws average +0.03%: the
+    list's long drift, which the registered survivor guard was there to
+    catch. REVERSES met only that leg.
+  * The secondary panels disagree: the list's ten years +0.04% (t = 2.71, a
+    long rule on today's list); the point-in-time S&P 500 −0.01%.
+  * A planted 0.20% shows at t = 8.77; the smallest detectable effect is
+    0.064%.
+* **Beside it:**
+  * from the open to 09:45, before any entry, the extreme carries: +0.040%,
+    t = 3.12. From 09:45 on, nothing;
+  * at the exact extreme (pos 1.0 or 0.0) −0.07% (t = −2.00), the rest of the
+    band +0.03%. The cases that prompted the test sat at 1.0;
+  * on a big move the trend's way −0.08%; on heavy volume −0.05%: below every
+    bar;
+  * Claude's 37 live nominations on the setup made +0.17% (24 right): an
+    anecdote.
+* **So:** nothing live changes, and the setup stays in the brief as context.
+  The open prices what the prior session showed (day-118, day-122); following
+  the last move was null before (#47, #61). Not a finding.
+* **Counts:** 75 rejections through day-158; 5 adoptions.
