@@ -249,3 +249,35 @@ that will have a highest score".
   under it before 12-03.
 * **The 12-02 rerun is not in the ledger.** It was asked at 09:58 ET with this
   rule applied by hand, emailed to the owner, and labelled.
+
+## Amendment 4 (2026-12-04, before any session it covers): an event the reply lost is asked once more
+
+* **What happened on 2026-12-04.** The FULL arm's reply at 09:32 answered
+  National Bank's two releases (its Q4 results and its dividend increase) as
+  two rows with one id. `news_desk.parse` drops an id answered twice, so the
+  event went unrecorded ("id answered twice": 2), and the morning's most
+  material release was never in the ledger. The pre-open arm (09:20) had
+  answered it once (LONG NA.TO 0.60).
+* **From the 2026-12-07 session** (`news_desk.answer`, all three arms: FULL,
+  HEADLINE and the day-139 pre-open arm, which share it):
+  * an event a reply came back without a valid answer for (not answered,
+    answered twice, an invalid side or confidence) is asked once more in the
+    same run, alone with the others lost;
+  * the first valid answer stands, and an event is never asked a third time;
+  * a request that fails is not asked again: its events are lost and counted,
+    as before;
+  * the first ask's problems are kept, as "asked again: …", and what the
+    second ask leaves is counted as before. The research section reads
+    PARTIAL only for what is left (`news_desk.unresolved`).
+* **The question, the prompt and the scoring are unchanged.** The second ask
+  is day-122's question, byte for byte, on the same items. Whether a reply is
+  valid has nothing to do with the session's outcome, which comes hours
+  later.
+* **The pre-open arm's guard is unchanged:** a call answered at or after 09:30
+  is still not recorded.
+* **The verdicts read every call, and the bars are unchanged.** A call a
+  second ask recovered is not marked apart: the staged file's problems show
+  how many were asked again each morning.
+* **Nothing is known of a return under this amendment:** no call was recorded
+  under it before 12-07. The 12-04 rerun (asked at 09:54 ET, emailed, not in
+  the ledger) answered National Bank once, LONG 0.70.

@@ -169,3 +169,13 @@ From the 2026-12-03 session:
   at least 300 characters. Otherwise the title alone, as before.
 
 The full statement is amendment 3 of `PREREGISTER_day155b_newsdesk_confidence.md`.
+
+## Amendment (2026-12-04, before any session it covers): an event the reply lost is asked once more
+
+From the 2026-12-07 session, an event a reply came back without a valid
+answer for (not answered, answered twice, an invalid side or confidence) is
+asked once more, with day-122's question byte for byte; the first valid
+answer stands. A failed request is not asked again. On 12-04 the reply
+answered National Bank's id twice and its results went unrecorded.
+
+The full statement is amendment 4 of `PREREGISTER_day155b_newsdesk_confidence.md`.

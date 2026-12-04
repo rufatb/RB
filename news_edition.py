@@ -256,6 +256,82 @@ def issuer_text(release, ticker, root, *, timeout, get=None):
     return safe_detail(text, desk.BODY_CHARS), 'Publisher body'
 
 
+_FOLD = str.maketrans({'‘': "'", '’': "'", '‚': "'", '‛': "'",
+                       '“': '"', '”': '"', '„': '"', '‟': '"',
+                       '–': '-', '—': '-', '−': '-', ' ': ' '})
+ASIDE_CHARS = 120
+
+
+def _asides(text):
+    """{start: end} of the outermost '(…)' asides of at most ASIDE_CHARS; an
+    unclosed or longer one is text."""
+    out, opened = {}, []
+    for i, ch in enumerate(text):
+        if ch == '(':
+            opened.append(i)
+        elif ch == ')' and opened:
+            j = opened.pop()
+            if not opened and i - j < ASIDE_CHARS:
+                out[j] = i
+    return out
+
+
+def _bare(text, asides):
+    """(the text without `asides`, its curly quotes and dashes read as plain
+    ones and its spacing collapsed; each kept character's index in `text`)."""
+    skip = {k for j, i in asides.items() for k in range(j, i + 1)}
+    kept, where = [], []
+    for i, ch in enumerate(text.translate(_FOLD)):
+        if i in skip:
+            continue
+        if ch.isspace():
+            if not kept or kept[-1] == ' ':
+                continue
+            ch = ' '
+        kept.append(ch)
+        where.append(i)
+    while kept and kept[-1] == ' ':
+        kept.pop()
+        where.pop()
+    return ''.join(kept), where
+
+
+def verbatim_span(quote, text):
+    """The supplied text's own words for a model's evidence quote, or None.
+
+    An exact excerpt stands as it is. Otherwise (day-158) the quote is found
+    with curly quotes and dashes read as plain ones and spacing collapsed,
+    then also with the text's parenthetical asides skipped, then with the
+    quote's own skipped too, and the text's own span is returned, asides
+    included: what the edition prints is still the issuer's words, verbatim.
+    On 2026-12-04 the model quoted Baytex's 'sell its non-core Viking assets
+    for cash consideration of $253 million' twice, leaving out the release's
+    '(the "Assets")', and the morning's one candidate with issuer text was set
+    aside as unanswered. A paraphrase still finds nothing."""
+    quote = ' '.join(str(quote or '').split())
+    if not quote:
+        return None
+    if quote in text:
+        return quote
+    asides = _asides(text)
+    closes = {i: j for j, i in asides.items()}
+    for skip_text, skip_quote in ((False, False), (True, False), (True, True)):
+        wanted, _ = _bare(quote, _asides(quote) if skip_quote else {})
+        found, where = _bare(text, asides if skip_text else {})
+        at = found.find(wanted) if wanted else -1
+        if at < 0:
+            continue
+        start, end = where[at], where[at + len(wanted) - 1]
+        if skip_quote and quote.startswith('('):     # the asides the quote opens with
+            while len(text[:start].rstrip()) - 1 in closes:
+                start = closes[len(text[:start].rstrip()) - 1]
+        if skip_quote and quote.endswith(')'):       # and those it closes with
+            while end + 1 + len(text[end + 1:]) - len(text[end + 1:].lstrip()) in asides:
+                end = asides[end + 1 + len(text[end + 1:]) - len(text[end + 1:].lstrip())]
+        return text[start:end + 1]
+    return None
+
+
 def validate(reply, batch):
     wanted = {item['id']: item['ticker'] for item in batch}
     allowed, _ = desk.parse(reply, batch)
@@ -270,11 +346,13 @@ def validate(reply, batch):
             continue
         ident = row['id']
         evidence, invalidation = row.get('evidence_quote'), row.get('invalidation')
+        span = None
+        if isinstance(evidence, str) and 16 <= len(evidence.strip()) <= 180:
+            span = next(filter(None, (verbatim_span(evidence, text) for text in supplied[ident])), None)
         if (row.get('ticker') == wanted[ident] and isinstance(row.get('material'), bool)
                 and allowed[ident]['reason'] and isinstance(invalidation, str) and invalidation.strip()
-                and isinstance(evidence, str) and 16 <= len(evidence.strip()) <= 180
-                and any(evidence.strip() in text for text in supplied[ident])):
-            valid[ident] = {**allowed[ident], 'evidence_quote': evidence.strip(),
+                and span):
+            valid[ident] = {**allowed[ident], 'evidence_quote': span,
                             'invalidation': safe_detail(invalidation, 220)}
     return valid
 

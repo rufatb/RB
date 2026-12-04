@@ -6,6 +6,11 @@ FMP pre-open job. The production edition records its own prompt version,
 candidate counts, coverage, evidence, request and answer times, and seal.
 The separate CNW research arm retains its registered inputs and scoreboard.
 
+A call's evidence quote must be the issuer's own words. Since day-158 a quote that
+leaves out one of the text's parenthetical asides, such as '(the "Assets")', or
+differs only in curly quotes, dashes or spacing, is matched to the text and printed
+as the text's own span (`news_edition.verbatim_span`). A paraphrase still fails.
+
 | Time ET | Worker check | Receipt |
 |---|---|---|
 | Overnight, every 10 minutes | Capture permitted CNW channels on a persistent host | `$RB_STATE_DIR/news_wire` and `newswire_reads.jsonl` |

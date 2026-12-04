@@ -117,3 +117,10 @@ Two things the text above does not say:
 The engineering dry run (10-23's releases, a mocked 09:20 clock, a scratch
 ledger) is in `data/dryrun_day139_preopen.json`. It is not a record and not
 part of this test.
+
+## Amendment (2026-12-04, before any session it covers): an event the reply lost is asked once more
+
+From the 2026-12-07 session the pre-open arm, which shares `news_desk.answer`,
+asks an event once more when the reply came back without a valid answer for
+it (amendment 4 of `PREREGISTER_day155b_newsdesk_confidence.md`). The guard
+stands: a call answered at or after 09:30 is not recorded.

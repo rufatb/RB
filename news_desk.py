@@ -54,6 +54,7 @@ PROMPT_VERSION = 'day122-v1'
 MODEL = 'deepseek-v4-pro'
 MARKET = 'XIU.TO'
 BATCH = 12
+ASKED_AGAIN = 'asked again: '      # day-158: the first ask's problems, followed by a second
 BODY_CHARS = 3000
 MAX_RELEASES = 3
 MIN_PRICE = 2.0
@@ -336,18 +337,42 @@ def batches(its):
 
 
 def answer(evs, arm, texts, *, client=None):
-    """{id: call}, problems, model — every batch asked once."""
+    """{id: call}, problems, model — every batch asked once.
+
+    An item a reply came back without a valid answer for (not answered,
+    answered twice, an invalid side or confidence) is asked once more, alone
+    with the others lost, and the first valid answer stands (amendment 4 of
+    PREREGISTER_day155b, day-158). On 2026-12-04 the model answered National
+    Bank's two releases as two rows with one id, and the morning's most
+    material release went unrecorded. A request that fails is not asked again:
+    the batch's items are lost and counted, as before."""
     calls, problems, model = {}, collections.Counter(), None
-    for b in batches(items(evs, arm, texts)):
-        try:
-            reply, model = ask(b, client=client)
-        except Exception as exc:          # counted; the batch's items are lost
-            problems['request failed: ' + type(exc).__name__] += len(b)
+    pending = items(evs, arm, texts)
+    for attempt in range(2):
+        lost, found = [], collections.Counter()
+        for b in batches(pending):
+            try:
+                reply, model = ask(b, client=client)
+            except Exception as exc:          # counted; the batch's items are lost
+                problems['request failed: ' + type(exc).__name__] += len(b)
+                continue
+            got, bad = parse(reply, b)
+            calls.update(got)
+            found.update(bad)
+            lost += [i for i in b if i['id'] not in got]
+        if lost and not attempt:              # shown, and followed by a second ask
+            problems.update({ASKED_AGAIN + k: v for k, v in found.items()})
+            pending = lost
             continue
-        got, bad = parse(reply, b)
-        calls.update(got)
-        problems.update(bad)
+        problems.update(found)
+        break
     return calls, dict(problems), model
+
+
+def unresolved(problems):
+    """The problems a second ask did not settle (day-158): what is left of one
+    arm's counts once the first ask's, shown as 'asked again: …', are set aside."""
+    return {k: v for k, v in (problems or {}).items() if not k.startswith(ASKED_AGAIN)}
 
 
 # ── morning staging ─────────────────────────────────────────────────────────
@@ -716,7 +741,7 @@ def research_section(state_dir, now, path=LEDGER):
         status = 'BLIND'
         reason = ('no release from the overnight window reached the archive: the wire could not '
                   'be read, so there were releases the desk never saw')
-    elif fresh and (fresh.get('bodies_failed') or fresh.get('problems', {}).get('full')
+    elif fresh and (fresh.get('bodies_failed') or unresolved(fresh.get('problems', {}).get('full'))
                     or any(key.startswith('bars failed:') for key in fresh.get('excluded', {}))):
         status = 'PARTIAL' if fresh.get('calls') else 'UNAVAILABLE'
         reason = 'Some price, release-text, or model checks did not complete'
