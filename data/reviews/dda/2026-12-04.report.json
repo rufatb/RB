@@ -1,0 +1,76 @@
+{
+ "exported_at": "2026-12-04T09:46:22.491046-05:00",
+ "report": {
+  "generated_at": "2026-12-04T09:46:16.638740-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 0,
+    "calls": [],
+    "candidates": 10,
+    "edition": "morning",
+    "edition_id": "f6e3256c26404d2af4043acde605fe64a745193e107812319d2f41c088714cd9",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, incomplete DeepSeek responses",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-03T18:18:00-05:00",
+      "material": true,
+      "reason": "Monthly AUM data can indicate business momentum; if net flows are strong, shares may continue upward.",
+      "session": "2026-12-04",
+      "side": "LONG",
+      "ticker": "IGM.TO",
+      "title": "IGM FINANCIAL INC. ANNOUNCES NOVEMBER 2026 ASSETS UNDER MANAGEMENT & ADVISEMENT AND NET FLOWS",
+      "url": "https://www.newswire.ca/news-releases/igm-financial-inc-announces-november-2026-assets-under-management-amp-advisement-and-net-flows-807098973.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-04T08:30:00-05:00",
+      "material": false,
+      "reason": "Amendment to NCIB is a routine corporate action with limited impact on share price direction.",
+      "session": "2026-12-04",
+      "side": "SHORT",
+      "ticker": "TD.TO",
+      "title": "The Toronto-Dominion Bank Amends its TSX Normal Course Issuer Bid",
+      "url": "https://www.newswire.ca/news-releases/the-toronto-dominion-bank-amends-its-tsx-normal-course-issuer-bid-867694432.html"
+     }
+    ],
+    "sealed_at": "2026-12-04T09:31:59.897406-05:00",
+    "status": "UNAVAILABLE",
+    "window_end": "2026-12-04T09:30:00-05:00",
+    "window_start": "2026-12-03T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.40; council 3 of 4 endorse",
+      "confidence": 0.4,
+      "invalid_at": null,
+      "reason": "CA: post-results strength, rel_sector +3.73, rvol 1.60, close 155.43 near prev_high 156.28; any drift after the 12-03 report is not set by today's open, so it needs to hold vwap",
+      "side": "LONG",
+      "ticker": "CM.TO"
+     },
+     {
+      "agreement": "Claude 0.40; council 4 of 4 endorse",
+      "confidence": 0.4,
+      "invalid_at": 82.65,
+      "reason": "CA: post-earnings breakdown, move_atr -2.58, rel_sector -9.03, rvol 3.64, close 81.20 below vwap 82.65; follow-through after the open is not yet priced",
+      "side": "SHORT",
+      "ticker": "DOO.TO"
+     }
+    ],
+    "reason": "",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-04"
+ },
+ "schema_version": 1,
+ "session": "2026-12-04"
+}
