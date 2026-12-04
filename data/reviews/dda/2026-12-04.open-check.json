@@ -1,0 +1,35 @@
+{
+ "exported_at": "2026-12-04T09:31:03.941652-05:00",
+ "open_check": {
+  "prepared_at": "2026-12-04T09:31:02.692146-05:00",
+  "rows": [
+   {
+    "at": "09:31",
+    "atr_pct": 2.6971,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": 0.1121155784326675,
+    "price": 155.92,
+    "reach": null,
+    "side": "LONG",
+    "ticker": "CM.TO",
+    "verdict": "NOT CHECKED"
+   },
+   {
+    "at": "09:30",
+    "atr_pct": 3.4417,
+    "decision": "DROP",
+    "decision_why": "already past its own \"wrong if\"",
+    "open_days": -0.42939027582743416,
+    "price": 83.28,
+    "reach": null,
+    "side": "SHORT",
+    "ticker": "DOO.TO",
+    "verdict": "VOID"
+   }
+  ],
+  "session": "2026-12-04"
+ },
+ "schema_version": 1,
+ "session": "2026-12-04"
+}
