@@ -30,6 +30,16 @@
     (Claude 0.40, 4 of 4), both standing on the floor's endorsement leg.
   * Records b2006f5 (report run) and 25c9a1f (open check); the pre-open desk
     1c86f78.
+* **12-04's later emails and the evening.**
+  * The noon check went at 12:00 ET (Gmail `1a241ffdf3482dd1`, HTML OK,
+    recorded): LONG CM.TO −0.79%, SHORT DOO.TO −0.25% since 09:45, DOO past
+    its "wrong if".
+  * The event desk had nothing to send: no listed name reports on 12-07.
+  * **The evening job ran whole:** record c2b00e6. 30 picks scored, every
+    scorer filling blanks only; the wire's 64 releases, read whole by the
+    clock; no LESSON row. No evening note: Friday.
+  * **The Top 2 went 1 of 2:** LONG CM.TO −1.13%, SHORT DOO.TO +0.02%. Its
+    record reads 26/61 (43%), −0.36% a pick: still a coin flip.
 * **The owner, after the 09:48 report:** "What the fuck it happened again
   PART 6 — THE NEWS DESK UNAVAILABLE … Quick rerun give me the news desk".
 * **Why Part 6 was empty** (edition `f6e3256c2640…`, 10 candidate issuers):
