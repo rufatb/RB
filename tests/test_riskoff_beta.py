@@ -75,3 +75,66 @@ def test_setups_take_the_fifths_sided_by_the_read():
     members = R.setups(beta, reads, member=lambda d, t: t != 'N0')
     assert ('N0', 'd1', 'LONG') not in [(t, d, s) for t, d, s, _ in members]
     assert sorted(t for t, d, s, _ in members if d == 'd1') == ['N1', 'N9']   # 9 members: one each
+
+
+# ── the scoring (committed before the one look) ──
+
+def test_the_fifth_follows_the_read():
+    assert R.fifth_of('LONG', 'off') == 'low' and R.fifth_of('SHORT', 'off') == 'high'
+    assert R.fifth_of('LONG', 'on') == 'high' and R.fifth_of('SHORT', 'on') == 'low'
+
+
+def tsx_with(bars_by_name):
+    return {t: {'bars': b} for t, b in bars_by_name.items()}
+
+
+def test_score_signs_the_outcome_against_xiu_and_counts_a_missing_bar():
+    # [open, 09:45, noon, close]: XIU +1% after 09:45; LOW +0.5%; HIGH +3%
+    tsx = tsx_with({R.MARKET: {'d': [99.0, 100.0, 100.5, 101.0]},
+                    'LOW': {'d': [10.0, 10.0, 10.0, 10.05]}, 'HIGH': {'d': [20.0, 20.0, 20.2, 20.6]},
+                    'NONE': {}})
+    found = [('LOW', 'd', 'LONG', 0.4), ('HIGH', 'd', 'SHORT', 2.0), ('NONE', 'd', 'SHORT', 1.9)]
+    ev, unscored = R.score(found, tsx, {'d': 'off'}, {'d': -0.6})
+    assert unscored == 1
+    low, high = (e for e in ev if e['ticker'] == 'LOW'), (e for e in ev if e['ticker'] == 'HIGH')
+    low, high = next(low), next(high)
+    assert round(low['y'], 6) == round(0.5 - 1.0, 6) and low['fifth'] == 'low'
+    assert round(high['y'], 6) == round(-(3.0 - 1.0), 6) and high['fifth'] == 'high'
+    assert round(high['residual'], 6) == round(-(3.0 - 2.0 * 1.0), 6)       # the market's part removed
+    assert round(low['pre'], 6) == round(0.0 - (100 / 99 - 1) * 100, 6)    # before the entry
+    assert low['value'] == -0.6 and high['raw'] < 0
+
+
+def test_the_verdict_needs_both_reads_legs_and_plants_on_the_se():
+    rng = np.random.default_rng(1)
+    ev = []
+    for i in range(400):
+        d = f's{i:03d}'
+        read = 'off' if i % 2 else 'on'
+        for k in range(10):          # a drift: the off mornings make money, the on mornings lose it
+            ev.append({'ticker': f'N{k}', 'session': d, 'side': 'LONG', 'read': read,
+                       'y': (0.6 if read == 'off' else -0.2) + rng.normal(0, 0.5)})
+    v = R.verdict(ev, np.zeros(2000), [0.1, 0.1])
+    assert v['bar']['follows']['mean_positive_t_at_least_3']
+    assert not v['bar']['follows']['both_reads_legs_positive']
+    assert v['verdict'] == 'NULL' and v['rejection_76']
+    se = v['primary']['se']
+    assert abs(v['control']['t_planted'] - round(0.20 / se, 2)) < 0.05      # 0.20 / se, never (mean + 0.20) / se
+
+
+def test_the_market_alone_sides_xiu_by_the_read():
+    tsx = tsx_with({R.MARKET: {'a': [100.0, 100.0, 100.0, 101.0], 'b': [100.0, 100.0, 100.0, 99.0],
+                               'c': [100.0, 100.0, 100.0, 102.0]}})
+    got = R.market_alone(tsx, {'a': 'off', 'b': 'on', 'c': None})
+    assert got['n'] == 2 and round(got['mean_pct'], 4) == -1.0
+
+
+def test_the_run_takes_one_look(tmp_path):
+    out = tmp_path / 'riskoff_beta_day159.json'
+    out.write_text('{}')
+    try:
+        R.run(out=out)
+    except SystemExit as exc:
+        assert 'one look' in str(exc)
+    else:
+        raise AssertionError('a second look ran')

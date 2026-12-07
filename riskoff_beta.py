@@ -38,6 +38,7 @@ added in its own commit before the one look. No model.
 
     python riskoff_beta.py --fetch     # SPY's and the VIX's 5-minute bars, cached
     python riskoff_beta.py --count     # the registration's counts
+    python riskoff_beta.py --run       # the one look: data/riskoff_beta_day159.json
 """
 from __future__ import annotations
 
@@ -358,17 +359,266 @@ def count():
             'secondary_sp500_point_in_time': {'window': [DAILY_START, END], **describe(b)}}
 
 
+# ── the scoring (added before the run; the counting code above is unchanged) ─
+
+from faded_gap import blocks, placebo, stat                     # noqa: E402
+from range52_extreme import outcomes, score_daily               # noqa: E402
+from replay_fmp_analyst import clustered                        # noqa: E402
+from volume_relative import legs, sign                          # noqa: E402
+
+OUT = ROOT/'data'/'riskoff_beta_day159.json'
+COST_PER_PICK = 0.13                   # the measured round trip, day-132b
+PLANTED, DRAWS, SEED = 0.20, 2000, 159
+BAR_T, BAR_P = 3.0, 0.01
+BANDS = (0.25, 0.75)                   # the band beside the registered 0.40
+BIG_READ = 0.75                        # the read's size: 0.40 to 0.75, or 0.75 and more
+REGISTERED = {'primary_setups': 14170, 'primary_sessions': 243, 'primary_risk_off': 102,
+              'primary_risk_on': 141, 'primary_names': 148, 'vix_setups': 9976, 'vix_sessions': 171,
+              'tsx_daily_setups': 56496, 'tsx_daily_sessions': 992,
+              'sp500_setups': 201130, 'sp500_sessions': 1014, 'sp500_names': 672}
+ANECDOTE = {'session': '2026-12-07', 'through': '2026-12-04', 'spy_pre_pct': -0.44,
+            'nominations': (('TRP.TO', 'LONG'), ('FTS.TO', 'LONG'), ('CLS.TO', 'SHORT'), ('HUT.TO', 'SHORT'))}
+
+
+def fifth_of(side, read):
+    """'low' or 'high': a risk-off morning takes the low fifth LONG, a risk-on
+    one the high fifth LONG."""
+    return 'low' if (side == 'LONG') == (read == 'off') else 'high'
+
+
+def score(found, tsx, reads, values=None):
+    """(events, unscored): each setup's outcomes on d. `y` is the registered
+    outcome, against XIU's 09:45 -> close. `residual` (the market's part removed
+    by the setup's own beta), `raw` and `pre` (open -> 09:45, before the entry)
+    are descriptive; `value` is the morning's read in %, for the size split. A
+    setup whose name or XIU has no 09:45 -> close on d is not scored."""
+    xb = tsx[MARKET]['bars']
+    ev, unscored = [], 0
+    for t, d, side, b in found:
+        own, mk = legs(tsx[t]['bars'].get(d)), legs(xb.get(d))
+        if own.get('close') is None or mk.get('close') is None:
+            unscored += 1
+            continue
+        s = sign(side)
+        both = own.get('pre') is not None and mk.get('pre') is not None
+        ev.append({'ticker': t, 'session': d, 'side': side, 'beta': b, 'read': reads[d],
+                   'fifth': fifth_of(side, reads[d]), 'value': (values or {}).get(d),
+                   'y': s * (own['close'] - mk['close']),
+                   'residual': s * (own['close'] - b * mk['close']), 'raw': s * own['close'],
+                   'pre': s * (own['pre'] - mk['pre']) if both else None})
+    return sorted(ev, key=lambda e: (e['session'], e['ticker'])), unscored
+
+
+def by_read(evs, key='y'):
+    return {'risk_off': stat([e for e in evs if e['read'] == 'off'], key),
+            'risk_on': stat([e for e in evs if e['read'] == 'on'], key)}
+
+
+def read_mean(evs, read):
+    """One read's mean y, unrounded; None with fewer than two events."""
+    ys = [e['y'] for e in evs if e['read'] == read]
+    return float(np.mean(ys)) if len(ys) >= 2 else None
+
+
+def market_alone(tsx, reads):
+    """XIU's own 09:45 -> close, SHORT on a risk-off morning and LONG on a
+    risk-on one: day-147c's question on these mornings."""
+    xb, ev = tsx[MARKET]['bars'], []
+    for d, r in sorted(reads.items()):
+        c = legs(xb.get(d)).get('close') if r in ('off', 'on') else None
+        if c is not None:
+            ev.append({'session': d, 'y': (1 if r == 'on' else -1) * c})
+    return stat(ev)
+
+
+def verdict(evs, draws, secondary_means):
+    pairs = [(e['session'], e['y']) for e in evs]
+    mean, se, t = clustered(pairs) if len(pairs) >= 2 else (None, None, None)
+    qs = blocks(evs)
+    read_means = [read_mean(evs, r) for r in ('off', 'on')]
+    have = draws.size and mean is not None
+    p_up = float(np.mean(draws >= mean)) if have else None
+    p_down = float(np.mean(draws <= mean)) if have else None
+    planted_t = PLANTED / se if se else None          # 0.20 / se, never (mean + 0.20) / se
+    follows = {'mean_positive_t_at_least_3': mean is not None and mean > 0 and t is not None and t >= BAR_T,
+               'all_four_blocks_positive': all(x is not None and x > 0 for x in qs),
+               'placebo_p_under_0.01': p_up is not None and p_up < BAR_P,
+               'mean_above_the_0.13_cost': mean is not None and mean - COST_PER_PICK > 0,
+               'both_reads_legs_positive': all(m is not None and m > 0 for m in read_means),
+               'both_secondary_means_positive': all(m is not None and m > 0 for m in secondary_means)}
+    reverses = {'mean_negative_t_at_most_minus_3': mean is not None and mean < 0 and t is not None and t <= -BAR_T,
+                'all_four_blocks_negative': all(x is not None and x < 0 for x in qs),
+                'placebo_p_under_0.01': p_down is not None and p_down < BAR_P,
+                'both_reads_legs_negative': all(m is not None and m < 0 for m in read_means),
+                'both_secondary_means_negative': all(m is not None and m < 0 for m in secondary_means)}
+    detected = planted_t is not None and planted_t >= BAR_T
+    if not detected:
+        name = 'UNDERPOWERED'
+    else:
+        name = 'FOLLOWS' if all(follows.values()) else 'REVERSES' if all(reverses.values()) else 'NULL'
+    r = lambda x, k=4: None if x is None else round(float(x), k)
+    return {'primary': stat(evs), 'reads': by_read(evs), 'block_means_pct': [r(x) for x in qs],
+            'cost_per_pick_pct': COST_PER_PICK,
+            'placebo': {'draws': int(draws.size), 'seed': SEED, 'away_sessions': 5,
+                        'p_one_sided_follows': p_up, 'p_one_sided_reverses': p_down,
+                        'mean_of_draws_pct': r(draws.mean()) if draws.size else None,
+                        'sd_of_draws_pct': r(draws.std()) if draws.size else None},
+            'control': {'planted_pct': PLANTED, 't_planted': r(planted_t, 2), 'detected': detected,
+                        'mde80_pct': r(2.8 * se) if se else None},
+            'bar': {'follows': follows, 'reverses': reverses},
+            'verdict': name, 'rejection_76': name not in ('FOLLOWS', 'REVERSES')}
+
+
+def anecdote(fetch=None):
+    """Claude's four nominations of 12-07 and their beta fifths that morning,
+    from FMP daily bars fetched now: an anecdote, never part of the verdict."""
+    if fetch is None:
+        import fmp_client as F
+        import replay_weeks as W
+        from replay_drift import Fetch
+        F.load_key(str(ROOT/'.rb-state'))
+        fetch = W.robust(Fetch(None))
+    import report_day as RD
+    names = json.loads(NAMES.read_text())['names']
+
+    def daily(t):
+        got = fetch('historical-price-eod/dividend-adjusted', symbol=t,
+                    **{'from': '2026-07-01', 'to': ANECDOTE['through']})
+        return closes_of(RD._eod(got, prefix='adj')) if got else {}
+
+    with cf.ThreadPoolExecutor(WORKERS) as pool:
+        got = dict(zip([MARKET] + names, pool.map(daily, [MARKET] + names)))
+    if not got[MARKET]:
+        return {'error': 'no %s daily bars' % MARKET}
+    cal = sorted(got[MARKET]) + [ANECDOTE['session']]
+    on_d = sorted((b[ANECDOTE['session']], t)
+                  for t, b in betas({t: got[t] for t in names}, got[MARKET], cal).items()
+                  if ANECDOTE['session'] in b)
+    n = len(on_d) // FIFTH
+    rank = {t: i for i, (_, t) in enumerate(on_d)}
+    out = []
+    for t, side in ANECDOTE['nominations']:
+        i = rank.get(t)
+        fifth = None if i is None else 'low' if i < n else 'high' if i >= len(on_d) - n else 'middle'
+        out.append({'ticker': t, 'side': side, 'beta': None if i is None else round(on_d[i][0], 2),
+                    'fifth': fifth, 'follows_the_read': fifth == fifth_of(side, 'off')})
+    return {'session': ANECDOTE['session'], 'spy_pre_pct': ANECDOTE['spy_pre_pct'],
+            'names_with_a_beta': len(on_d), 'nominations': out}
+
+
+def run(out=OUT, force=False, anecdote_fetch=None):
+    if out.exists() and not force:
+        raise SystemExit('%s exists: the registered test gets one look' % out.name)
+    names = json.loads(NAMES.read_text())['names']
+    tsx = load('tsx')
+    missing = [t for t in [MARKET] + names if t not in tsx]
+    if missing:
+        raise SystemExit('the cache is incomplete: %d names missing (%s)'
+                         % (len(missing), ', '.join(missing[:5])))
+    us = load('us')
+    if US_MARKET not in us:
+        raise SystemExit('the cache is incomplete: no %s' % US_MARKET)
+
+    calendar = [r[0] for r in tsx[MARKET]['daily']]
+    window = [d for d in calendar if START <= d <= END]
+    reads = morning_reads(window, dividends())
+    values = {d: s for d, (s, _) in reads.items()}
+    spy_risk = {d: risk(s, RISK) for d, (s, _) in reads.items()}
+    vix_risks = {d: vix_risk(v) for d, (_, v) in reads.items()}
+    closes = {t: closes_of(tsx[t].get('daily') or []) for t in names}
+    beta = betas(closes, closes_of(tsx[MARKET]['daily']), calendar)
+    primary = setups(beta, spy_risk)
+    ev, unscored = score(primary, tsx, spy_risk, values)
+    cal = sorted(d for d in tsx[MARKET]['bars'] if START <= d <= END)
+    outs, cal_pos = outcomes(tsx, names, cal)
+    draws, skipped = placebo(ev, outs, cal_pos, draws=DRAWS, seed=SEED)
+
+    gap_risk = {d: risk(g, RISK) for d, g in gap_reads(DAILY_START, END).items()}
+    a_found = setups(beta, {d: r for d, r in gap_risk.items() if d >= DAILY_START})
+    xiu_oc = {r[0]: 100 * (r[4] / r[1] - 1) for r in tsx[MARKET]['daily'] if r[1] and r[4]}
+    ev_a, unscored_a = score_daily(a_found, tsx, xiu_oc.get)
+    us_cal = [r[0] for r in us[US_MARKET]['daily']]
+    intervals = {t: [tuple(x) for x in iv] for t, iv in
+                 json.loads((CACHE/'sp500_membership.json').read_text())['intervals'].items()}
+    member = lambda d, t: any(x <= d < y for x, y in intervals.get(t, ()))
+    us_beta = betas({t: closes_of(us[t]['daily']) for t in us if t != US_MARKET and us[t].get('daily')},
+                    closes_of(us[US_MARKET]['daily']), us_cal)
+    b_found = setups(us_beta, gap_risk, member=member)
+    spy_oc = {r[0]: 100 * (r[4] / r[1] - 1) for r in us[US_MARKET]['daily'] if r[1] and r[4]}
+    ev_b, unscored_b = score_daily(b_found, us, spy_oc.get)
+    for e in ev_a + ev_b:
+        e['read'] = gap_risk[e['session']]
+
+    sec_a, sec_b = stat(ev_a), stat(ev_b)
+    v = verdict(ev, draws, [sec_a['mean_pct'], sec_b['mean_pct']])
+    vix_ev, vix_unscored = score(setups(beta, vix_risks), tsx, vix_risks)
+    bands = {}
+    for band in BANDS:
+        rb = {d: risk(s, band) for d, (s, _) in reads.items()}
+        evb, _ = score(setups(beta, rb), tsx, rb)
+        bands['%.2f' % band] = {**stat(evb), 'reads': by_read(evb)}
+    counts_now = {'primary_setups': len(primary), 'primary_sessions': len({e[1] for e in primary}),
+                  'primary_risk_off': sum(r == 'off' for r in spy_risk.values()),
+                  'primary_risk_on': sum(r == 'on' for r in spy_risk.values()),
+                  'primary_names': len({e[0] for e in primary}),
+                  'vix_setups': len(setups(beta, vix_risks)),
+                  'vix_sessions': len({e[1] for e in setups(beta, vix_risks)}),
+                  'tsx_daily_setups': len(a_found), 'tsx_daily_sessions': len({e[1] for e in a_found}),
+                  'sp500_setups': len(b_found), 'sp500_sessions': len({e[1] for e in b_found}),
+                  'sp500_names': len({e[0] for e in b_found})}
+    result = {
+        'registered': 'PREREGISTER_day159_riskoff_beta.md', 'run_on': time.strftime('%Y-%m-%d'),
+        'window': [START, END], 'names': len(names), 'seed': SEED,
+        'rule': {'risk': RISK, 'beta_window': BETA_WINDOW, 'beta_min': BETA_MIN, 'fifth': FIFTH},
+        'counts': {'now': counts_now, 'registered': REGISTERED, 'match': counts_now == REGISTERED},
+        'unscored': {'primary': unscored, 'tsx_daily': unscored_a, 'sp500': unscored_b,
+                     'vix': vix_unscored},
+        'placebo_events_without_a_session': skipped,
+        **v,
+        'secondary': {
+            'tsx_daily_open_to_close_vs_xiu': {'window': [DAILY_START, END], 'counted': len(a_found),
+                                               'scored': len(ev_a), **sec_a, 'reads': by_read(ev_a)},
+            'point_in_time_sp500_daily_vs_spy': {'window': [DAILY_START, END], 'counted': len(b_found),
+                                                 'scored': len(ev_b), **sec_b, 'reads': by_read(ev_b)}},
+        'descriptive': {
+            'the_two_fifths': {f: stat([e for e in ev if e['fifth'] == f]) for f in ('low', 'high')},
+            'the_market_part_removed': {**stat(ev, key='residual'), 'reads': by_read(ev, key='residual')},
+            'the_market_alone_xiu': market_alone(tsx, spy_risk),
+            'the_vix_read': {**stat(vix_ev), 'reads': by_read(vix_ev)},
+            'bands': bands,
+            'read_size': {'0.40_to_0.75': stat([e for e in ev if e['value'] is not None
+                                                and abs(e['value']) < BIG_READ]),
+                          '0.75_and_more': stat([e for e in ev if e['value'] is not None
+                                                 and abs(e['value']) >= BIG_READ])},
+            'open_to_0945_before_the_entry': stat(ev, key='pre'), 'raw': stat(ev, key='raw'),
+            'by_year': {y: stat([e for e in ev if e['session'][:4] == y])
+                        for y in sorted({e['session'][:4] for e in ev})}},
+    }
+    try:
+        result['anecdote_12_07'] = anecdote(anecdote_fetch)
+    except Exception as exc:                       # descriptive only; named, never silent
+        result['anecdote_12_07'] = {'error': '%s: %s' % (type(exc).__name__, str(exc)[:120])}
+    out.write_text(json.dumps(result, indent=1) + '\n')
+    return result
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument('--fetch', action='store_true', help="cache SPY's and the VIX's 5-minute bars")
     g.add_argument('--count', action='store_true', help="the registration's counts")
+    g.add_argument('--run', action='store_true', help='the one registered look')
     a = p.parse_args(argv)
     if a.fetch:
         result = fetch()
         result['dividends'] = len(dividends())
-    else:
+    elif a.count:
         result = count()
+    else:
+        got = run()
+        result = {k: got[k] for k in ('verdict', 'counts', 'unscored', 'primary', 'reads', 'block_means_pct',
+                                      'placebo', 'control', 'bar')}
+        result['secondary_means'] = {k: s['mean_pct'] for k, s in got['secondary'].items()}
     print(json.dumps(result, indent=1))
     return 0
 
