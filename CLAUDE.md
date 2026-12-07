@@ -68,8 +68,10 @@
   * Counted from the reads and prior closes only: 14,170 setups over 243
     sessions (102 risk-off, 141 risk-on). Bars cached in
     `.rb-state/riskoff_cache` (`riskoff_beta.py --fetch`).
-  * Not blind: day-147c's null on the market's direction after 09:45. The
-    scoring goes in its own commit; `--run` takes the one look next weekday.
+  * Not blind: day-147c's null on the market's direction after 09:45.
+  * Registered 9f94f0f; the scoring in its own commit, 7774a68 (9 tests),
+    before any return. `--run` takes the one look next weekday (12-08) and
+    refuses a second.
 
 ## Day158b — lab item 20: NULL, rejection #75; Part 6 UNAVAILABLE again: a rerun and two fixes; 12-04's morning (2026-12-04)
 
