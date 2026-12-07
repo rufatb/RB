@@ -212,3 +212,9 @@ session,period,kind,ticker,side,etf,invalid_at,entry,atr_pct,reach_atr,gate,reas
 2026-12-04,test,live,DOO.TO,SHORT,XCD.TO,82.65,83.25,3.4417,,dropped,wrong-if already crossed at the 09:45 entry,111,0,2,2026-12-04T16:22:59-05:00
 2026-12-04,test,round1,DOO.TO,SHORT,XCD.TO,85.5,,,,,,111,0,1,2026-12-04T16:22:59-05:00
 2026-12-04,test,round1,TD.TO,SHORT,XFN.TO,163.81,,,,,,83,1,2,2026-12-04T16:22:59-05:00
+2026-12-07,test,final,APTX.TO,LONG,XIU.TO,,,,,,,65,1,1,2026-12-07T16:23:16-05:00
+2026-12-07,test,final,CLS.TO,SHORT,XIT.TO,,,,,,,51,0,2,2026-12-07T16:23:16-05:00
+2026-12-07,test,live,CLS.TO,SHORT,XIT.TO,,269.57,9.5661,,dropped,no wrong-if,51,0,2,2026-12-07T16:23:16-05:00
+2026-12-07,test,live,TRP.TO,LONG,XEG.TO,,95.66,1.9056,,dropped,no wrong-if,67,0,1,2026-12-07T16:23:16-05:00
+2026-12-07,test,round1,APTX.TO,LONG,XIU.TO,,,,,,,65,1,2,2026-12-07T16:23:16-05:00
+2026-12-07,test,round1,CLS.TO,SHORT,XIT.TO,,,,,,,51,0,1,2026-12-07T16:23:16-05:00
