@@ -23,6 +23,19 @@
     33ba00f. The watchdog, the warm-up and the bridge stood down.
 * **Sunday's evening job** (12-06, record f60c67e: the wire's releases of 12-04
   → 12-06) sent the evening note at 16:22 ET (Gmail `1a24d3c3680d4650`).
+* **12-07's later emails and the evening.**
+  * The noon check went at 12:00 ET (Gmail `1a251730f14b3fa7`, HTML OK,
+    recorded): LONG TRP.TO +0.37%, SHORT CLS.TO +1.73% since 09:45.
+  * The event desk had nothing to send: no listed name reports on 12-08.
+  * **The evening job ran whole:** record aca81de. 30 picks scored; every
+    scorer filled blanks only, checked cell by cell against HEAD. The wire's
+    66 releases were read whole by the clock; no LESSON row.
+  * The evening note went at 16:24 ET (Gmail `1a25264dc10ea8d0`, HTML OK,
+    recorded): the 10-year auction on 12-08, the BoC and the Fed on 12-09,
+    US CPI on 12-10; DOL and EMP-A report 12-10.
+  * **The Top 2 went 1 of 2:** LONG TRP.TO −0.78%, SHORT CLS.TO +0.13%. Its
+    record reads 27/63 (43%), −0.35% a pick: still a coin flip. The council's
+    own choice (LONG APTX.TO +0.72%, SHORT CLS.TO +0.13%) won both.
 * **Part 6 read PARTIAL, the first morning under day-158's two fixes.**
   * 19 candidate issuers: 6 under the floors; 7 with no issuer text (CNW
     releases with no FMP copy: AP-UN, APTX, ENB, EQB, MFC, MRU, SHOP); 6
