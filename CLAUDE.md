@@ -1,6 +1,6 @@
 # Working notes for this repo
 
-## Day159 — 12-07's morning; Part 6 PARTIAL, OpenText's answer lost to the quote rule, fixed (2026-12-07)
+## Day159 — 12-07's morning; Part 6 PARTIAL, OpenText's answer lost to the quote rule, fixed; lab item 21 registered (2026-12-07)
 
 * **12-07's morning was on time.** The machine restarted at 08:13 ET with the
   disk intact; the four keys matched the 11-26 fingerprints.
@@ -56,6 +56,20 @@
     (the seventh pins what still fails). The full suite passed: 3,577 tests.
 * **Not done:** no late addendum for OTEX; the owner did not ask.
   `news_edition.py addendum` can still run before 16:00.
+* **Lab item 21 registered** (`PREREGISTER_day159_riskoff_beta.md`): a
+  risk-off morning and beta, the reading behind all four of Claude's 12-07
+  nominations (the VIX up 5.03% before the open: TRP and FTS long as
+  defensives, CLS and HUT short as high beta).
+  * FMP serves no VIX bar before 09:30, so the read is SPY's pre-market move
+    at 08:45 (12-07: −0.44%): ≤ −0.40% risk-off, ≥ +0.40% risk-on.
+  * On such a morning, the low-beta fifth LONG and the high-beta fifth SHORT
+    (beta on XIU over the prior 60 sessions), the mirror on a risk-on one,
+    09:45 → close against XIU. Both reads' legs must agree.
+  * Counted from the reads and prior closes only: 14,170 setups over 243
+    sessions (102 risk-off, 141 risk-on). Bars cached in
+    `.rb-state/riskoff_cache` (`riskoff_beta.py --fetch`).
+  * Not blind: day-147c's null on the market's direction after 09:45. The
+    scoring goes in its own commit; `--run` takes the one look next weekday.
 
 ## Day158b — lab item 20: NULL, rejection #75; Part 6 UNAVAILABLE again: a rerun and two fixes; 12-04's morning (2026-12-04)
 
