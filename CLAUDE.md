@@ -1,5 +1,62 @@
 # Working notes for this repo
 
+## Day159 — 12-07's morning; Part 6 PARTIAL, OpenText's answer lost to the quote rule, fixed (2026-12-07)
+
+* **12-07's morning was on time.** The machine restarted at 08:13 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a250cbe87a32d8e` | LONG TRP.TO, SHORT CLS.TO |
+  | Open check | 09:31 | `1a250ead1f5ddee7` | KEEP both |
+  | Report | 09:48 | `1a250fabcc6e7de3` | NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG TRP.TO (Claude 0.52; 0 of 4 endorse, 3 object,
+    Claude's own ballot among them, so it stands on the floor's confidence
+    leg) and SHORT CLS.TO (Claude 0.53, 4 of 4). The council's own choice:
+    LONG APTX.TO and SHORT CLS.TO, 4 of 4 each. CLS opened 6.2% lower, the
+    short's way, before the entry.
+  * Claude's desk (sealed 08:55:11) and ballot came through OpenRouter.
+  * The received HTML VERIFIED (edition `a464cf28223d…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records 2632581 (report run) and db6ff14 (open check); the pre-open desk
+    33ba00f. The watchdog, the warm-up and the bridge stood down.
+* **Sunday's evening job** (12-06, record f60c67e: the wire's releases of 12-04
+  → 12-06) sent the evening note at 16:22 ET (Gmail `1a24d3c3680d4650`).
+* **Part 6 read PARTIAL, the first morning under day-158's two fixes.**
+  * 19 candidate issuers: 6 under the floors; 7 with no issuer text (CNW
+    releases with no FMP copy: AP-UN, APTX, ENB, EQB, MFC, MRU, SHOP); 6
+    asked.
+  * 5 verified reads: SHORT ABX.TO 0.65 (the Reko Diq attack) and LONG OVV.TO
+    0.65 (CSV Midstream) featured; LONG ELD.TO 0.60, LONG TRI.TO 0.58; FSV.TO
+    routine.
+  * The research arm read 10 releases and lost none.
+* **The sixth, OpenText's US$800 million divestiture (OTEX.TO), went
+  unanswered after its retry.** The receipt names no event; rebuilt offline
+  (no model call, no newswire.ca request), it is the one asked with no call.
+  * Asked twice more for diagnosis (not recorded): LONG 0.65, material, both
+    times, and both quotes refused. One marked the words it left out ('SMB/C
+    ... business to Securonix'); the other skipped the comma-set ', a Vista
+    Equity Partners Management LLC portfolio company,' unmarked.
+  * The research arm's title read had it first (LONG 0.70); Gemini's desk
+    picked it (SHADOW, 505 shares).
+* **The fix** (`news_edition._elided_span`, called by `verbatim_span`; display
+  only, not a registered test; `NEWS_DESK_OPERATIONS.md`).
+  * A quote that leaves words out is read in two shapes only:
+    * an ellipsis it marks ('...', '…', '[...]'): pieces of three words or
+      more, in order, at most two gaps of at most 120 characters;
+    * one aside set off by commas or dashes, skipped unmarked, within one
+      sentence.
+  * An ellipsis at either end only trims the quote.
+  * The edition prints the text's own span, the words left out included. A
+    paraphrase, an added word, or a word dropped anywhere else (a 'not') still
+    fails.
+  * Both diagnostic answers validate now.
+  * `tests/test_news_desk_day159.py`: 7 tests; 6 fail with the fix reverted
+    (the seventh pins what still fails). The full suite passed: 3,577 tests.
+* **Not done:** no late addendum for OTEX; the owner did not ask.
+  `news_edition.py addendum` can still run before 16:00.
+
 ## Day158b — lab item 20: NULL, rejection #75; Part 6 UNAVAILABLE again: a rerun and two fixes; 12-04's morning (2026-12-04)
 
 * **Lab item 20: NULL, rejection #75** (`AUDIT_day158_range52.md`;

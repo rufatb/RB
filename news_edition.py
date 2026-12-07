@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import argparse
+import bisect
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -307,8 +309,15 @@ def verbatim_span(quote, text):
     On 2026-12-04 the model quoted Baytex's 'sell its non-core Viking assets
     for cash consideration of $253 million' twice, leaving out the release's
     '(the "Assets")', and the morning's one candidate with issuer text was set
-    aside as unanswered. A paraphrase still finds nothing."""
+    aside as unanswered. A paraphrase still finds nothing.
+
+    Since day-159 a quote that leaves words out is read too (`_elided_span`):
+    an ellipsis the quote marks, or one aside set off by commas or dashes
+    that it skips unmarked. Either way what is printed is the text's own
+    span, the words left out included."""
     quote = ' '.join(str(quote or '').split())
+    if quote not in text:
+        quote = ELLIPSIS_EDGE.sub('', quote)
     if not quote:
         return None
     if quote in text:
@@ -329,6 +338,100 @@ def verbatim_span(quote, text):
             while end + 1 + len(text[end + 1:]) - len(text[end + 1:].lstrip()) in asides:
                 end = asides[end + 1 + len(text[end + 1:]) - len(text[end + 1:].lstrip())]
         return text[start:end + 1]
+    return _elided_span(quote, text)
+
+
+# '…', '...' or '. . .', bare or in brackets: the mark of words left out.
+ELLIPSIS = re.compile(r'\s*(?:\[\s*(?:…|\.\s?\.\s?\.)\s*\]|\(\s*(?:…|\.\s?\.\s?\.)\s*\)|…|\.\s?\.\s?\.)\s*')
+ELLIPSIS_EDGE = re.compile(r'^(?:' + ELLIPSIS.pattern + r')+|(?:' + ELLIPSIS.pattern + r')+$')
+ELIDED_WORDS = 3        # each piece of a quote that leaves words out: three words or more
+ELIDED_GAPS = 2         # and at most two marked gaps, each at most ASIDE_CHARS
+SENTENCE_END = re.compile(r'[.!?]["\')\]]*\s+[A-Z]')
+
+
+def _places(text):
+    """A reader of `text`: for a piece of a quote, the (start, end) of each place
+    it reads from `lo` to `hi`, the way verbatim_span reads a whole quote (curly
+    quotes, dashes and spacing folded; the text's asides kept or skipped)."""
+    plain, skipped = _bare(text, {}), _bare(text, _asides(text))
+    passes = ((plain, False), (skipped, False), (skipped, True))
+
+    def read(piece, lo=0, hi=None):
+        hi = len(text) if hi is None else hi
+        found_at = set()
+        for (found, where), skip_piece in passes:
+            wanted, _ = _bare(piece, _asides(piece) if skip_piece else {})
+            if not wanted:
+                continue
+            at = found.find(wanted, bisect.bisect_left(where, lo))
+            while at >= 0 and where[at] <= hi:
+                found_at.add((where[at], where[at + len(wanted) - 1]))
+                at = found.find(wanted, at + 1)
+        return sorted(found_at)
+    return read
+
+
+def _delimiter(text, i, *, opening):
+    """True when text[i] sets off an aside: a comma, a dash, or a hyphen with a
+    space on the outer side."""
+    ch = text[i] if 0 <= i < len(text) else ''
+    if ch in ',–—':
+        return True
+    outer = text[i - 1:i] if opening else text[i + 1:i + 2]
+    return ch == '-' and (outer == ' ' or not outer)
+
+
+def _set_off(text, end, start):
+    """True when the words between text[end] and text[start] are one aside set
+    off by commas or dashes (the quote may keep the opening one), of at most
+    ASIDE_CHARS and holding no sentence's end."""
+    gap = text[end + 1:start]
+    inner = gap.strip()
+    if not inner or len(gap) > ASIDE_CHARS or SENTENCE_END.search(inner):
+        return False
+    first = end + 1 + (len(gap) - len(gap.lstrip()))
+    last = start - 1 - (len(gap) - len(gap.rstrip()))
+    opens = _delimiter(text, first, opening=True) or _delimiter(text, end, opening=True)
+    return opens and _delimiter(text, last, opening=False)
+
+
+def _elided_span(quote, text):
+    """(day-159) The text's own span for a quote that leaves words out, or None.
+
+    Two shapes are read, and the span printed always holds the words left out:
+    * an ellipsis the quote marks: each piece, three words or more, is found
+      in order, the next within ASIDE_CHARS of the last, at most two gaps;
+    * one aside the quote skips unmarked: the quote's first words and the rest,
+      three words or more each, with the text between them set off by commas or
+      dashes (`_set_off`). Words dropped anywhere else (a 'not', say) are not
+      an aside, and the quote finds nothing.
+    On 2026-12-07 the model quoted OpenText's US$800 million sale twice, once
+    with '...' for the release's parenthetical and once leaving out ', a Vista
+    Equity Partners Management LLC portfolio company,'. The morning's most
+    material release was set aside as unanswered."""
+    read = _places(text)
+    pieces = [piece.strip(' .') if i else piece.strip() for i, piece in enumerate(ELLIPSIS.split(quote))]
+    if len(pieces) > 1:
+        if len(pieces) - 1 > ELIDED_GAPS or any(len(piece.split()) < ELIDED_WORDS for piece in pieces):
+            return None
+
+        def chain(rest, lo, hi):
+            for start, end in read(rest[0], lo, hi):
+                if len(rest) == 1:
+                    return start, end
+                tail = chain(rest[1:], end + 1, end + 1 + ASIDE_CHARS)
+                if tail:
+                    return start, tail[1]
+            return None
+        found = chain(pieces, 0, None)
+        return text[found[0]:found[1] + 1] if found else None
+    words = quote.split(' ')
+    for cut in range(ELIDED_WORDS, len(words) - ELIDED_WORDS + 1):
+        head, tail = ' '.join(words[:cut]), ' '.join(words[cut:])
+        for start, end in read(head):
+            for after, last in read(tail, end + 1, end + 2 + ASIDE_CHARS):
+                if _set_off(text, end, after):
+                    return text[start:last + 1]
     return None
 
 

@@ -9,7 +9,13 @@ The separate CNW research arm retains its registered inputs and scoreboard.
 A call's evidence quote must be the issuer's own words. Since day-158 a quote that
 leaves out one of the text's parenthetical asides, such as '(the "Assets")', or
 differs only in curly quotes, dashes or spacing, is matched to the text and printed
-as the text's own span (`news_edition.verbatim_span`). A paraphrase still fails.
+as the text's own span (`news_edition.verbatim_span`). Since day-159 a quote that
+leaves words out is read as well, in two shapes only: an ellipsis it marks ('...',
+'…', '[...]'), each piece three words or more, in order, at most two gaps of at
+most 120 characters; or one aside set off by commas or dashes that it skips
+unmarked, within one sentence. An ellipsis at either end only trims the quote.
+The edition prints the text's own span, the words left out included. A paraphrase,
+an added word, or a word dropped anywhere else (a 'not', say) still fails.
 
 | Time ET | Worker check | Receipt |
 |---|---|---|
