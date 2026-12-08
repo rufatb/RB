@@ -41,6 +41,29 @@
   prose while its own table showed it lost; the table is right.
 * `tests/test_news_desk_day160.py`: 7 tests; 6 fail with the change reverted (the
   seventh pins that a section from before is unchanged). The full suite passed: 3,598 tests.
+* **The owner, the evening of 12-08:** backtest the flagged calls, show the email
+  with the flag, and the P&L of 100 random flagged picks.
+  * **A preview, not a report** (Gmail `1a257a72fe7255ec`, "RB Flag Preview —
+    2026-12-08 — …"; the subject never reads "RB Daily Report — "). 12-08's frozen
+    report with the bar as of that morning, under a labelled banner. Without the bar
+    it re-renders byte for byte as the 09:48 payload. Nothing recorded; the 12-08
+    DDA export is unchanged.
+  * **In-sample** (`newsdesk_flag_backtest.py`, `data/newsdesk_flag_backtest_day160b.json`;
+    09:45 → close raw, $10,000 a pick, less 0.13%), 10-02 → 12-08:
+
+    | Calls | Right | Raw a call | Net, $10k each |
+    |---|---|---:|---:|
+    | flagged | 78 of 127 | +0.64% | +$6,492 |
+    | the top two rows (first two material) | 43 of 77 | +0.35% | +$1,695 |
+    | not flagged | 69 of 139 | −0.07% | −$2,802 |
+
+  * **100 random flagged picks** (10,000 sets drawn whole session by session, seed
+    160): median +$5,061, 90% between +$1,104 and +$9,000, 1.8% of sets lose. The
+    top two rows: median +$2,153, 16% lose.
+  * **Told the owner:** the flag was chosen on this record; on the July–September
+    replay its two legs were flat (confidence ≥ 0.60 +0.06%, material +0.04%) and
+    the replay's answers are gone, so the flag itself cannot be checked there; the
+    forward test decides.
 
 ## Day159b — lab item 21: NULL, rejection #76; 12-08's morning; Part 6 lost CP.TO's answer (2026-12-08)
 
