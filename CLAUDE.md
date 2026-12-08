@@ -64,6 +64,12 @@
     replay its two legs were flat (confidence ≥ 0.60 +0.06%, material +0.04%) and
     the replay's answers are gone, so the flag itself cannot be checked there; the
     forward test decides.
+  * **Asked next: buy only the flagged LONGs that open below the prior close?**
+    No (descriptive, 09:45 → close raw, 108 flagged longs over 39 sessions):
+    opened below 31 of 52 right, +0.55% a pick; at or above 36 of 56, +0.72%;
+    difference −0.17% (t = −0.38; on the 17 sessions with both +0.09%,
+    t = 0.19). No "recovery" from the open either (+0.76% against +1.31%). The
+    filter halves the trades and adds no accuracy.
 
 ## Day159b — lab item 21: NULL, rejection #76; 12-08's morning; Part 6 lost CP.TO's answer (2026-12-08)
 
