@@ -1,5 +1,62 @@
 # Working notes for this repo
 
+## Day159b — lab item 21: NULL, rejection #76; 12-08's morning; Part 6 lost CP.TO's answer (2026-12-08)
+
+* **Lab item 21: NULL, rejection #76** (`AUDIT_day159_riskoff_beta.md`;
+  `riskoff_beta.py --run`, scoring 7774a68; `data/riskoff_beta_day159.json`;
+  32 s, no model).
+  * On a risk-off morning (SPY's pre-market move at 08:45 ≤ −0.40%) the
+    low-beta fifth LONG and the high-beta fifth SHORT, the mirror on a risk-on
+    one, 09:45 → close against XIU: −0.018% a setup over 13,995 setups,
+    t = −0.30, 50.3% right.
+  * Risk-off −0.022%, risk-on −0.015% (each t = −0.21); the blocks disagree;
+    placebo p 0.92.
+  * Powered: a planted 0.20% shows at t = 3.30 (smallest detectable 0.17%).
+  * The secondary panels disagree: the list's ten years +0.067% (t = 2.05,
+    today's list), the point-in-time S&P 500 −0.0001%.
+  * Beside it: the market's part removed +0.045% (t = 0.89); XIU itself, sided
+    by the read, −0.059% (t = −1.23), day-147c's null again; open → 09:45,
+    before the entry, +0.004%.
+  * Nothing live changes; the VIX stays in the brief as context.
+* **Next lab step:** no free row is left again; the next slot proposes and
+  registers a new free item.
+* **12-08's morning was on time.** The machine restarted at 08:50 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a255f1e8bcc666d` | LONG SU.TO, SHORT APTX.TO |
+  | Open check | 09:31 | `1a256112ba75fe57` | KEEP both |
+  | Report | 09:48 | `1a25620c3e03e9fe` | NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG SU.TO (Claude 0.53; 2 of 4 endorse, DeepSeek and
+    Gemini abstaining) and SHORT APTX.TO (Claude 0.55; 3 of 4). The council's
+    own choice: SHORT MX.TO (4 of 4) and SHORT APTX.TO (3 of 4).
+  * APTX opened 4.6% lower, the short's way, on Apotex's ~$653M bought deal,
+    announced Monday at 16:15.
+  * Claude's desk (sealed 08:54:56) and ballot came through OpenRouter.
+  * The received HTML VERIFIED (edition `a6444d5dc45e…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records 2d358f1 (report run) and 4871e6a (open check); the pre-open desk
+    d2f0d30 (5 calls, 3 material: CP, MDA, STN). Page v58. The watchdog, the
+    warm-up and the bridge stood down.
+* **Part 6 read PARTIAL: 1 verified read across 18 candidate issuers.**
+  * 9 had no issuer text (CNW releases with no FMP copy: ALA, APTX, CAE, CM,
+    GRGD, MDA, MFI, RGSI, TD); 5 were under the floors; 2 had no liquidity
+    read (Yahoo refused the chart: GLXY.TO, PAIN.TO).
+  * 2 were asked. LONG STN.TO 0.60 verified (Stantec's 2027–2029 plan). CP.TO
+    (CPKC's 25 tentative U.S. labour agreements; FMP's text, 815 characters)
+    went unanswered after its retry.
+  * Re-asked five times since for diagnosis (not recorded), alone twice and
+    in the morning's two-release batch three times: every answer validated
+    (LONG 0.55–0.70, quoting 'reached 25 new tentative collective bargaining
+    agreements …').
+  * The edition keeps neither the reply nor the check that refused it, so
+    the morning's cause cannot be seen.
+  * The research arm read 10 releases and lost none: SHORT APTX.TO 0.75, LONG
+    ALA.TO 0.70, LONG GRGD.TO 0.65, LONG CP.TO, MDA.TO and MFI.TO 0.60, LONG
+    RGSI.TO 0.55.
+
 ## Day159 — 12-07's morning; Part 6 PARTIAL, OpenText's answer lost to the quote rule, fixed; lab item 21 registered (2026-12-07)
 
 * **12-07's morning was on time.** The machine restarted at 08:13 ET with the
@@ -5289,14 +5346,15 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **75 rejections through
-day-158 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **76 rejections through
+day-159 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
 desk's top two and its material calls, day-155b; #73 the hedge line's live
 record, day-156h; #74 a heavy-volume move against the sector, day-157; #75 a
-close at the 52-week extreme, day-158);
+close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
+day-159);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On

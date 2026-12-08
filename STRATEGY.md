@@ -6481,3 +6481,41 @@ count.
   The open prices what the prior session showed (day-118, day-122); following
   the last move was null before (#47, #61). Not a finding.
 * **Counts:** 75 rejections through day-158; 5 adoptions.
+
+## Day-159: REJECTION #76 — a risk-off morning and beta, Claude's VIX thesis: null, on both reads
+
+Council lab item 21, registered 12-07 (`PREREGISTER_day159_riskoff_beta.md`),
+run once on 12-08 by `riskoff_beta.py --run` (scoring 7774a68, committed before
+any return). Read `AUDIT_day159_riskoff_beta.md`; summary
+`data/riskoff_beta_day159.json`. Cached bars only, plus FMP daily bars for the
+12-07 anecdote.
+* **The question.** All four of Claude's nominations on 12-07 rested on the
+  VIX's rise before the open: LONG TRP.TO and FTS.TO as defensives, SHORT
+  CLS.TO and HUT.TO as high beta. On a risk-off morning (SPY's pre-market move
+  at 08:45 ≤ −0.40%), does the low-beta fifth (LONG) beat the high-beta fifth
+  (SHORT) from 09:45 to the close, against XIU, with the mirror on a risk-on
+  morning (≥ +0.40%)? Beta on XIU over the prior 60 sessions.
+* **The population:** the 150 names, 2024-01 → 2026-10-29: 14,170 setups over
+  243 sessions (102 risk-off, 141 risk-on), as registered; 13,995 scored.
+* **NULL, powered.**
+  * Following the read through beta: −0.018% a setup, t = −0.30, 50.3% right.
+  * Both reads' legs read nothing: risk-off −0.022%, risk-on −0.015% (each
+    t = −0.21). The blocks disagree (+0.10, −0.12, −0.18, +0.13%); the placebo
+    p is 0.92.
+  * The secondary panels disagree: the list's ten years +0.067% (t = 2.05, a
+    rule on today's list); the point-in-time S&P 500 −0.0001%.
+  * A planted 0.20% shows at t = 3.30; the smallest detectable effect is
+    0.17%.
+* **Beside it:**
+  * with the market's part removed (the rotation the thesis names): +0.045%,
+    t = 0.89; risk-off mornings +0.13% (t = 1.66). Below every bar;
+  * XIU itself, sided by the read: −0.059%, t = −1.23. Day-147c again (#62):
+    nothing at 09:45 reads the market after 09:45;
+  * the VIX's own 09:35 read −0.010%; open → 09:45, before the entry, +0.004%;
+  * on 12-07 only FTS.TO of the four nominations followed the read through
+    beta (low fifth); CLS.TO and HUT.TO (betas 1.91 and 1.96) were not in the
+    high fifth that morning. An anecdote.
+* **So:** nothing live changes, and the VIX stays in the brief as context. A
+  beta spread on a risk read is mostly the market's direction after 09:45,
+  which nothing at 09:45 reads; the rest does not show.
+* **Counts:** 76 rejections through day-159; 5 adoptions.
