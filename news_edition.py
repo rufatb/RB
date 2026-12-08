@@ -460,27 +460,97 @@ def validate(reply, batch):
     return valid
 
 
+REJECTED_QUOTE = 200
+
+
+def rejections(reply, batch, valid):
+    """{id: {'why', ...}} for each item of the batch the reply left without a
+    valid answer: the first check that refused it, in validate's order, with
+    the model's side, confidence and quote (day-159b). It names a refusal and
+    changes none: on 12-07 (OTEX.TO) and 12-08 (CP.TO) an asked release was lost
+    after its retry and the edition kept no trace of why."""
+    from diagnostics import safe_detail
+    rows = reply.get('calls') if isinstance(reply, dict) else None
+    if not isinstance(rows, list):
+        return {item['id']: {'why': 'no calls list'} for item in batch if item['id'] not in valid}
+    allowed, _ = desk.parse(reply, batch)
+    supplied = {item['id']: [row.get('text') or '' for row in item['releases']] for item in batch}
+    out = {}
+    for item in batch:
+        ident = item['id']
+        if ident in valid:
+            continue
+        mine = [row for row in rows if isinstance(row, dict) and row.get('id') == ident]
+        row = mine[0] if mine else {}
+        evidence, invalidation = row.get('evidence_quote'), row.get('invalidation')
+        side = str(row.get('side') or '').upper()
+        if not mine:
+            why = 'not answered'
+        elif len(mine) > 1:
+            why = 'answered twice'
+        elif ident not in allowed:
+            why = 'invalid side' if side not in ('LONG', 'SHORT') else 'confidence outside 0.5-1'
+        elif row.get('ticker') != item['ticker']:
+            why = 'ticker does not match'
+        elif not isinstance(row.get('material'), bool):
+            why = 'material is not true or false'
+        elif not allowed[ident]['reason']:
+            why = 'no reason'
+        elif not (isinstance(invalidation, str) and invalidation.strip()):
+            why = 'no invalidation'
+        elif not (isinstance(evidence, str) and 16 <= len(evidence.strip()) <= 180):
+            why = 'quote length outside 16-180'
+        elif not any(verbatim_span(evidence, text) for text in supplied[ident]):
+            why = 'quote not in the issuer text'
+        else:
+            why = 'refused'
+        entry = {'why': why}
+        if mine:
+            entry['side'] = safe_detail(side, 12)
+            conf = row.get('confidence')
+            entry['confidence'] = conf if isinstance(conf, (int, float)) and not isinstance(conf, bool) else None
+        if isinstance(evidence, str):
+            entry['quote'] = safe_detail(evidence, REJECTED_QUOTE)
+        out[ident] = entry
+    return out
+
+
 def answer(events, texts, *, ask=desk.ask, remaining, clock):
-    """Retry only missing IDs, within the same model and edition deadline."""
-    calls, receipt = {}, Counter()
+    """Retry only missing IDs, within the same model and edition deadline.
+
+    Returns (calls, receipt, lost): `lost` names, for each id still without a
+    valid answer, every attempt and the check that refused it (day-159b)."""
+    calls, receipt, tried = {}, Counter(), {}
     pending = desk.items(events, 'full', texts)
+
+    def note(batch, why, attempt):
+        for item in batch:
+            entry = why.get(item['id']) if isinstance(why, dict) else {'why': why}
+            if entry:
+                tried.setdefault(item['id'], []).append({'attempt': attempt + 1, **entry})
+
     for attempt in range(2):
         retry = []
         for batch in desk.batches(pending):
             started = clock()
             if remaining() < 4:
                 receipt['deadline'] += len(batch)
+                note(batch, 'deadline', attempt)
                 continue
             try:
                 reply, model = ask(batch, timeout=min(35, remaining()), system_prompt=PRODUCTION_PROMPT)
                 valid = validate(reply, batch) if model == desk.MODEL else {}
+                why = (rejections(reply, batch, valid) if model == desk.MODEL
+                       else f'answered by another model ({model})')
             except Exception as exc:
                 receipt[type(exc).__name__] += len(batch)
-                valid, model = {}, None
+                valid, model, why = {}, None, f'request failed: {type(exc).__name__}'
             completed = clock()
             if remaining() <= 0:
                 receipt['deadline'] += len(batch)
+                note(batch, 'deadline', attempt)
                 continue
+            note([item for item in batch if item['id'] not in valid], why, attempt)
             for item in batch:
                 ident = item['id']
                 if ident in valid:
@@ -492,7 +562,8 @@ def answer(events, texts, *, ask=desk.ask, remaining, clock):
         pending = retry
         if not pending:
             break
-    return calls, dict(receipt)
+    lost = {ident: attempts for ident, attempts in sorted(tried.items()) if ident not in calls}
+    return calls, dict(receipt), lost
 
 
 def stage(root, *, now=None, clock=local_now, chart=desk.daily_chart, fetch_body=issuer_text,
@@ -571,7 +642,7 @@ def stage(root, *, now=None, clock=local_now, chart=desk.daily_chart, fetch_body
     excluded = Counter(reason for _, _, reason in prepared if reason)
     events = [event for event, _, _ in prepared if event]
     texts = {url: content for _, parts, _ in prepared for url, content in parts.items()}
-    answered, model_receipt = answer(events, texts, ask=ask, remaining=remaining, clock=clock)
+    answered, model_receipt, lost = answer(events, texts, ask=ask, remaining=remaining, clock=clock)
     calls = []
     for event in events:
         response = answered.get(event['id'])
@@ -606,10 +677,21 @@ def stage(root, *, now=None, clock=local_now, chart=desk.daily_chart, fetch_body
               'status': status, 'reason': ', '.join(gaps) or None, 'coverage': cov,
               'window_start': start.isoformat(), 'window_end': end.isoformat(), 'sealed_at': clock().isoformat(),
               'candidates': len(groups), 'events': len(events), 'answered': len(answered), 'excluded': dict(excluded),
-              'problems': model_receipt, 'calls': calls, 'featured': qualified,
+              'problems': model_receipt, 'lost': lost, 'calls': calls, 'featured': qualified,
               'prompt_version': VERSION, 'parent_edition_id': original.get('edition_id') if original else None}
     record['edition_id'] = digest(record)
     return save_first(path, record)
+
+
+def stage_summary(record):
+    """The stage command's one line for the morning log: the edition's counts,
+    and each id still without a valid answer with the check that refused each
+    attempt (day-159b). An edition from before carries no `lost`."""
+    summary = {key: record[key] for key in ('edition_id', 'status', 'candidates', 'answered', 'reason')}
+    if record.get('lost'):
+        summary['lost'] = {ident: [attempt.get('why') for attempt in attempts]
+                           for ident, attempts in record['lost'].items()}
+    return summary
 
 
 def edition_lines(record):
@@ -813,7 +895,7 @@ def main(argv=None):
             save_first(path, {'subject': f"RB News Desk — {record['session']} — coverage update",
                               'edition_id': record['edition_id'], 'text': '\n'.join(lines),
                               'html': markdown_html('\n'.join(lines))})
-        print(json.dumps({key: record[key] for key in ('edition_id', 'status', 'candidates', 'answered', 'reason')}))
+        print(json.dumps(stage_summary(record)))
         return 0 if record['status'] in {'READY', 'LATE'} else 6
     except (ValueError, OSError) as exc:
         print(json.dumps({'status': 'UNAVAILABLE', 'error': type(exc).__name__}), file=sys.stderr)

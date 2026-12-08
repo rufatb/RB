@@ -51,8 +51,17 @@
     in the morning's two-release batch three times: every answer validated
     (LONG 0.55–0.70, quoting 'reached 25 new tentative collective bargaining
     agreements …').
-  * The edition keeps neither the reply nor the check that refused it, so
-    the morning's cause cannot be seen.
+  * The edition kept neither the reply nor the check that refused it, so the
+    morning's cause cannot be seen.
+  * **Fixed: the edition now keeps why** (`news_edition.rejections`, the
+    sealed edition's `lost`, `stage_summary`; display only, not a registered
+    test; `NEWS_DESK_OPERATIONS.md`). For each asked release still without a
+    valid answer it records every attempt, the first check that refused it,
+    and the model's side, confidence and quote; the stage's log line names
+    them. Validation, the labels, the email and the DDA export are unchanged
+    (`lost` is never exported).
+  * `tests/test_news_edition_lost.py`: 5 tests, all failing with the change
+    reverted. The full suite passed: 3,591 tests.
   * The research arm read 10 releases and lost none: SHORT APTX.TO 0.75, LONG
     ALA.TO 0.70, LONG GRGD.TO 0.65, LONG CP.TO, MDA.TO and MFI.TO 0.60, LONG
     RGSI.TO 0.55.

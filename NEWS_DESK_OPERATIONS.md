@@ -17,6 +17,17 @@ unmarked, within one sentence. An ellipsis at either end only trims the quote.
 The edition prints the text's own span, the words left out included. A paraphrase,
 an added word, or a word dropped anywhere else (a 'not', say) still fails.
 
+Since day-159b the sealed edition also keeps `lost` (`news_edition.rejections`).
+For each release it asked about and still has no valid answer for, it records every
+attempt with the first check that refused it, and the model's own side, confidence
+and quote. The checks are: not answered, answered twice, invalid side, confidence
+outside 0.5-1, ticker does not match, material is not true or false, no reason, no
+invalidation, quote length outside 16-180, and quote not in the issuer text; a
+failed request or the deadline is named as such. The stage command's log line names
+them (`stage_summary`). Validation, the labels, the email and the DDA export are
+unchanged, and `lost` is never exported. On 12-07 (OTEX.TO) and 12-08 (CP.TO) an
+asked release was lost after its retry and nothing said why.
+
 | Time ET | Worker check | Receipt |
 |---|---|---|
 | Overnight, every 10 minutes | Capture permitted CNW channels on a persistent host | `$RB_STATE_DIR/news_wire` and `newswire_reads.jsonl` |
