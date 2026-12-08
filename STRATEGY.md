@@ -6519,3 +6519,28 @@ any return). Read `AUDIT_day159_riskoff_beta.md`; summary
   beta spread on a risk read is mostly the market's direction after 09:45,
   which nothing at 09:45 reads; the rest does not show.
 * **Counts:** 76 rejections through day-159; 5 adoptions.
+
+## Day-160: the owner's decision — a flag on the news desk's calls that clear one bar (display only, judged forward; not a test result)
+
+The owner, 12-08: name the one or two news desk calls the past supports best, in the
+email and in their app. Read `AUDIT_day160_newsdesk_review.md`; registered in
+`PREREGISTER_day160_newsdesk_bar.md`.
+* **The window decides the number.** From the open (the owner's audit) the FULL arm
+  made +0.49% a call raw. From 09:45, the entry the email allows, it made +0.13% a
+  call against XIU (t = 1.02, 50.6% right).
+* **One split separated on 09:45 → close against XIU** (10-02 → 12-07, 257 calls):
+  * material with the model's own confidence ≥ 0.60: +0.59% a call (t = 3.06);
+  * every other call: −0.28%;
+  * per session +0.65% (t = 2.67); both halves held.
+* **Nothing else separated** (|t| ≤ 1.3): the release's kind, the gap, the first
+  fifteen minutes (volume, range, move), liquidity, volatility, the run into the
+  news, the 52-week position, the HEADLINE and pre-open asks agreeing.
+* **Among the flagged, the order picked nothing.** The first row made +0.18% a call
+  and the second +0.82%. The flag marks them all.
+* **What ships:**
+  * a "★ Flag" column and two lines under Part 6's research table, frozen;
+  * `flagged` and `research_flag` in the DDA export;
+  * no change to the order, the ledger or any test.
+* **Judged forward from 12-09:** harm check at 20 sessions, decision at 40
+  (`news_desk.flag_verdict`).
+* **Not claimed:** that a flagged call will be right. Not a numbered adoption.

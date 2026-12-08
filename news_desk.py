@@ -695,17 +695,25 @@ def research_lines(research):
     material = sorted((c for c in calls if _is_material(c.get('material'))),
                       key=lambda c: (deal_closed(c.get('title')), order_key(c)))
     routine = [c for c in calls if not _is_material(c.get('material'))]
+    # day-160: a section carrying the bar marks the calls that clear it; one from before does not
+    bar = research.get('bar') if isinstance(research.get('bar'), dict) and research['bar'].get('version') == BAR else None
     if material:
-        out += ['', '| # | Call | Own conf. | Release | Why |', '|---|---|---:|---|---|']
+        if bar:
+            out += ['', f'| # | Call | Own conf. | {BAR_MARK} Flag | Release | Why |', '|---|---|---:|---|---|---|']
+        else:
+            out += ['', '| # | Call | Own conf. | Release | Why |', '|---|---|---:|---|---|']
         for i, c in enumerate(material, 1):
             when = _when(c.get('first_at'))
-            out.append(f"| {i} | {c['side']} {c['ticker']} | {float(c['confidence']):.2f} | "
-                       f"{(when + ' ') if when else ''}{str(c.get('title'))[:80].replace('|', '/')} | "
+            out.append(f"| {i} | {c['side']} {c['ticker']} | {float(c['confidence']):.2f} |"
+                       + (_bar_cell(c, bar) if bar else '') +
+                       f" {(when + ' ') if when else ''}{str(c.get('title'))[:80].replace('|', '/')} | "
                        f"{str(c.get('reason'))[:160].replace('|', '/')} |")
         for c in material:
             if deal_closed(c.get('title')):
                 out.append(f"⚠ {c['side']} {c['ticker']} is no trade: its release says its takeover "
                            "has closed, so the shares sit at the deal price until they are delisted.")
+        if bar:
+            out += bar_lines(bar, [c for c in material if not deal_closed(c.get('title'))])
     else:
         out.append('No release the model marked material today.')
     if routine:
@@ -758,7 +766,9 @@ def research_section(state_dir, now, path=LEDGER):
             # day-155b (owner, 2026-11-24): the email's table is numbered, carries one side
             # per row and sets routine releases apart; the record of each kind of row is
             # frozen here. A section from before carries neither and renders as it did.
-            'layout': LAYOUT, 'rank_record': rank_record(path, before=now.date().isoformat())}
+            'layout': LAYOUT, 'rank_record': rank_record(path, before=now.date().isoformat()),
+            # day-160 (owner, 2026-12-08): the bar and its record, frozen with the section
+            'bar': bar_section(path, before=now.date().isoformat())}
 
 
 # ── day-155b: the email's order and the record of each kind of row ──────────
@@ -842,18 +852,204 @@ def rank_line(rec):
         return None
 
 
+# ── day-160: the desk's bar, a flag on the calls that clear it ──────────────
+#
+# The owner, 2026-12-08: which one or two of the desk's calls to take. On the record
+# (10-02 → 12-07, 257 scored calls, 09:45 → close against XIU) one split separates:
+# the calls the model marked material AND gave its own confidence of 0.60 or more made
+# +0.59% a call (t = 3.06, 69 of 122 right); every other call −0.28%. Nothing else read
+# at 09:45 separated (the release's kind, the gap, the first fifteen minutes, liquidity,
+# volatility, the run into the news, the HEADLINE and pre-open asks agreeing), and inside
+# the bar the email's own order picked nothing: its first row made +0.18% a call, the
+# others +0.6%. So every call that clears the bar is flagged, never a "best one".
+# Display only, frozen with the section: the order, the ledger and the edition are
+# unchanged, and a section from before renders as it did. Chosen on that record, so it
+# is judged forward from 12-09 (PREREGISTER_day160_newsdesk_bar.md).
+
+BAR = 'day160'
+BAR_CONFIDENCE = 0.60
+BAR_FORWARD = '2026-12-09'
+BAR_MARK = '★'
+
+
+def clears_bar(c, bar=None):
+    """True when a call is material and its own confidence is at least the bar's."""
+    cut = float((bar or {}).get('confidence', BAR_CONFIDENCE))
+    try:
+        return _is_material(c.get('material')) and float(c.get('confidence')) >= cut - 1e-9
+    except (TypeError, ValueError):
+        return False
+
+
+def bar_record(path=LEDGER, before=None, forward=BAR_FORWARD):
+    """The FULL arm's record, 09:45 -> close against XIU, on sessions before
+    `before`: the calls that clear the bar against the rest, and inside the bar the
+    first in the email's order against the others; the same from `forward` on, the
+    registered forward test's sessions. Display only: None when there is nothing
+    to show or anything fails."""
+    try:
+        by = {}
+        for r in read(path):
+            if r.get('arm') != 'full' or (before and r.get('session', '') >= before) or deal_closed(r.get('title')):
+                continue
+            by.setdefault(r['session'], {}).setdefault(r['ticker'], r)
+
+        def split(sessions):
+            clear, below, first, others, ds = [], [], [], [], []
+            for s in sessions:
+                ordered = sorted(by[s].values(), key=order_key)
+                c = [(i, _num(r.get('w945'))) for i, r in enumerate(x for x in ordered if clears_bar(x))]
+                b = [_num(r.get('w945')) for r in ordered if not clears_bar(r)]
+                c, b = [(i, y) for i, y in c if y is not None], [y for y in b if y is not None]
+                clear += [y for _, y in c]
+                below += b
+                first += [y for i, y in c if i == 0]
+                others += [y for i, y in c if i > 0]
+                if c and b:
+                    ds.append(sum(y for _, y in c) / len(c) - sum(b) / len(b))
+            stat = lambda v: {'calls': len(v), 'right': sum(x > 0 for x in v),
+                              'mean': round(sum(v) / len(v), 3) if v else None}
+            t_ = None
+            if len(ds) >= 3:
+                m = sum(ds) / len(ds)
+                sd = math.sqrt(sum((d - m) ** 2 for d in ds) / (len(ds) - 1))
+                t_ = round(m / (sd / math.sqrt(len(ds))), 2) if sd else None
+            return {'sessions': len(ds), 'clear': stat(clear), 'below': stat(below),
+                    'first': stat(first), 'others': stat(others), 't': t_}
+
+        allsessions = sorted(by)
+        out = split(allsessions)
+        if not out['clear']['calls'] or not out['below']['calls']:
+            return None
+        out['since'] = allsessions[0] if allsessions else None
+        out['forward'] = split([s for s in allsessions if s >= forward])
+        return out
+    except Exception:
+        return None
+
+
+FLAG_HARM, FLAG_DECISION, FLAG_FINAL = 20, 40, 80
+FLAG_PLANTED, FLAG_DRAWS, FLAG_SEED = 0.50, 10_000, 160
+
+
+def flag_verdict(path=LEDGER, forward=BAR_FORWARD, draws=FLAG_DRAWS, seed=FLAG_SEED):
+    """PREREGISTER_day160_newsdesk_bar.md, computed from the ledger alone: per
+    session from `forward` with a flagged and an unflagged scored call, the
+    flagged calls' mean w945 minus the rest's. PENDING before 20 sessions; HARM
+    when the first 20 read t <= -2; from 40 the decision on the first 40 (80 for
+    the final look): CONFIRMED, SHORT (runs on to 80), NOT_SHOWN (at 80) or
+    UNDERPOWERED (a planted 0.50% shows below t = 3)."""
+    import numpy as np
+    by = {}
+    for r in read(path):
+        if (r.get('arm') != 'full' or r.get('session', '') < forward or deal_closed(r.get('title'))
+                or _num(r.get('w945')) is None):
+            continue
+        by.setdefault(r['session'], {}).setdefault(r['ticker'], r)
+    rows = []
+    for s in sorted(by):
+        f = [_num(r['w945']) for r in by[s].values() if clears_bar(r)]
+        o = [_num(r['w945']) for r in by[s].values() if not clears_bar(r)]
+        if f and o:
+            rows.append((s, sum(f) / len(f) - sum(o) / len(o), f))
+    n = len(rows)
+
+    def t_of(v):
+        v = np.asarray(v, float)
+        if len(v) < 2:
+            return float(v.mean()) if len(v) else None, None, None
+        se = float(v.std(ddof=1) / np.sqrt(len(v)))
+        return float(v.mean()), se, (float(v.mean()) / se if se else None)
+
+    out = {'sessions': n, 'forward_from': forward}
+    if n < FLAG_HARM:
+        return dict(out, status='PENDING')
+    if n < FLAG_DECISION:
+        m, se, t = t_of([d for _, d, _ in rows[:FLAG_HARM]])
+        return dict(out, status='HARM' if t is not None and t <= -2 else 'PENDING', look=FLAG_HARM,
+                    mean=round(m, 4), t=None if t is None else round(t, 2))
+    final = n >= FLAG_FINAL
+    look = rows[:FLAG_FINAL if final else FLAG_DECISION]
+    d = np.array([x for _, x, _ in look])
+    m, se, t = t_of(d)
+    rng = np.random.default_rng(seed)
+    flips = rng.choice((-1.0, 1.0), size=(draws, len(d)))
+    p = float(np.mean((flips * d).mean(axis=1) >= m))
+    half = len(d) // 2
+    halves = [float(d[:half].mean()), float(d[half:].mean())]
+    own = [y for _, _, f in look for y in f]
+    own_mean = sum(own) / len(own)
+    planted = FLAG_PLANTED / se if se else None
+    ok = (t is not None and t >= 3 and p < 0.01 and all(h > 0 for h in halves)
+          and own_mean - COST > 0)
+    status = ('UNDERPOWERED' if planted is None or planted < 3 else 'CONFIRMED' if ok
+              else 'NOT_SHOWN' if final else 'SHORT')
+    return dict(out, status=status, look=len(look), final=final, mean=round(m, 4),
+                t=None if t is None else round(t, 2), placebo_p=round(p, 4),
+                halves=[round(h, 4) for h in halves], flagged_mean=round(own_mean, 4),
+                t_planted=None if planted is None else round(planted, 2))
+
+
+def bar_section(path=LEDGER, before=None):
+    return {'version': BAR, 'confidence': BAR_CONFIDENCE, 'forward_from': BAR_FORWARD,
+            'record': bar_record(path, before=before)}
+
+
+def bar_lines(bar, calls):
+    """The bar's lines under the table, from the frozen section: today's calls that
+    clear it, and its record. [] for a section from before."""
+    if not isinstance(bar, dict) or bar.get('version') != BAR:
+        return []
+    cut = float(bar.get('confidence', BAR_CONFIDENCE))
+    clear = [c for c in sorted(calls, key=order_key) if clears_bar(c, bar) and not deal_closed(c.get('title'))]
+    head = (f"{BAR_MARK} Flagged (marked material, its own confidence {cut:.2f} or more): "
+            + (', '.join(f"{c['side']} {c['ticker']}" for c in clear) if clear else 'none today') + '.')
+    out = [head]
+    rec = bar.get('record')
+    try:
+        if isinstance(rec, dict):
+            part = lambda k, r=rec: '%d of %d right (%+.2f%% a call)' % (r[k]['right'], r[k]['calls'], r[k]['mean'])
+            line = ('Record since %s, 09:45 to the close against the market: the flagged calls %s; '
+                    'the rest %s.' % (rec.get('since') or 'the start', part('clear'), part('below')))
+            if rec.get('first', {}).get('calls') and rec.get('others', {}).get('calls'):
+                line += (' Among the flagged the table\'s order picks nothing: its first row %s, the others %s, '
+                         'so no single call is singled out.' % (part('first'), part('others')))
+            fwd = rec.get('forward') or {}
+            if fwd.get('clear', {}).get('calls'):
+                line += (' From %s (the forward test): flagged %s, the rest %s.'
+                         % (bar.get('forward_from'), part('clear', fwd), part('below', fwd)))
+            out.append(line + ' Not proven: chosen on this record and judged forward '
+                              '(PREREGISTER_day160_newsdesk_bar.md).')
+    except Exception:                     # display only; the mark still prints
+        pass
+    return out
+
+
+def _bar_cell(c, bar):
+    # a release saying the issuer's own takeover has closed is no trade, so it is never marked
+    return f" {BAR_MARK} |" if clears_bar(c, bar) and not deal_closed(c.get('title')) else ' |'
+
+
 def _clear_lines(sec, out):
     """Day-155b's email table: material calls in the email's order, numbered,
-    one side each; routine releases on one line with no side; the record."""
+    one side each; routine releases on one line with no side; the record.
+    Day-160: a section carrying the bar adds its column and its lines."""
     calls = sorted(sec.get('calls') or [], key=order_key)
     material = [c for c in calls if _is_material(c.get('material'))]
     routine = [c for c in calls if not _is_material(c.get('material'))]
+    bar = sec.get('bar') if isinstance(sec.get('bar'), dict) and sec['bar'].get('version') == BAR else None
     if material:
-        out += ['', '| # | Call | Own conf. | Release | Why |', '|---|---|---:|---|---|']
+        if bar:
+            out += ['', f'| # | Call | Own conf. | {BAR_MARK} Flag | Release | Why |', '|---|---|---:|---|---|---|']
+        else:
+            out += ['', '| # | Call | Own conf. | Release | Why |', '|---|---|---:|---|---|']
         for i, c in enumerate(material, 1):
-            out.append(f"| {i} | {c['side']} {c['ticker']} | {float(c['confidence']):.2f} | "
-                       f"{str(c.get('title'))[:80].replace('|', '/')} | "
+            out.append(f"| {i} | {c['side']} {c['ticker']} | {float(c['confidence']):.2f} |"
+                       + (_bar_cell(c, bar) if bar else '') +
+                       f" {str(c.get('title'))[:80].replace('|', '/')} | "
                        f"{str(c.get('reason'))[:160].replace('|', '/')} |")
+        if bar:
+            out += bar_lines(bar, calls)
     else:
         out.append('No release the model marked material today.')
     if routine:

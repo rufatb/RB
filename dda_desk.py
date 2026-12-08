@@ -410,11 +410,24 @@ def public_news(news, session):
         if isinstance(research, list):
             research_fields = ('session', 'ticker', 'side', 'arm', 'material', 'confidence',
                                'reason', 'title', 'url', 'first_at', 'asked_at')
+            # day-160 (owner, 2026-12-08): a section carrying the desk's flag marks each call that
+            # clears it (`flagged`) and exports the rule with its frozen record (`research_flag`);
+            # one from before exports as it did.
+            import news_desk
+            bar = (news.get('research') or {}).get('bar')
+            bar = bar if isinstance(bar, dict) and bar.get('version') == news_desk.BAR else None
             projection['research_calls'] = [
-                {field: row.get(field) for field in research_fields}
+                dict({field: row.get(field) for field in research_fields},
+                     **({'flagged': news_desk.clears_bar(row, bar)
+                         and not news_desk.deal_closed(row.get('title'))} if bar else {}))
                 for row in research[:100]
                 if isinstance(row, dict) and row.get('session') == session and row.get('arm') == 'full'
             ]
+            if bar:
+                projection['research_flag'] = {
+                    'version': bar['version'], 'rule': 'material and own confidence >= %.2f' % float(bar['confidence']),
+                    'forward_from': bar.get('forward_from'), 'record': bar.get('record'),
+                    'registration': 'PREREGISTER_day160_newsdesk_bar.md'}
     return projection
 
 

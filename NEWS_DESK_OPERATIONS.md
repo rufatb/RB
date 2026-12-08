@@ -46,6 +46,15 @@ The News Desk timers read and record status without sending email.
 The existing interactive morning runner can use the final capture and edition
 without the timers. Persistent capture and timed alerts require the host.
 
+The research table's flag (day-160, the owner's request of 2026-12-08). A research
+call that the model marked material, with its own confidence of 0.60 or more, carries
+"★" in the table's Flag column. A release saying the issuer's own takeover has closed is
+never marked. Under the table one line names the flagged calls and one gives the
+flag's record, frozen at publication; the DDA export gives each `research_calls` row
+`flagged` and adds `research_flag`. Every flagged call is marked, and none is singled
+out: on the record the table's order did not pick among them. Display only; judged
+forward from 12-09 (`PREREGISTER_day160_newsdesk_bar.md`, `news_desk.flag_verdict`).
+
 Issuer text (day-157, 2026-12-02): newswire.ca refuses its release pages to
 this host, so a CNW release is verified from FMP's copy of the same release:
 FMP's press row at the same address or, since FMP's copies sit on PR Newswire,

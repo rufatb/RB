@@ -1,5 +1,47 @@
 # Working notes for this repo
 
+## Day160 — the news desk reviewed end to end; a flag on its calls that clear one bar (owner, 2026-12-08)
+
+* **The owner, after 12-08:** review the news desk's logic and data flow, find
+  what makes the most accurate calls (GRGD.TO great, APTX.TO a big miss), and add
+  a flag in the email and their app (banriq) naming the one or two calls the past
+  supports best. They take the top two rows of the research table. They pasted
+  their app's (RubbAI's) write-up and their own audit (from the open: the news desk
+  +0.58% a pick, confidence 0.60+ separating). Read `AUDIT_day160_newsdesk_review.md`.
+* **The window decides the number.** The FULL arm's 257 scored calls (10-02 →
+  12-07):
+  * from the open, raw, +0.49% a call (the audit's basis);
+  * from 09:45 against XIU, the entry the email allows, +0.13% (t = 1.02,
+    50.6% right).
+* **One split separates on 09:45 → close against XIU:**
+  * material with its own confidence ≥ 0.60: +0.59% a call (t = 3.06, 69 of 121
+    right without the one closed takeover);
+  * every other call −0.28%; per session +0.65% (t = 2.67); both halves held.
+* **Nothing else separated** (|t| ≤ 1.3), new data points from FMP bars included
+  (382 requests): the release's kind, the gap, 09:30–09:45 volume, range and
+  move, liquidity, volatility, the run into the news, the 52-week position, the
+  HEADLINE and pre-open asks agreeing.
+* **Among the flagged calls the table's order picked nothing.** The first flagged
+  row made +0.18% a call and the second +0.82%. Every flagged call is marked; none
+  is singled out.
+* **What ships (display only):**
+  * email and page: a "★ Flag" column on Part 6's research table, a line naming
+    the flagged calls, and the flag's record, frozen (`news_desk.clears_bar`,
+    `bar_section`, `bar_lines`). A closed takeover is never marked;
+  * DDA export: `research_calls[].flagged` and `research_flag` (the rule, its
+    frozen record, the registration). The app has to display them;
+  * unchanged: the order, the ledger, the edition and every test. A section from
+    before renders and exports as it did.
+* **Registered** (`PREREGISTER_day160_newsdesk_bar.md`), judged forward from 12-09
+  by `news_desk.flag_verdict`: harm check at 20 sessions, decision at 40 (t ≥ 3, a
+  sign-flip placebo p < 0.01 at seed 160, both halves, flagged above 0.13%, a
+  planted 0.50%). Not blind: chosen on the record it describes.
+* **On 12-08** six calls were flagged (APTX, ALA, GRGD, CP, MDA, MFI); the top two
+  rows were APTX and ALA. The app's write-up called APTX's short a win in its
+  prose while its own table showed it lost; the table is right.
+* `tests/test_news_desk_day160.py`: 7 tests; 6 fail with the change reverted (the
+  seventh pins that a section from before is unchanged). The full suite passed: 3,598 tests.
+
 ## Day159b — lab item 21: NULL, rejection #76; 12-08's morning; Part 6 lost CP.TO's answer (2026-12-08)
 
 * **Lab item 21: NULL, rejection #76** (`AUDIT_day159_riskoff_beta.md`;
