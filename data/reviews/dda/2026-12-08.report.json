@@ -1,0 +1,200 @@
+{
+ "exported_at": "2026-12-08T09:46:23.962877-05:00",
+ "report": {
+  "generated_at": "2026-12-08T09:46:18.043392-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 1,
+    "calls": [
+     {
+      "answered_at": "2026-12-08T09:31:48.313467-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-08T09:31:43.198059-05:00",
+      "confidence": 0.6,
+      "evidence_quote": "released highlights of the Company's new 2027–2029 Strategic Plan today, setting out the Company's expectations for its next phase of growth, and its 2029 financial targets",
+      "first_at": "2026-12-08T06:30:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the targets are viewed as unambitious or the plan lacks concrete details, the stock may not react positively.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "The new strategic plan and 2029 financial targets likely signal continued growth expectations, which is positive but may be partially priced in.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "STN.TO",
+      "title": "Stantec announces its 2027–2029 Strategic Plan, Next Starts Now, and releases new three-year financial targets",
+      "url": "https://www.globenewswire.com/news-release/2026/12/08/3417028/0/en/stantec-announces-its-2027-2029-strategic-plan-next-starts-now-and-releases-new-three-year-financial-targets.html"
+     }
+    ],
+    "candidates": 18,
+    "edition": "morning",
+    "edition_id": "a6444d5dc45e8774378b76b8a5a0567553591b180e06479bfdc082642ff0745e",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, liquidity unavailable, incomplete DeepSeek responses",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.7,
+      "first_at": "2026-12-08T06:00:00-05:00",
+      "material": true,
+      "reason": "Positive guidance, a 6% dividend increase, and positive FID on a growth project are material positives that could continue to support the stock.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "ALA.TO",
+      "title": "ALTAGAS ANNOUNCES 2027 GUIDANCE, SIX PERCENT DIVIDEND INCREASE, AND POSITIVE FID ON REEF OPTIMIZATION II",
+      "url": "https://www.newswire.ca/news-releases/altagas-announces-2027-guidance-six-percent-dividend-increase-and-positive-fid-on-reef-optimization-ii-816013985.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.75,
+      "first_at": "2026-12-07T16:15:00-05:00",
+      "material": true,
+      "reason": "A large secondary offering is dilutive and typically pressures share price; expect continued weakness after the open.",
+      "session": "2026-12-08",
+      "side": "SHORT",
+      "ticker": "APTX.TO",
+      "title": "APOTEX HEALTH CORP. ANNOUNCES APPROXIMATELY $653 MILLION BOUGHT DEAL SECONDARY OFFERING AND CONCURRENT BLOCK TRADE",
+      "url": "https://www.newswire.ca/news-releases/apotex-health-corp-announces-approximately-653-million-bought-deal-secondary-offering-and-concurrent-block-trade-816189613.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-08T08:30:00-05:00",
+      "material": false,
+      "reason": "Investor day announcement is routine and unlikely to move shares; slight bias down as it may create near-term uncertainty.",
+      "session": "2026-12-08",
+      "side": "SHORT",
+      "ticker": "CAE.TO",
+      "title": "CAE to host 2027 Investor Day on February 25",
+      "url": "https://www.newswire.ca/news-releases/cae-to-host-2027-investor-day-on-february-25-887443907.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-08T08:00:00-05:00",
+      "material": false,
+      "reason": "Collaboration announcement is minor positive but not material; mild upside from brand enhancement.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "CM.TO",
+      "title": "CIBC collaborates with REALTOR.ca to connect homebuyers with mortgage advice earlier in their journey",
+      "url": "https://www.newswire.ca/news-releases/cibc-collaborates-with-realtor-ca-to-connect-homebuyers-with-mortgage-advice-earlier-in-their-journey-821732823.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-07T16:45:00-05:00",
+      "material": true,
+      "reason": "Reaching 25 tentative labor agreements reduces strike risk and is a positive for operational stability, likely supportive for shares.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "CP.TO",
+      "title": "CPKC reaches 25 tentative collective bargaining agreements in the U.S.",
+      "url": "https://www.newswire.ca/news-releases/cpkc-reaches-25-tentative-collective-bargaining-agreements-in-the-u-s--831223600.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.65,
+      "first_at": "2026-12-08T06:00:00-05:00",
+      "material": true,
+      "reason": "Strong quarterly results with continued growth momentum should be viewed positively and may lead to sustained buying.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "GRGD.TO",
+      "title": "GROUPE DYNAMITE REPORTS STRONG THIRD QUARTER FISCAL 2026 RESULTS AS THE ELEVATION OF ITS BRANDS AND REAL ESTATE MODEL CONTINUE TO FUEL GROWTH",
+      "url": "https://www.newswire.ca/news-releases/groupe-dynamite-reports-strong-third-quarter-fiscal-2026-results-as-the-elevation-of-its-brands-and-real-estate-model-continue-to-fuel-growth-864106888.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-08T08:00:00-05:00",
+      "material": true,
+      "reason": "Repurposing technology for lunar robotics with a government agency is a positive milestone; could lead to further contract optimism.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "MDA.TO",
+      "title": "MDA SPACE AND CANADIAN SPACE AGENCY REPURPOSE CANADARM3 TECHNOLOGIES TO DELIVER ROBOTICS TO THE MOON",
+      "url": "https://www.newswire.ca/news-releases/mda-space-and-canadian-space-agency-repurpose-canadarm3-technologies-to-deliver-robotics-to-the-moon-860368256.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-08T06:00:00-05:00",
+      "material": true,
+      "reason": "Special dividend of $0.80 per share is a significant cash return; shares often rise into the ex-dividend date.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "MFI.TO",
+      "title": "Maple Leaf Foods Announces Special Dividend of $0.80 per Share",
+      "url": "https://www.newswire.ca/news-releases/maple-leaf-foods-announces-special-dividend-of-0-80-per-share-861409561.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-07T18:57:00-05:00",
+      "material": true,
+      "reason": "Receipt of proposed decision on acquisition could be seen as progress; uncertainty but slightly positive.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "RGSI.TO",
+      "title": "Rockpoint Gas Storage Inc. Announces Receipt of Proposed Decision by California Public Utilities Commission Regarding Potential Future Acquisition of Controlling Interest in Wild Goose and Lodi",
+      "url": "https://www.newswire.ca/news-releases/rockpoint-gas-storage-inc-announces-receipt-of-proposed-decision-by-california-public-utilities-commission-regarding-potential-future-acquisition-of-controlling-interest-in-wild-goose-and-lodi-890112216.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-08T07:00:00-05:00",
+      "material": false,
+      "reason": "Survey and AI sponsorship are not financially material; mild positive on innovation but unlikely to drive big move.",
+      "session": "2026-12-08",
+      "side": "LONG",
+      "ticker": "TD.TO",
+      "title": "TD builds on nearly a decade of turning AI research into real-world impact by renewing Vector Institute sponsorship through 2032",
+      "url": "https://www.newswire.ca/news-releases/td-builds-on-nearly-a-decade-of-turning-ai-research-into-real-world-impact-by-renewing-vector-institute-sponsorship-through-2032-819052143.html"
+     }
+    ],
+    "sealed_at": "2026-12-08T09:31:51.554087-05:00",
+    "status": "PARTIAL",
+    "window_end": "2026-12-08T09:30:00-05:00",
+    "window_start": "2026-12-07T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.53; council 2 of 4 endorse",
+      "confidence": 0.53,
+      "invalid_at": null,
+      "reason": "CA: WTI +1.07% pre-market today is not in Monday's bars; SU held up with rel_sector +0.76 on rvol 2.38 and above its 96.52 vwap; the open may already price the oil move.",
+      "side": "LONG",
+      "ticker": "SU.TO"
+     },
+     {
+      "agreement": "Claude 0.55; council 3 of 4 endorse",
+      "confidence": 0.55,
+      "invalid_at": null,
+      "reason": "CA: verified issuer release at 16:15 ET Monday of a ~$653M bought deal secondary offering, after that session; supply can weigh past the open, though gap pricing is a risk.",
+      "side": "SHORT",
+      "ticker": "APTX.TO"
+     }
+    ],
+    "reason": "",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-08"
+ },
+ "schema_version": 1,
+ "session": "2026-12-08"
+}
