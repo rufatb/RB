@@ -218,3 +218,8 @@ session,period,kind,ticker,side,etf,invalid_at,entry,atr_pct,reach_atr,gate,reas
 2026-12-07,test,live,TRP.TO,LONG,XEG.TO,,95.66,1.9056,,dropped,no wrong-if,67,0,1,2026-12-07T16:23:16-05:00
 2026-12-07,test,round1,APTX.TO,LONG,XIU.TO,,,,,,,65,1,2,2026-12-07T16:23:16-05:00
 2026-12-07,test,round1,CLS.TO,SHORT,XIT.TO,,,,,,,51,0,1,2026-12-07T16:23:16-05:00
+2026-12-08,test,final,APTX.TO,SHORT,XIU.TO,,,,,,,64,1,2,2026-12-08T16:32:02-05:00
+2026-12-08,test,final,MX.TO,SHORT,XMA.TO,92.12,,,,,,50,0,1,2026-12-08T16:32:02-05:00
+2026-12-08,test,live,APTX.TO,SHORT,XIU.TO,,36.64,3.5451,,dropped,no wrong-if,64,1,2,2026-12-08T16:32:02-05:00
+2026-12-08,test,live,SU.TO,LONG,XEG.TO,,97.575,2.2666,,dropped,no wrong-if,56,0,1,2026-12-08T16:32:02-05:00
+2026-12-08,test,round1,MX.TO,SHORT,XMA.TO,92.12,,,,,,50,0,1,2026-12-08T16:32:02-05:00
