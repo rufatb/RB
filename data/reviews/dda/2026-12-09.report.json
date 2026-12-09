@@ -1,0 +1,248 @@
+{
+ "exported_at": "2026-12-09T09:46:26.643723-05:00",
+ "report": {
+  "generated_at": "2026-12-09T09:46:20.699242-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 5,
+    "calls": [
+     {
+      "answered_at": "2026-12-09T09:31:50.851061-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-09T09:31:41.693490-05:00",
+      "confidence": 0.75,
+      "evidence_quote": "FNIC will pay an upfront deposit of $2.75 billion upon closing",
+      "first_at": "2026-12-08T17:22:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the market worries about funding the large upfront payment or the stream terms are dilutive to existing shareholders, the stock could fall.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Announced $2.75 billion silver stream with a major miner adds long-term revenue and diversification; large deal likely positive.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "FNV.TO",
+      "title": "Franco-Nevada Announces $2.75 Billion Silver Stream with Rio Tinto",
+      "url": "https://www.newswire.ca/news-releases/franco-nevada-announces-2-75-billion-silver-stream-with-rio-tinto-834410008.html"
+     },
+     {
+      "answered_at": "2026-12-09T09:31:50.851061-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-09T09:31:41.693490-05:00",
+      "confidence": 0.65,
+      "evidence_quote": "it has received investment-grade issuer credit ratings from the four following rating agencies",
+      "first_at": "2026-12-08T16:31:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the market had already priced in the upgrade or sees limited incremental benefit, the stock may not move significantly.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Achieving first-time investment-grade ratings lowers borrowing costs and signals financial strength, likely positive.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "TFII.TO",
+      "title": "TFI International Announces First-Time Investment-Grade Credit Ratings",
+      "url": "https://www.globenewswire.com/news-release/2026/12/08/3417797/0/en/tfi-international-announces-first-time-investment-grade-credit-ratings.html"
+     }
+    ],
+    "candidates": 22,
+    "edition": "morning",
+    "edition_id": "a1876cde311b023d294aa28880dc486e0082523f930c006058c3324cceb22a82",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, liquidity unavailable",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-09T07:45:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Achieving a major licensing milestone for CANDU MONARK is positive for future revenue, likely not fully priced in.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "ATRL.TO",
+      "title": "CANDU MONARK reaches major Canadian nuclear licensing milestone",
+      "url": "https://www.newswire.ca/news-releases/candu-monark-reaches-major-canadian-nuclear-licensing-milestone-849438754.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-09T07:33:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Survey news is routine and unlikely to move the stock materially; neutral with slight positive brand exposure.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "BNS.TO",
+      "title": "Gifts top Canadians' holiday non-negotiables: New Scotiabank® survey",
+      "url": "https://www.newswire.ca/news-releases/gifts-top-canadians-holiday-non-negotiables-new-scotiabank-r-survey-875719426.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-08T16:15:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Investor Day strategy announcement could generate optimism about future growth, lifting shares.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "CM.TO",
+      "title": "CIBC to outline strategy for next phase of growth at 2026 Investor Day on December 9, 2026",
+      "url": "https://www.newswire.ca/news-releases/cibc-to-outline-strategy-for-next-phase-of-growth-at-2026-investor-day-on-december-9-2026-857736229.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-09T08:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Pilot contract with DB Regio validates Autofleet technology and opens expansion into autonomous mobility.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "EFN.TO",
+      "title": "DB Regio, Deutsche Bahn's Regional Mobility Division, Selects Autofleet, an Element Mobility Company, To Pilot AV Fleet Management for Its Autonomous Mobility Operation",
+      "url": "https://www.newswire.ca/news-releases/db-regio-deutsche-bahn-s-regional-mobility-division-selects-autofleet-an-element-mobility-company-to-pilot-av-fleet-management-for-its-autonomous-mobility-operation-874897261.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-09T07:30:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Sponsorship renewal is routine marketing and unlikely to impact stock price; neutral.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "IGM.TO",
+      "title": "Mackenzie Investments renews partnership with Alpine Canada",
+      "url": "https://www.newswire.ca/news-releases/mackenzie-investments-renews-partnership-with-alpine-canada-877733750.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.65,
+      "first_at": "2026-12-08T17:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Expansion to 7,000 tpd and sustained production guidance indicate growth; stock could react positively.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "LUG.TO",
+      "title": "Lundin Gold Approves Mine-to-Mill Expansion to 7,000 Tonnes Per Day and Provides 2027 Guidance and Three-Year Outlook Maintaining 475,000 to 525,000 Ounces of Production Per Year",
+      "url": "https://www.newswire.ca/news-releases/lundin-gold-approves-mine-to-mill-expansion-to-7-000-tonnes-per-day-and-provides-2027-guidance-and-three-year-outlook-maintaining-475-000-to-525-000-ounces-of-production-per-year-896428538.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-09T06:00:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Green loan to Deep Sky reflects ESG initiatives and can enhance reputation, slight positive.",
+      "session": "2026-12-09",
+      "side": "LONG",
+      "ticker": "NA.TO",
+      "title": "Deep Sky Secures Green Loan from National Bank of Canada to Advance Carbon Removal Infrastructure",
+      "url": "https://www.newswire.ca/news-releases/deep-sky-secures-green-loan-from-national-bank-of-canada-to-advance-carbon-removal-infrastructure-837515917.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-08T16:00:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Routine voting results announcement has no new information; stock may drift down on general lack of catalysts.",
+      "session": "2026-12-09",
+      "side": "SHORT",
+      "ticker": "OTEX.TO",
+      "title": "OpenText Announces Voting Results for Election of Directors",
+      "url": "https://www.newswire.ca/news-releases/opentext-announces-voting-results-for-election-of-directors-837489775.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 139,
+       "mean": -0.283,
+       "right": 63
+      },
+      "clear": {
+       "calls": 127,
+       "mean": 0.614,
+       "right": 73
+      },
+      "first": {
+       "calls": 38,
+       "mean": 0.13,
+       "right": 20
+      },
+      "forward": {
+       "below": {
+        "calls": 0,
+        "mean": null,
+        "right": 0
+       },
+       "clear": {
+        "calls": 0,
+        "mean": null,
+        "right": 0
+       },
+       "first": {
+        "calls": 0,
+        "mean": null,
+        "right": 0
+       },
+       "others": {
+        "calls": 0,
+        "mean": null,
+        "right": 0
+       },
+       "sessions": 0,
+       "t": null
+      },
+      "others": {
+       "calls": 89,
+       "mean": 0.821,
+       "right": 53
+      },
+      "sessions": 40,
+      "since": "2026-10-02",
+      "t": 2.79
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-09T09:31:50.851319-05:00",
+    "status": "PARTIAL",
+    "window_end": "2026-12-09T09:30:00-05:00",
+    "window_start": "2026-12-08T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.53; council 0 of 4 endorse, 1 object",
+      "confidence": 0.53,
+      "invalid_at": null,
+      "reason": "CA market: move_atr 1.41 and rel_sector +2.71 on rvol 1.39 show strong demand; that is a multi-session trend, not a single open gap, so it is not fully priced in. RSI 74.7 is stretched.",
+      "side": "LONG",
+      "ticker": "CAE.TO"
+     }
+    ],
+    "reason": "No short today: Claude's SHORT EQB.TO (its own 0.48; council 0 of 4 endorse, 1 object) was below the quality floor (day-150: Claude 0.50 or higher, or two council members endorsing).",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-09"
+ },
+ "schema_version": 1,
+ "session": "2026-12-09"
+}
