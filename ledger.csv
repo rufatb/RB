@@ -810,3 +810,14 @@ date,ticker,side,p_sided,confidence,p945,role,leg,weight,shares,spread_bps,r1,hi
 2026-12-08,CM.TO,SHORT,0.563,dense,155.1600,board,,,,14.2,1.044,0
 2026-12-08,ENB.TO,SHORT,0.552,dense,69.0100,board,,,,,0.536,0
 2026-12-08,BMO.TO,SHORT,0.551,dense,227.6200,pair,primary,0.2230,49,13.6,0.026,0
+2026-12-09,AEM.TO,LONG,0.562,mid,259.6000,pair,primary,0.4964,95,,,
+2026-12-09,MFC.TO,SHORT,0.626,mid,60.6300,board,,,,3.3,,
+2026-12-09,RY.TO,SHORT,0.616,dense,268.3400,board,,,,4.1,,
+2026-12-09,ENB.TO,SHORT,0.603,dense,69.3850,board,,,,1.4,,
+2026-12-09,CM.TO,SHORT,0.601,dense,156.1400,board,,,,37.1,,
+2026-12-09,TD.TO,SHORT,0.598,dense,161.0950,pair,extra,0.2520,78,3.7,,
+2026-12-09,BCE.TO,SHORT,0.592,dense,30.4900,board,,,,3.3,,
+2026-12-09,T.TO,SHORT,0.584,dense,14.3100,board,,,,7.0,,
+2026-12-09,TRP.TO,SHORT,0.576,dense,95.7600,board,,,,4.2,,
+2026-12-09,AC.TO,SHORT,0.573,dense,23.4300,board,,,,42.6,,
+2026-12-09,BNS.TO,SHORT,0.552,dense,118.9300,pair,primary,0.2430,102,7.6,,
