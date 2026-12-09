@@ -1,5 +1,59 @@
 # Working notes for this repo
 
+## Day161 — lab item 22 registered: an RSI extreme, the council's overbought objection; 12-09's morning, the flag's first (2026-12-09)
+
+* **Lab item 22 registered** (`PREREGISTER_day161_rsi_extreme.md`).
+  * **Why.** On 12-09 no member endorsed the Top 2's LONG CAE.TO, and each
+    cited its RSI of 74.7 ("overbought", "stretched"). Across the 11 councils
+    frozen since 11-25, 83 of 1,310 ballot arguments cited an RSI extreme: 56
+    objected, 15 endorsed, 12 abstained.
+  * **The test.** LONG at RSI ≥ 70 and SHORT at RSI ≤ 30, a pick on the
+    extreme's own side, 09:45 → close against XIU the next session.
+    * The RSI is the brief's `metrics.rsi` on daily closes up to d−1.
+      `rsi_series` equals it exactly, and a year's seed moves it by under
+      4 × 10⁻⁶.
+    * Cached bars, 2024-01 → 2026-10-29: 13,108 setups on all 711 sessions,
+      82% LONG, counted from prior-session closes only. The ten-year panel
+      (44,491) and the point-in-time S&P 500 (140,152) are beside it.
+  * **The bar** is item 20's at seed 161: both legs and both secondary panels
+    must agree.
+    * REVERSES (the members' reading) → a proposed remove-only pass-over.
+    * FOLLOWS → the owner is told the objection removes winners.
+    * Anything else is rejection #77.
+  * **Not blind:** day-117's field scan and #47, #61, #67, #74, #75 are
+    known. An RSI extreme overlaps them all; expect a null.
+  * The counting code (7851667) and the scoring (c0c4df3, 14 tests; each of
+    15 deliberate breaks fails one) were committed before any return.
+    `rsi_extreme.py --run` takes the one look next weekday (12-10) and
+    refuses a second.
+* **12-09's morning was on time.** The four keys matched the 11-26
+  fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a25b186e8ea2cf9` | LONG CAE.TO, no short |
+  | Open check | 09:31 | `1a25b378b04e3761` | KEEP CAE.TO |
+  | Report | 09:48 | `1a25b476a1e09496` | 2/4 legs ABSTAINED, NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG CAE.TO (Claude 0.53; 0 of 4 endorse, Gemini
+    objecting), standing on the floor's confidence leg.
+    * No short. Claude's first short, CP.TO, followed a three-day fall and was
+      passed over. Its next, EQB.TO (0.48, 0 of 4), fell below the floor.
+    * The council's own choice: SHORT CP.TO and LONG BB.TO, 4 of 4 each.
+  * Claude's desk (sealed 08:54:53) and ballot came through OpenRouter.
+  * The received HTML VERIFIED (edition `a1876cde311b…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records 24b7a15 (report run) and a10bb5b (open check); the pre-open desk
+    d4a9a69. Page v59. The watchdog, the warm-up and the bridge stood down.
+* **Part 6 read PARTIAL: 5 verified reads across 22 candidate issuers.**
+  * Featured: LONG FNV.TO (Franco-Nevada's $2.75B silver stream with Rio
+    Tinto) and LONG TFII.TO (its first investment-grade ratings).
+  * **The day-160 flag's first live morning.** The research table marked
+    ★ LONG LUG.TO 0.65, ★ LONG ATRL.TO 0.60 and ★ LONG EFN.TO 0.60. LONG CM.TO
+    and LONG NA.TO (0.55) were not flagged; BNS, IGM and OTEX were routine.
+  * The flag's record line read 73 of 127 flagged right (+0.61% a call)
+    against 63 of 139 for the rest (−0.28%).
+
 ## Day160 — the news desk reviewed end to end; a flag on its calls that clear one bar (owner, 2026-12-08)
 
 * **The owner, after 12-08:** review the news desk's logic and data flow, find
