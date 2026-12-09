@@ -1,0 +1,24 @@
+{
+ "exported_at": "2026-12-09T08:56:30.389134-05:00",
+ "opening": {
+  "council_status": "READY",
+  "decided_at": "2026-12-09T08:56:30.339402-05:00",
+  "section": {
+   "picks": [
+    {
+     "agreement": "Claude 0.53; council 0 of 4 endorse, 1 object",
+     "confidence": 0.53,
+     "council_vote": "0 of 4 endorse, 1 object",
+     "invalid_at": null,
+     "reason": "CA market: move_atr 1.41 and rel_sector +2.71 on rvol 1.39 show strong demand; that is a multi-session trend, not a single open gap, so it is not fully priced in. RSI 74.7 is stretched.",
+     "side": "LONG",
+     "ticker": "CAE.TO"
+    }
+   ],
+   "reason": "No short today: Claude's SHORT EQB.TO (its own 0.48; council 0 of 4 endorse, 1 object) was below the quality floor (day-150: Claude 0.50 or higher, or two council members endorsing).",
+   "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+  }
+ },
+ "schema_version": 1,
+ "session": "2026-12-09"
+}
