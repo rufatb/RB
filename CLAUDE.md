@@ -1,5 +1,53 @@
 # Working notes for this repo
 
+## Day161b — lab item 22: NULL, rejection #77; 12-10's morning (2026-12-10)
+
+* **Lab item 22: NULL, rejection #77** (`AUDIT_day161_rsi_extreme.md`;
+  `rsi_extreme.py --run`, scoring c0c4df3; `data/rsi_extreme_day161.json`;
+  24 s, no model).
+  * A pick on an RSI extreme's own side (LONG at RSI ≥ 70, SHORT at ≤ 30),
+    09:45 → close against XIU: −0.051% a setup over 12,968, t = −1.49, 49.5%
+    right. The blocks disagree.
+  * Both legs lean the members' way (LONG −0.027%, SHORT −0.16%); the
+    placebo draws average +0.026%, the list's long drift. The ten-year panel
+    +0.005% and the S&P 500 +0.0001%: nothing.
+  * Powered: a planted 0.20% shows at t = 5.78 (smallest detectable 0.097%).
+  * Beside it: open → 09:45, before the entry, +0.062% (t = 4.07), item 20's
+    shape; 73% of the setups are also at the 52-week extreme. Claude's live
+    nominations on an extreme's side: 32, 16 right, −0.45% (far too few).
+  * Nothing live changes; no pass-over, and the members' prompts are not
+    re-worded.
+* **Next lab step:** no free row is left again; the next slot proposes and
+  registers a new free item.
+* **12-10's morning was on time.** The machine restarted at 08:50 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a2603f69432dae7` | LONG ALA.TO, SHORT OTEX.TO |
+  | Open check | 09:31 | `1a2605dd615faa80` | KEEP both |
+  | Report | 09:48 | `1a2606da5bf71621` | 1/4 legs ABSTAINED, NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG ALA.TO (Claude 0.52; 2 of 4 endorse, DeepSeek and Jev
+    abstaining) and SHORT OTEX.TO (Claude 0.50; 3 of 4). The council's own
+    choice: LONG LUG.TO and LONG BBD-B.TO, 4 of 4 each.
+  * Claude's desk (sealed 08:55:38) and ballot came through OpenRouter.
+  * The received HTML VERIFIED (edition `831fab54f62c…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records 33ef650 (report run) and bc0bc90 (open check); the pre-open desk
+    3908641 (7 calls, 5 material). Page v60. The watchdog, the warm-up and
+    the bridge stood down.
+  * **Part 6 read PARTIAL: 3 verified reads across 24 candidate issuers.**
+    Featured: LONG ELD.TO and LONG FVI.TO. Flagged: ★ SHORT BHC.TO 0.65,
+    ★ LONG BCE.TO, ★ LONG CNL.TO and ★ LONG HR-UN.TO 0.60. The flag's
+    forward record after 12-09: 4 of 4 right (+2.15% a call), one session.
+* **12-09's evening job** ran whole (record 78067de): 28 of 30 picks scored;
+  EQB.TO (Claude's nominated SHORT and its floor shadow) had no 09:40 bar and
+  waits for a retry. Every scorer filled blanks only. The evening note went
+  at 16:23 ET (Gmail `1a25cb0b5bf73fdc`); the noon check at 12:00 ET
+  (`1a25bbf9f88291d3`); the event desk at 15:15 ET (`1a25c72164128a1f`, no
+  side on DOL or EMP-A).
+
 ## Day161 — lab item 22 registered: an RSI extreme, the council's overbought objection; 12-09's morning, the flag's first (2026-12-09)
 
 * **Lab item 22 registered** (`PREREGISTER_day161_rsi_extreme.md`).
@@ -5480,15 +5528,15 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **76 rejections through
-day-159 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **77 rejections through
+day-161 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
 desk's top two and its material calls, day-155b; #73 the hedge line's live
 record, day-156h; #74 a heavy-volume move against the sector, day-157; #75 a
 close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
-day-159);
+day-159; #77 an RSI extreme at the prior close, day-161);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On

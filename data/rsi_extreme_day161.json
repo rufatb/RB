@@ -1,0 +1,388 @@
+{
+ "registered": "PREREGISTER_day161_rsi_extreme.md",
+ "run_on": "2026-12-10",
+ "window": [
+  "2024-01-02",
+  "2026-10-29"
+ ],
+ "names": 150,
+ "seed": 161,
+ "rule": {
+  "rsi_period": 14,
+  "min_bars": 252,
+  "high": 70.0,
+  "low": 30.0
+ },
+ "counts": {
+  "primary_setups": {
+   "now": 13108,
+   "registered": 13108
+  },
+  "primary_long": {
+   "now": 10714,
+   "registered": 10714
+  },
+  "primary_short": {
+   "now": 2394,
+   "registered": 2394
+  },
+  "primary_sessions": {
+   "now": 711,
+   "registered": 711
+  },
+  "primary_names": {
+   "now": 149,
+   "registered": 149
+  },
+  "primary_deep": {
+   "now": 1581,
+   "registered": 1581
+  },
+  "tsx_daily_setups": {
+   "now": 44491,
+   "registered": 44491
+  },
+  "tsx_daily_sessions": {
+   "now": 2609,
+   "registered": 2609
+  },
+  "sp500_setups": {
+   "now": 140152,
+   "registered": 140152
+  },
+  "sp500_sessions": {
+   "now": 2616,
+   "registered": 2616
+  },
+  "sp500_names": {
+   "now": 655,
+   "registered": 655
+  }
+ },
+ "unscored": {
+  "primary": 140,
+  "tsx_daily": 0,
+  "sp500": 8
+ },
+ "placebo_events_without_a_session": 0,
+ "primary": {
+  "n": 12968,
+  "sessions": 709,
+  "mean_pct": -0.0514,
+  "se": 0.0346,
+  "t": -1.49,
+  "hit": 0.495
+ },
+ "legs": {
+  "LONG at RSI >= 70 (overbought)": {
+   "n": 10596,
+   "sessions": 693,
+   "mean_pct": -0.0271,
+   "se": 0.0308,
+   "t": -0.88,
+   "hit": 0.498
+  },
+  "SHORT at RSI <= 30 (oversold)": {
+   "n": 2372,
+   "sessions": 571,
+   "mean_pct": -0.1601,
+   "se": 0.1223,
+   "t": -1.31,
+   "hit": 0.485
+  }
+ },
+ "block_means_pct": [
+  0.0559,
+  -0.1643,
+  -0.0356,
+  -0.0617
+ ],
+ "cost_per_pick_pct": 0.13,
+ "placebo": {
+  "draws": 2000,
+  "seed": 161,
+  "away_sessions": 5,
+  "p_one_sided_follows": 1.0,
+  "p_one_sided_reverses": 0.0,
+  "mean_of_draws_pct": 0.0264,
+  "sd_of_draws_pct": 0.0152
+ },
+ "control": {
+  "planted_pct": 0.2,
+  "t_planted": 5.78,
+  "detected": true,
+  "mde80_pct": 0.0969
+ },
+ "bar": {
+  "follows": {
+   "mean_positive_t_at_least_3": false,
+   "all_four_blocks_positive": false,
+   "placebo_p_under_0.01": false,
+   "mean_above_the_0.13_cost": false,
+   "both_legs_positive": false,
+   "both_secondary_means_positive": true
+  },
+  "reverses": {
+   "mean_negative_t_at_most_minus_3": false,
+   "all_four_blocks_negative": false,
+   "placebo_p_under_0.01": true,
+   "both_legs_negative": true,
+   "both_secondary_means_negative": false
+  }
+ },
+ "verdict": "NULL",
+ "rejection_77": true,
+ "secondary": {
+  "tsx_daily_open_to_close_vs_xiu": {
+   "window": [
+    "2016-01-04",
+    "2026-10-29"
+   ],
+   "counted": 44491,
+   "scored": 44491,
+   "n": 44491,
+   "sessions": 2609,
+   "mean_pct": 0.0054,
+   "se": 0.0234,
+   "t": 0.23,
+   "hit": 0.509,
+   "sides": {
+    "LONG at RSI >= 70 (overbought)": {
+     "n": 31871,
+     "sessions": 2490,
+     "mean_pct": 0.0096,
+     "se": 0.0181,
+     "t": 0.53,
+     "hit": 0.51
+    },
+    "SHORT at RSI <= 30 (oversold)": {
+     "n": 12620,
+     "sessions": 2088,
+     "mean_pct": -0.005,
+     "se": 0.0676,
+     "t": -0.07,
+     "hit": 0.507
+    }
+   }
+  },
+  "point_in_time_sp500_daily_vs_spy": {
+   "window": [
+    "2016-01-04",
+    "2026-10-29"
+   ],
+   "counted": 140152,
+   "scored": 140144,
+   "n": 140144,
+   "sessions": 2616,
+   "mean_pct": 0.0001,
+   "se": 0.0205,
+   "t": 0.01,
+   "hit": 0.498,
+   "sides": {
+    "LONG at RSI >= 70 (overbought)": {
+     "n": 94096,
+     "sessions": 2492,
+     "mean_pct": -0.0172,
+     "se": 0.0128,
+     "t": -1.34,
+     "hit": 0.493
+    },
+    "SHORT at RSI <= 30 (oversold)": {
+     "n": 46048,
+     "sessions": 2420,
+     "mean_pct": 0.0355,
+     "se": 0.0558,
+     "t": 0.64,
+     "hit": 0.508
+    }
+   }
+  }
+ },
+ "descriptive": {
+  "deep_tier": {
+   "n": 1566,
+   "sessions": 514,
+   "mean_pct": -0.1129,
+   "se": 0.0654,
+   "t": -1.73,
+   "hit": 0.487
+  },
+  "rest_of_the_band": {
+   "n": 11402,
+   "sessions": 709,
+   "mean_pct": -0.043,
+   "se": 0.0339,
+   "t": -1.27,
+   "hit": 0.497
+  },
+  "deep_tier_by_side": {
+   "LONG": {
+    "n": 1367,
+    "sessions": 469,
+    "mean_pct": -0.0985,
+    "se": 0.0648,
+    "t": -1.52,
+    "hit": 0.484
+   },
+   "SHORT": {
+    "n": 199,
+    "sessions": 139,
+    "mean_pct": -0.2118,
+    "se": 0.263,
+    "t": -0.81,
+    "hit": 0.508
+   }
+  },
+  "also_at_the_52_week_extreme": {
+   "n": 9458,
+   "sessions": 701,
+   "mean_pct": -0.055,
+   "se": 0.0385,
+   "t": -1.43,
+   "hit": 0.499
+  },
+  "not_at_the_52_week_extreme": {
+   "n": 3510,
+   "sessions": 655,
+   "mean_pct": -0.0417,
+   "se": 0.0429,
+   "t": -0.97,
+   "hit": 0.485
+  },
+  "big_move_the_extremes_way": {
+   "n": 2285,
+   "sessions": 579,
+   "mean_pct": -0.1449,
+   "se": 0.0724,
+   "t": -2.0,
+   "hit": 0.495
+  },
+  "no_big_move": {
+   "n": 10683,
+   "sessions": 709,
+   "mean_pct": -0.0314,
+   "se": 0.0326,
+   "t": -0.96,
+   "hit": 0.496
+  },
+  "against_the_sector_median": {
+   "n": 12800,
+   "sessions": 709,
+   "mean_pct": -0.0471,
+   "se": 0.0216,
+   "t": -2.18,
+   "hit": 0.483
+  },
+  "raw": {
+   "n": 12968,
+   "sessions": 709,
+   "mean_pct": -0.0832,
+   "se": 0.0545,
+   "t": -1.53,
+   "hit": 0.492
+  },
+  "open_to_0945_before_the_entry": {
+   "n": 12968,
+   "sessions": 709,
+   "mean_pct": 0.062,
+   "se": 0.0152,
+   "t": 4.07,
+   "hit": 0.53
+  },
+  "0945_to_noon": {
+   "n": 12968,
+   "sessions": 709,
+   "mean_pct": -0.0351,
+   "se": 0.0233,
+   "t": -1.51,
+   "hit": 0.501
+  },
+  "by_year": {
+   "2024": {
+    "n": 4657,
+    "sessions": 251,
+    "mean_pct": 0.0372,
+    "se": 0.03,
+    "t": 1.24,
+    "hit": 0.516
+   },
+   "2025": {
+    "n": 5079,
+    "sessions": 250,
+    "mean_pct": -0.1255,
+    "se": 0.0669,
+    "t": -1.87,
+    "hit": 0.48
+   },
+   "2026": {
+    "n": 3232,
+    "sessions": 208,
+    "mean_pct": -0.0627,
+    "se": 0.0782,
+    "t": -0.8,
+    "hit": 0.49
+   }
+  }
+ },
+ "live_record": {
+  "window": [
+   "2026-10-14",
+   "2026-12-10"
+  ],
+  "nominations_scored": 155,
+  "names_fetched": 61,
+  "names_without_bars": [],
+  "prior_session_unread": 2,
+  "on_an_rsi_extremes_own_side": {
+   "n": 32,
+   "right": 16,
+   "mean_r_pct": -0.452
+  },
+  "the_other_nominations": {
+   "n": 121,
+   "right": 69,
+   "mean_r_pct": 0.101
+  },
+  "fading_an_rsi_extreme": {
+   "n": 13,
+   "right": 8,
+   "mean_r_pct": 0.415
+  },
+  "on_side_detail": [
+   "2026-10-14 LONG CNQ.TO -0.43%",
+   "2026-10-14 LONG SU.TO +0.27%",
+   "2026-10-16 LONG L.TO +0.88%",
+   "2026-10-22 LONG CNQ.TO -1.50%",
+   "2026-10-22 SHORT IVN.TO -2.12%",
+   "2026-10-23 LONG WCN.TO +1.27%",
+   "2026-10-23 SHORT HBM.TO -0.03%",
+   "2026-10-26 LONG ATZ.TO -3.11%",
+   "2026-10-26 LONG WCN.TO +0.15%",
+   "2026-10-27 SHORT CLS.TO +1.49%",
+   "2026-11-02 LONG MX.TO -0.06%",
+   "2026-11-02 SHORT AC.TO +2.59%",
+   "2026-11-02 SHORT TFII.TO -2.69%",
+   "2026-11-03 LONG BAM.TO +0.27%",
+   "2026-11-03 LONG FTS.TO +0.77%",
+   "2026-11-05 LONG IFC.TO +0.86%",
+   "2026-11-09 LONG BAM.TO +0.92%",
+   "2026-11-09 SHORT CVE.TO -1.27%",
+   "2026-11-09 SHORT WCP.TO +1.09%",
+   "2026-11-12 LONG QBR-B.TO -1.51%",
+   "2026-11-12 LONG WCN.TO +0.30%",
+   "2026-11-17 LONG WCN.TO -7.32%",
+   "2026-11-18 SHORT QBR-B.TO -1.21%",
+   "2026-11-19 LONG BIPC.TO -2.35%",
+   "2026-11-19 SHORT QBR-B.TO -2.93%",
+   "2026-11-23 SHORT CCO.TO +0.75%",
+   "2026-11-23 SHORT CNQ.TO +1.55%",
+   "2026-12-03 LONG BAM.TO +3.10%",
+   "2026-12-03 LONG TRP.TO -1.11%",
+   "2026-12-03 SHORT IVN.TO -2.35%",
+   "2026-12-07 LONG TRP.TO -0.78%",
+   "2026-12-09 LONG CAE.TO +0.06%"
+  ],
+  "fetch_failures": {},
+  "note": "far too few to judge; a count, never a verdict"
+ }
+}

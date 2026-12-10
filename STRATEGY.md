@@ -6544,3 +6544,42 @@ email and in their app. Read `AUDIT_day160_newsdesk_review.md`; registered in
 * **Judged forward from 12-09:** harm check at 20 sessions, decision at 40
   (`news_desk.flag_verdict`).
 * **Not claimed:** that a flagged call will be right. Not a numbered adoption.
+
+## Day-161: REJECTION #77 — an RSI extreme at the prior close, the council's overbought objection: null, a lean below the bar
+
+Council lab item 22, registered 12-09 (`PREREGISTER_day161_rsi_extreme.md`),
+run once on 12-10 by `rsi_extreme.py --run` (scoring c0c4df3, committed before
+any return). Read `AUDIT_day161_rsi_extreme.md`; summary
+`data/rsi_extreme_day161.json`. Cached bars only, plus FMP daily bars for the
+live count.
+* **The question.** On 12-09 no council member endorsed Claude's LONG CAE.TO,
+  each citing its RSI of 74.7; across the 11 councils frozen since 11-25, 83
+  of 1,310 ballot arguments cited an RSI extreme, 56 of them objections. Does
+  a pick on an RSI extreme's own side (LONG at RSI(14) ≥ 70, SHORT at ≤ 30, the
+  brief's `metrics.rsi` on daily closes to d−1) lose from 09:45 to the close,
+  against XIU?
+* **The population:** the 150 names, 2024-01 → 2026-10-29: 13,108 setups on
+  all 711 sessions (82% LONG), as registered; 12,968 scored.
+* **NULL, powered.**
+  * −0.051% a setup, t = −1.49, 49.5% right. The blocks disagree (+0.06,
+    −0.16, −0.04, −0.06%).
+  * Both legs lean the members' way: LONG −0.027% (t = −0.88), SHORT −0.16%
+    (t = −1.31). The placebo puts the setups below every draw, but the draws
+    average +0.026%: the list's long drift.
+  * The secondary panels read nothing: the list's ten years +0.005%, the
+    point-in-time S&P 500 +0.0001%.
+  * A planted 0.20% shows at t = 5.78; the smallest detectable effect is
+    0.097%.
+* **Beside it:**
+  * open → 09:45, before the entry, the extreme carries (+0.062%, t = 4.07),
+    item 20's shape (#75);
+  * the lean is largest after a ≥ 1 ATR move the extreme's way (−0.14%,
+    t = −2.00) and in the deep tier (RSI ≥ 80 or ≤ 20, −0.11%, t = −1.73),
+    both below every bar;
+  * 73% of the setups are also at the 52-week extreme;
+  * Claude's live nominations on an extreme's side: 32, 16 right, −0.45%; the
+    rest 121, 69 right, +0.10%. Far too few to judge.
+* **So:** nothing live changes, and no remove-only pass-over is proposed. An
+  RSI extreme is a reason in neither direction after 09:45; the members'
+  prompts are not re-worded against this result.
+* **Counts:** 77 rejections through day-161; 5 adoptions.
