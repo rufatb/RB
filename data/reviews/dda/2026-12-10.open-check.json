@@ -1,0 +1,39 @@
+{
+ "exported_at": "2026-12-10T09:31:03.159586-05:00",
+ "open_check": {
+  "prepared_at": "2026-12-10T09:31:01.151012-05:00",
+  "rows": [
+   {
+    "at": "09:30",
+    "atr_pct": 2.2968,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": -0.059479285030446354,
+    "price": 58.445,
+    "reach": null,
+    "side": "LONG",
+    "ticker": "ALA.TO",
+    "verdict": "NOT CHECKED"
+   },
+   {
+    "at": "09:30",
+    "atr_pct": 3.2289,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": 0.3431340556815013,
+    "price": 31.25,
+    "reach": {
+     "days": 1.0703335501254274,
+     "out_of_reach": true,
+     "pct": 3.4559999999999924
+    },
+    "side": "SHORT",
+    "ticker": "OTEX.TO",
+    "verdict": "STILL VALID"
+   }
+  ],
+  "session": "2026-12-10"
+ },
+ "schema_version": 1,
+ "session": "2026-12-10"
+}
