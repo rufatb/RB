@@ -1,0 +1,284 @@
+{
+ "exported_at": "2026-12-10T09:46:24.556436-05:00",
+ "report": {
+  "generated_at": "2026-12-10T09:46:17.374254-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 3,
+    "calls": [
+     {
+      "answered_at": "2026-12-10T09:32:04.313717-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-10T09:31:57.437695-05:00",
+      "confidence": 0.7,
+      "evidence_quote": "inaugural Inferred Mineral Resource estimates totalling approximately 42.5 million tonnes at the Tesla and Bridge zones",
+      "first_at": "2026-12-10T06:01:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If market views inferred resources as too speculative or if grades are below expectations.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "New resource estimates expand mineral inventory and highlight substantial copper-zinc-gold-silver-lead deposit, positive for growth.",
+      "session": "2026-12-10",
+      "side": "LONG",
+      "ticker": "ELD.TO",
+      "title": "Eldorado Gold Announces Inaugural Inferred Mineral Resources at the Tesla and Bridge Zones, Expanding Growth Potential at McIlvenna Bay Complex",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3418921/0/en/eldorado-gold-announces-inaugural-inferred-mineral-resources-at-the-tesla-and-bridge-zones-expanding-growth-potential-at-mcilvenna-bay-complex.html"
+     },
+     {
+      "answered_at": "2026-12-10T09:32:04.313717-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-10T09:31:57.437695-05:00",
+      "confidence": 0.65,
+      "evidence_quote": "intersected 2.1 g/t Au over an estimated true width of 29.1 meters",
+      "first_at": "2026-12-10T05:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If follow-up results are poor or if the intersection is not representative.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Strong drill results over wide interval from Phase 1 at Kabewest indicate potential, but only one hole highlighted, so moderate confidence.",
+      "session": "2026-12-10",
+      "side": "LONG",
+      "ticker": "FVI.TO",
+      "title": "Fortuna intersects 2.1 g/t gold over 29.1 meters in final results from Phase 1 drilling at Kabewest, Bambadji Project, Senegal",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3418888/0/en/fortuna-intersects-2-1-g-t-gold-over-29-1-meters-in-final-results-from-phase-1-drilling-at-kabewest-bambadji-project-senegal.html"
+     }
+    ],
+    "candidates": 24,
+    "edition": "morning",
+    "edition_id": "831fab54f62c8de0ef857d087fb24e8076cc9cbfbbec18b120382e49e449e612",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, incomplete DeepSeek responses",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-10T07:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Sale of minority stake in Northwestel can unlock value and bring in new partners, plus new board member may signal strategic refresh.",
+      "session": "2026-12-10",
+      "side": "LONG",
+      "ticker": "BCE.TO",
+      "title": "Bell Canada announces sale of minority ownership stake in Northwestel to Sixty North Unity, financed in partnership with Canada Growth Fund",
+      "url": "https://www.newswire.ca/news-releases/bell-canada-announces-sale-of-minority-ownership-stake-in-northwestel-to-sixty-north-unity-financed-in-partnership-with-canada-growth-fund-876080822.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.65,
+      "first_at": "2026-12-10T08:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Acquisition proposal is cash-intensive and may raise concerns about overpaying and integration risks, pressuring BHC shares.",
+      "session": "2026-12-10",
+      "side": "SHORT",
+      "ticker": "BHC.TO",
+      "title": "Bausch Health Announces Proposal to Acquire Vanda Pharmaceuticals for $7.00 Per Share in an All-Cash Transaction",
+      "url": "https://www.newswire.ca/news-releases/bausch-health-announces-proposal-to-acquire-vanda-pharmaceuticals-for-7-00-per-share-in-an-all-cash-transaction-846708346.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-10T06:30:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Breaking ground on exploration decline shows advancement of high-grade zone, positive for development outlook.",
+      "session": "2026-12-10",
+      "side": "LONG",
+      "ticker": "CNL.TO",
+      "title": "Collective Mining Breaks Ground on Exploration Decline to Apollo's High-Grade Ramp Zone",
+      "url": "https://www.newswire.ca/news-releases/collective-mining-breaks-ground-on-exploration-decline-to-apollo-s-high-grade-ramp-zone-851755145.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-10T07:00:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Quarterly results may disappoint or be already priced in; no specifics given but earnings releases often trigger profit taking.",
+      "session": "2026-12-10",
+      "side": "SHORT",
+      "ticker": "DOL.TO",
+      "title": "DOLLARAMA REPORTS FISCAL 2027 THIRD QUARTER RESULTS",
+      "url": "https://www.newswire.ca/news-releases/dollarama-reports-fiscal-2027-third-quarter-results-869223501.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-10T09:00:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Dakar Rally participation is promotional and not material to financials, but slight positive branding could support.",
+      "session": "2026-12-10",
+      "side": "LONG",
+      "ticker": "DOO.TO",
+      "title": "Can-Am Returns To The Dakar Rally for 2027 with Driver Lineup Led by Chaleco Lopez and Rally Legend Matthias Walkner",
+      "url": "https://www.newswire.ca/news-releases/can-am-returns-to-the-dakar-rally-for-2027-with-driver-lineup-led-by-chaleco-lopez-and-rally-legend-matthias-walkner-836673045.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-10T06:30:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Quarterly earnings announcement without specifics; grocery sector faces margin pressures, potential negative surprise.",
+      "session": "2026-12-10",
+      "side": "SHORT",
+      "ticker": "EMP-A.TO",
+      "title": "Empire Reports Fiscal 2027 Second Quarter Results",
+      "url": "https://www.newswire.ca/news-releases/empire-reports-fiscal-2027-second-quarter-results-845184473.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-09T16:56:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Prime rate increase is routine and in line with Bank of Canada; minimal impact on stock.",
+      "session": "2026-12-10",
+      "side": "SHORT",
+      "ticker": "EQB.TO",
+      "title": "Equitable Bank increases prime rate",
+      "url": "https://www.newswire.ca/news-releases/equitable-bank-increases-prime-rate-826873715.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-09T20:28:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Normal course issuer bid signals undervaluation and supports share price; special distribution is positive.",
+      "session": "2026-12-10",
+      "side": "LONG",
+      "ticker": "HR-UN.TO",
+      "title": "H&R Announces TSX Acceptance of its Normal Course Issuer Bid, Declares December 2026 Distribution and 2026 Special Distribution",
+      "url": "https://www.newswire.ca/news-releases/h-amp-r-announces-tsx-acceptance-of-its-normal-course-issuer-bid-declares-december-2026-distribution-and-2026-special-distribution-821342501.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-10T06:00:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Newcomer banking initiative is positive but not significant enough to move the stock materially.",
+      "session": "2026-12-10",
+      "side": "LONG",
+      "ticker": "TD.TO",
+      "title": "TD makes it easier for newcomers to start their banking journey before arriving in Canada",
+      "url": "https://www.newswire.ca/news-releases/td-makes-it-easier-for-newcomers-to-start-their-banking-journey-before-arriving-in-canada-873244911.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-09T17:01:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "2027 guidance may indicate weaker outlook; dividend declaration is routine but guidance could disappoint.",
+      "session": "2026-12-10",
+      "side": "SHORT",
+      "ticker": "WFG.TO",
+      "title": "WEST FRASER ANNOUNCES 2027 GUIDANCE AND DECLARES DIVIDEND",
+      "url": "https://www.newswire.ca/news-releases/west-fraser-announces-2027-guidance-and-declares-dividend-856582405.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 144,
+       "mean": -0.281,
+       "right": 65
+      },
+      "clear": {
+       "calls": 131,
+       "mean": 0.661,
+       "right": 77
+      },
+      "first": {
+       "calls": 39,
+       "mean": 0.17,
+       "right": 21
+      },
+      "forward": {
+       "below": {
+        "calls": 5,
+        "mean": -0.247,
+        "right": 2
+       },
+       "clear": {
+        "calls": 4,
+        "mean": 2.149,
+        "right": 4
+       },
+       "first": {
+        "calls": 1,
+        "mean": 1.66,
+        "right": 1
+       },
+       "others": {
+        "calls": 3,
+        "mean": 2.312,
+        "right": 3
+       },
+       "sessions": 1,
+       "t": null
+      },
+      "others": {
+       "calls": 92,
+       "mean": 0.87,
+       "right": 56
+      },
+      "sessions": 41,
+      "since": "2026-10-02",
+      "t": 2.98
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-10T09:32:04.313937-05:00",
+    "status": "PARTIAL",
+    "window_end": "2026-12-10T09:30:00-05:00",
+    "window_start": "2026-12-09T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.52; council 2 of 4 endorse",
+      "confidence": 0.52,
+      "invalid_at": null,
+      "reason": "CA/CAD: at 52w high (range52_pos 1.0), move_atr 1.52, rel_sector +2.40, rvol 1.46, closed above vwap 58.29. Untested momentum carry-over, and the 09:46 open may already reflect it.",
+      "side": "LONG",
+      "ticker": "ALA.TO"
+     },
+     {
+      "agreement": "Claude 0.50; council 3 of 4 endorse",
+      "confidence": 0.5,
+      "invalid_at": 32.33,
+      "reason": "CA/CAD: move_atr -0.80, rel_sector -2.43, rsi 34.4, below sma50 -9.07%, closed near prev_low 31.40 on rvol 1.27. A technical-only lean, possibly already in the open price.",
+      "side": "SHORT",
+      "ticker": "OTEX.TO"
+     }
+    ],
+    "reason": "",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-10"
+ },
+ "schema_version": 1,
+ "session": "2026-12-10"
+}
