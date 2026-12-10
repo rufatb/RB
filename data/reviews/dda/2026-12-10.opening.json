@@ -1,0 +1,33 @@
+{
+ "exported_at": "2026-12-10T08:57:21.088663-05:00",
+ "opening": {
+  "council_status": "READY",
+  "decided_at": "2026-12-10T08:57:21.035658-05:00",
+  "section": {
+   "picks": [
+    {
+     "agreement": "Claude 0.52; council 2 of 4 endorse",
+     "confidence": 0.52,
+     "council_vote": "2 of 4 endorse",
+     "invalid_at": null,
+     "reason": "CA/CAD: at 52w high (range52_pos 1.0), move_atr 1.52, rel_sector +2.40, rvol 1.46, closed above vwap 58.29. Untested momentum carry-over, and the 09:46 open may already reflect it.",
+     "side": "LONG",
+     "ticker": "ALA.TO"
+    },
+    {
+     "agreement": "Claude 0.50; council 3 of 4 endorse",
+     "confidence": 0.5,
+     "council_vote": "3 of 4 endorse",
+     "invalid_at": 32.33,
+     "reason": "CA/CAD: move_atr -0.80, rel_sector -2.43, rsi 34.4, below sma50 -9.07%, closed near prev_low 31.40 on rvol 1.27. A technical-only lean, possibly already in the open price.",
+     "side": "SHORT",
+     "ticker": "OTEX.TO"
+    }
+   ],
+   "reason": null,
+   "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+  }
+ },
+ "schema_version": 1,
+ "session": "2026-12-10"
+}
