@@ -1,0 +1,214 @@
+{
+ "exported_at": "2026-12-11T09:46:26.221605-05:00",
+ "report": {
+  "generated_at": "2026-12-11T09:46:19.953674-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 4,
+    "calls": [
+     {
+      "answered_at": "2026-12-11T09:32:08.797480-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-11T09:32:00.836325-05:00",
+      "confidence": 0.65,
+      "evidence_quote": "Completing the acquisition of Ausgold is an exciting milestone for OceanaGold, adding a fifth asset to our portfolio.",
+      "first_at": "2026-12-11T07:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the acquisition was fully priced in or if integration risks emerge.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "The completion of the Ausgold acquisition adds a new asset and growth potential, which is positive for OceanaGold's portfolio diversification.",
+      "session": "2026-12-11",
+      "side": "LONG",
+      "ticker": "OGC.TO",
+      "title": "OceanaGold Closes Acquisition of Ausgold",
+      "url": "https://www.newswire.ca/news-releases/oceanagold-closes-acquisition-of-ausgold-885310828.html"
+     },
+     {
+      "answered_at": "2026-12-11T09:32:08.797480-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-11T09:32:00.836325-05:00",
+      "confidence": 0.6,
+      "evidence_quote": "has filed a Notice of Dispute in its negotiations with the United Steelworkers (USW) Local 2004",
+      "first_at": "2026-12-11T09:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If negotiations resolve quickly and a strike is averted, the negative impact may be limited.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Filing a Notice of Dispute signals a potential labor disruption with 2,800 track maintenance employees, which could negatively impact operations and investor sentiment.",
+      "session": "2026-12-11",
+      "side": "SHORT",
+      "ticker": "CNR.TO",
+      "title": "CN Files a Notice of Dispute",
+      "url": "https://www.globenewswire.com/news-release/2026/12/11/3419923/0/en/cn-files-a-notice-of-dispute.html"
+     }
+    ],
+    "candidates": 12,
+    "edition": "morning",
+    "edition_id": "25f8f07e5beda67abc32c4a50bbfb1894f9b201962e2b9bcadf2e77036d165dc",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, incomplete DeepSeek responses",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-10T16:36:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Acquisition of AccessSMT is a growth move but likely small relative to ADENTRA; limited information so modest positive.",
+      "session": "2026-12-11",
+      "side": "LONG",
+      "ticker": "ADEN.TO",
+      "title": "ADENTRA Completes Acquisition of AccessSMT",
+      "url": "https://www.newswire.ca/news-releases/adentra-completes-acquisition-of-accesssmt-899325423.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.7,
+      "first_at": "2026-12-11T08:51:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Bought deal secondary offering with over-allotment exercised signals dilution, likely pressuring shares after open.",
+      "session": "2026-12-11",
+      "side": "SHORT",
+      "ticker": "APTX.TO",
+      "title": "APOTEX HEALTH CORP. ANNOUNCES CLOSING OF BOUGHT DEAL SECONDARY OFFERING AND CONCURRENT BLOCK TRADE AND EXERCISE OF OVER-ALLOTMENT OPTION IN FULL",
+      "url": "https://www.newswire.ca/news-releases/apotex-health-corp-announces-closing-of-bought-deal-secondary-offering-and-concurrent-block-trade-and-exercise-of-over-allotment-option-in-full-819505663.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-10T17:00:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Earnings release after close; without details, reaction uncertain; slight short bias as Q4 may disappoint, but low confidence.",
+      "session": "2026-12-11",
+      "side": "SHORT",
+      "ticker": "ENGH.TO",
+      "title": "Enghouse Q4 2026 Earnings Release and Conference Call",
+      "url": "https://www.newswire.ca/news-releases/enghouse-q4-2026-earnings-release-and-conference-call-880888605.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-11T08:07:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Partnership with ChatGPT for auto insurance quoting is innovative and could drive new business, but impact likely limited.",
+      "session": "2026-12-11",
+      "side": "LONG",
+      "ticker": "IFC.TO",
+      "title": "belairdirect becomes first Canadian auto insurer to offer auto insurance quoting in ChatGPT",
+      "url": "https://www.newswire.ca/news-releases/belairdirect-becomes-first-canadian-auto-insurer-to-offer-auto-insurance-quoting-in-chatgpt-827986745.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-11T06:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Strong results with 12.5% dividend increase and board changes suggest positive fundamentals and shareholder returns.",
+      "session": "2026-12-11",
+      "side": "LONG",
+      "ticker": "TVK.TO",
+      "title": "TERRAVEST ANNOUNCES FOURTH QUARTER AND YEAR END RESULTS FOR FISCAL 2026, A 12.5% DIVIDEND INCREASE AND ANNOUNCES BOARD CHANGES",
+      "url": "https://www.newswire.ca/news-releases/terravest-announces-fourth-quarter-and-year-end-results-for-fiscal-2026-a-12-5-dividend-increase-and-announces-board-changes-825231123.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 150,
+       "mean": -0.324,
+       "right": 68
+      },
+      "clear": {
+       "calls": 135,
+       "mean": 0.692,
+       "right": 80
+      },
+      "first": {
+       "calls": 40,
+       "mean": 0.261,
+       "right": 22
+      },
+      "forward": {
+       "below": {
+        "calls": 11,
+        "mean": -0.848,
+        "right": 5
+       },
+       "clear": {
+        "calls": 8,
+        "mean": 1.928,
+        "right": 7
+       },
+       "first": {
+        "calls": 2,
+        "mean": 2.75,
+        "right": 2
+       },
+       "others": {
+        "calls": 6,
+        "mean": 1.653,
+        "right": 5
+       },
+       "sessions": 2,
+       "t": null
+      },
+      "others": {
+       "calls": 95,
+       "mean": 0.874,
+       "right": 58
+      },
+      "sessions": 42,
+      "since": "2026-10-02",
+      "t": 3.21
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-11T09:32:10.860020-05:00",
+    "status": "PARTIAL",
+    "window_end": "2026-12-11T09:30:00-05:00",
+    "window_start": "2026-12-10T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.52; council 0 of 4 endorse, 3 object",
+      "confidence": 0.52,
+      "invalid_at": null,
+      "reason": "CA market: rel_sector_pct +2.26 and rvol 1.89 while banks fell 2.76% show buyer support; at entry, holding above prev_low 206.81 shows that strength persisting.",
+      "side": "LONG",
+      "ticker": "NA.TO"
+     },
+     {
+      "agreement": "Claude 0.50; council 3 of 4 endorse",
+      "confidence": 0.5,
+      "invalid_at": 40.68,
+      "reason": "CA market: WTI -5.27% pre-market adds to a weak prior session (rel_sector -1.49, rvol 1.53, sma50 -6.27%); the open prices much of it, so follow-through is uncertain.",
+      "side": "SHORT",
+      "ticker": "CVE.TO"
+     }
+    ],
+    "reason": "",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-11"
+ },
+ "schema_version": 1,
+ "session": "2026-12-11"
+}
