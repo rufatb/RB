@@ -1,0 +1,2594 @@
+{
+ "assessments": [
+  {
+   "reason": "Only commentary evidence; no issuer-classified release with numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "CNQ.TO"
+  },
+  {
+   "reason": "Prime rate change is routine, not a numeric surprise, and evidence is dated before current session.",
+   "status": "NO_EDGE",
+   "ticker": "RY.TO"
+  },
+  {
+   "reason": "Only commentary comparing dividend stocks; no issuer release or numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "ENB.TO"
+  },
+  {
+   "reason": "Headlines discuss buyback but are unverified commentary; no issuer release with numbers.",
+   "status": "NO_EDGE",
+   "ticker": "SU.TO"
+  },
+  {
+   "reason": "Issuer releases are routine prime rate and product announcements; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "TD.TO"
+  },
+  {
+   "reason": "Prime rate increase and survey are routine; no material numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "BNS.TO"
+  },
+  {
+   "reason": "Issuer release is routine prime rate change; other evidence is analyst commentary.",
+   "status": "NO_EDGE",
+   "ticker": "BMO.TO"
+  },
+  {
+   "reason": "Prime rate and investor day notice are not numeric surprises; no qualifying catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "CM.TO"
+  },
+  {
+   "reason": "ETF platform update is minor; other evidence is generic dividend commentary.",
+   "status": "NO_EDGE",
+   "ticker": "MFC.TO"
+  },
+  {
+   "reason": "Headlines are third-party commentary or market reports; no issuer release or numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "SHOP.TO"
+  },
+  {
+   "reason": "Analyst revisions and dividend commentary; no issuer release with numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "TRP.TO"
+  },
+  {
+   "reason": "Prime rate increase and loan are routine; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "NA.TO"
+  },
+  {
+   "reason": "Only generic commentary; no issuer-classified release or numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "CNR.TO"
+  },
+  {
+   "reason": "Headlines are third-party commentary; no issuer release with numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "ABX.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CSU.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release or numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "CVE.TO"
+  },
+  {
+   "reason": "Union deal headlines are unverified commentary; no issuer-classified release with numbers.",
+   "status": "NO_EDGE",
+   "ticker": "CP.TO"
+  },
+  {
+   "reason": "Third-party articles only; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "AEM.TO"
+  },
+  {
+   "reason": "Generic dividend commentary; no issuer release or numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "PPL.TO"
+  },
+  {
+   "reason": "Headlines are market commentary; no issuer release with numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "CLS.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "FTS.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "BN.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "SLF.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "FFH.TO"
+  },
+  {
+   "reason": "Issuer releases are stake sale and board appointment; no numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "BCE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "GWO.TO"
+  },
+  {
+   "reason": "Headlines are market commentary; no issuer release or numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "TOU.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "POW.TO"
+  },
+  {
+   "reason": "Headlines are third-party; no issuer release with numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "CCO.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "BAM.TO"
+  },
+  {
+   "reason": "Market commentary only; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "WPM.TO"
+  },
+  {
+   "reason": "Earnings release is dated prior to session; no current numeric catalyst from today.",
+   "status": "NO_EDGE",
+   "ticker": "DOL.TO"
+  },
+  {
+   "reason": "Silver stream announcement is days old and likely priced; no current catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "FNV.TO"
+  },
+  {
+   "reason": "Only generic commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "ATZ.TO"
+  },
+  {
+   "reason": "Acquisition completion release is dated prior session; no current numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "ATD.TO"
+  },
+  {
+   "reason": "Headlines are commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "RCI-B.TO"
+  },
+  {
+   "reason": "Headlines are third-party commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "T.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release with numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "IMO.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "MG.TO"
+  },
+  {
+   "reason": "Leadership appointments are non-financial; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "WSP.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "EMA.TO"
+  },
+  {
+   "reason": "Third-party article; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "K.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "H.TO"
+  },
+  {
+   "reason": "Only generic commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "L.TO"
+  },
+  {
+   "reason": "Headlines are unrelated or commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "QSR.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "WCN.TO"
+  },
+  {
+   "reason": "Issuer release is product enhancement with no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "IFC.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "TRI.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "WCP.TO"
+  },
+  {
+   "reason": "Headlines are third-party; no issuer release with numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "BBD-B.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "QBR-B.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "IAG.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "NTR.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "FM.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "TECK-B.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "LUN.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "HBM.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "GIB-A.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "KEY.TO"
+  },
+  {
+   "reason": "Dividend increase is modest and after-close; no clear open-to-close repricing mechanism.",
+   "status": "NO_EDGE",
+   "ticker": "TFII.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "STN.TO"
+  },
+  {
+   "reason": "Headlines are third-party; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "HUT.TO"
+  },
+  {
+   "reason": "Issuer release is partnership pilot; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "EFN.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "PAAS.TO"
+  },
+  {
+   "reason": "Expansion announcement is dated prior session; no current numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "LUG.TO"
+  },
+  {
+   "reason": "Issuer release is regulatory milestone; no numeric surprise.",
+   "status": "NO_EDGE",
+   "ticker": "ATRL.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "MRU.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "AGI.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CCL-B.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "ALA.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "TIH.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "DPM.TO"
+  },
+  {
+   "reason": "Headlines are third-party commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "BB.TO"
+  },
+  {
+   "reason": "Lawsuit headline is unverified commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "GIL.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "SAP.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "X.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "FTT.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "WN.TO"
+  },
+  {
+   "reason": "Issuer release is director election; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "OTEX.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "TVE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CS.TO"
+  },
+  {
+   "reason": "Headline is unrelated; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "AC.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "IVN.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CPX.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "RBA.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "MDA.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "EQX.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "GMIN.TO"
+  },
+  {
+   "reason": "Issuer release is NCIB; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "DSG.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CAE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "SOBO.TO"
+  },
+  {
+   "reason": "Issuer release responds to competition order; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "GFL.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "TA.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "AG.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "KXS.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CU.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "ACO-X.TO"
+  },
+  {
+   "reason": "Resource update is after-close prior day; gap risk suggests no clear open-to-close edge.",
+   "status": "NO_EDGE",
+   "ticker": "IMG.TO"
+  },
+  {
+   "reason": "Drill results are dated prior session; no current numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "AYA.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "SCR.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "BDT.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "EDV.TO"
+  },
+  {
+   "reason": "Only commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "NPI.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "MX.TO"
+  },
+  {
+   "reason": "Issuer release is partnership renewal; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "IGM.TO"
+  },
+  {
+   "reason": "Pre-market release lacks numeric terms; acquisition close likely expected.",
+   "status": "NO_EDGE",
+   "ticker": "OGC.TO"
+  },
+  {
+   "reason": "Headline is commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "AQN.TO"
+  },
+  {
+   "reason": "Resource update is dated prior session; no current numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "ELD.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "BTO.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "FSV.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "DSV.TO"
+  },
+  {
+   "reason": "Issuer release is simplification closing date; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "BEPC.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "ERO.TO"
+  },
+  {
+   "reason": "Headline is market commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "APTX.TO"
+  },
+  {
+   "reason": "Earnings release is dated prior session; no current numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "EMP-A.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "BTE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "PEY.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CAR-UN.TO"
+  },
+  {
+   "reason": "Headline is unverified; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "REI-UN.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "PXT.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "NXE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "ONEX.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "ARE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "KNT.TO"
+  },
+  {
+   "reason": "Issuer release is racing lineup; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "DOO.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "ARIS.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "GEI.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "BYD.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "OVV.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "KEL.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "AAV.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "CG.TO"
+  },
+  {
+   "reason": "Headline is commentary; no issuer release.",
+   "status": "NO_EDGE",
+   "ticker": "VNP.TO"
+  },
+  {
+   "reason": "Issuer release is routine prime rate change; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "EQB.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "DFY.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "EIF.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "EXE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "WDO.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "PBH.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "HPS-A.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "TPZ.TO"
+  },
+  {
+   "reason": "Issuer release is NCIB; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "EFX.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "GRGD.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "RUS.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "LNR.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "AAUC.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "SKE.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "SSRM.TO"
+  },
+  {
+   "reason": "Issuer release is NCIB/distribution; no numeric catalyst.",
+   "status": "NO_EDGE",
+   "ticker": "HR-UN.TO"
+  },
+  {
+   "reason": "No evidence available.",
+   "status": "NO_EDGE",
+   "ticker": "OR.TO"
+  }
+ ],
+ "captured_at": "2026-12-11T08:55:09.086919-05:00",
+ "cases": [],
+ "choice_ids": [],
+ "comparison_note": "Original council was not yet available at the challenge cutoff.",
+ "completed_at": "2026-12-11T08:56:44.634817-05:00",
+ "coverage": {
+  "assessed": 150,
+  "available": 150,
+  "available_tickers": [
+   "AAUC.TO",
+   "AAV.TO",
+   "ABX.TO",
+   "AC.TO",
+   "ACO-X.TO",
+   "AEM.TO",
+   "AG.TO",
+   "AGI.TO",
+   "ALA.TO",
+   "APTX.TO",
+   "AQN.TO",
+   "ARE.TO",
+   "ARIS.TO",
+   "ATD.TO",
+   "ATRL.TO",
+   "ATZ.TO",
+   "AYA.TO",
+   "BAM.TO",
+   "BB.TO",
+   "BBD-B.TO",
+   "BCE.TO",
+   "BDT.TO",
+   "BEPC.TO",
+   "BMO.TO",
+   "BN.TO",
+   "BNS.TO",
+   "BTE.TO",
+   "BTO.TO",
+   "BYD.TO",
+   "CAE.TO",
+   "CAR-UN.TO",
+   "CCL-B.TO",
+   "CCO.TO",
+   "CG.TO",
+   "CLS.TO",
+   "CM.TO",
+   "CNQ.TO",
+   "CNR.TO",
+   "CP.TO",
+   "CPX.TO",
+   "CS.TO",
+   "CSU.TO",
+   "CU.TO",
+   "CVE.TO",
+   "DFY.TO",
+   "DOL.TO",
+   "DOO.TO",
+   "DPM.TO",
+   "DSG.TO",
+   "DSV.TO",
+   "EDV.TO",
+   "EFN.TO",
+   "EFX.TO",
+   "EIF.TO",
+   "ELD.TO",
+   "EMA.TO",
+   "EMP-A.TO",
+   "ENB.TO",
+   "EQB.TO",
+   "EQX.TO",
+   "ERO.TO",
+   "EXE.TO",
+   "FFH.TO",
+   "FM.TO",
+   "FNV.TO",
+   "FSV.TO",
+   "FTS.TO",
+   "FTT.TO",
+   "GEI.TO",
+   "GFL.TO",
+   "GIB-A.TO",
+   "GIL.TO",
+   "GMIN.TO",
+   "GRGD.TO",
+   "GWO.TO",
+   "H.TO",
+   "HBM.TO",
+   "HPS-A.TO",
+   "HR-UN.TO",
+   "HUT.TO",
+   "IAG.TO",
+   "IFC.TO",
+   "IGM.TO",
+   "IMG.TO",
+   "IMO.TO",
+   "IVN.TO",
+   "K.TO",
+   "KEL.TO",
+   "KEY.TO",
+   "KNT.TO",
+   "KXS.TO",
+   "L.TO",
+   "LNR.TO",
+   "LUG.TO",
+   "LUN.TO",
+   "MDA.TO",
+   "MFC.TO",
+   "MG.TO",
+   "MRU.TO",
+   "MX.TO",
+   "NA.TO",
+   "NPI.TO",
+   "NTR.TO",
+   "NXE.TO",
+   "OGC.TO",
+   "ONEX.TO",
+   "OR.TO",
+   "OTEX.TO",
+   "OVV.TO",
+   "PAAS.TO",
+   "PBH.TO",
+   "PEY.TO",
+   "POW.TO",
+   "PPL.TO",
+   "PXT.TO",
+   "QBR-B.TO",
+   "QSR.TO",
+   "RBA.TO",
+   "RCI-B.TO",
+   "REI-UN.TO",
+   "RUS.TO",
+   "RY.TO",
+   "SAP.TO",
+   "SCR.TO",
+   "SHOP.TO",
+   "SKE.TO",
+   "SLF.TO",
+   "SOBO.TO",
+   "SSRM.TO",
+   "STN.TO",
+   "SU.TO",
+   "T.TO",
+   "TA.TO",
+   "TD.TO",
+   "TECK-B.TO",
+   "TFII.TO",
+   "TIH.TO",
+   "TOU.TO",
+   "TPZ.TO",
+   "TRI.TO",
+   "TRP.TO",
+   "TVE.TO",
+   "VNP.TO",
+   "WCN.TO",
+   "WCP.TO",
+   "WDO.TO",
+   "WN.TO",
+   "WPM.TO",
+   "WSP.TO",
+   "X.TO"
+  ],
+  "challenged": 0,
+  "missing_tickers": [],
+  "requested": 150,
+  "requested_tickers": [
+   "AAUC.TO",
+   "AAV.TO",
+   "ABX.TO",
+   "AC.TO",
+   "ACO-X.TO",
+   "AEM.TO",
+   "AG.TO",
+   "AGI.TO",
+   "ALA.TO",
+   "APTX.TO",
+   "AQN.TO",
+   "ARE.TO",
+   "ARIS.TO",
+   "ATD.TO",
+   "ATRL.TO",
+   "ATZ.TO",
+   "AYA.TO",
+   "BAM.TO",
+   "BB.TO",
+   "BBD-B.TO",
+   "BCE.TO",
+   "BDT.TO",
+   "BEPC.TO",
+   "BMO.TO",
+   "BN.TO",
+   "BNS.TO",
+   "BTE.TO",
+   "BTO.TO",
+   "BYD.TO",
+   "CAE.TO",
+   "CAR-UN.TO",
+   "CCL-B.TO",
+   "CCO.TO",
+   "CG.TO",
+   "CLS.TO",
+   "CM.TO",
+   "CNQ.TO",
+   "CNR.TO",
+   "CP.TO",
+   "CPX.TO",
+   "CS.TO",
+   "CSU.TO",
+   "CU.TO",
+   "CVE.TO",
+   "DFY.TO",
+   "DOL.TO",
+   "DOO.TO",
+   "DPM.TO",
+   "DSG.TO",
+   "DSV.TO",
+   "EDV.TO",
+   "EFN.TO",
+   "EFX.TO",
+   "EIF.TO",
+   "ELD.TO",
+   "EMA.TO",
+   "EMP-A.TO",
+   "ENB.TO",
+   "EQB.TO",
+   "EQX.TO",
+   "ERO.TO",
+   "EXE.TO",
+   "FFH.TO",
+   "FM.TO",
+   "FNV.TO",
+   "FSV.TO",
+   "FTS.TO",
+   "FTT.TO",
+   "GEI.TO",
+   "GFL.TO",
+   "GIB-A.TO",
+   "GIL.TO",
+   "GMIN.TO",
+   "GRGD.TO",
+   "GWO.TO",
+   "H.TO",
+   "HBM.TO",
+   "HPS-A.TO",
+   "HR-UN.TO",
+   "HUT.TO",
+   "IAG.TO",
+   "IFC.TO",
+   "IGM.TO",
+   "IMG.TO",
+   "IMO.TO",
+   "IVN.TO",
+   "K.TO",
+   "KEL.TO",
+   "KEY.TO",
+   "KNT.TO",
+   "KXS.TO",
+   "L.TO",
+   "LNR.TO",
+   "LUG.TO",
+   "LUN.TO",
+   "MDA.TO",
+   "MFC.TO",
+   "MG.TO",
+   "MRU.TO",
+   "MX.TO",
+   "NA.TO",
+   "NPI.TO",
+   "NTR.TO",
+   "NXE.TO",
+   "OGC.TO",
+   "ONEX.TO",
+   "OR.TO",
+   "OTEX.TO",
+   "OVV.TO",
+   "PAAS.TO",
+   "PBH.TO",
+   "PEY.TO",
+   "POW.TO",
+   "PPL.TO",
+   "PXT.TO",
+   "QBR-B.TO",
+   "QSR.TO",
+   "RBA.TO",
+   "RCI-B.TO",
+   "REI-UN.TO",
+   "RUS.TO",
+   "RY.TO",
+   "SAP.TO",
+   "SCR.TO",
+   "SHOP.TO",
+   "SKE.TO",
+   "SLF.TO",
+   "SOBO.TO",
+   "SSRM.TO",
+   "STN.TO",
+   "SU.TO",
+   "T.TO",
+   "TA.TO",
+   "TD.TO",
+   "TECK-B.TO",
+   "TFII.TO",
+   "TIH.TO",
+   "TOU.TO",
+   "TPZ.TO",
+   "TRI.TO",
+   "TRP.TO",
+   "TVE.TO",
+   "VNP.TO",
+   "WCN.TO",
+   "WCP.TO",
+   "WDO.TO",
+   "WN.TO",
+   "WPM.TO",
+   "WSP.TO",
+   "X.TO"
+  ]
+ },
+ "errors": [],
+ "evidence_digest": "13dcda52c00455bf78aed87eed62d7272f6cd620739c8273c8b14b182c4527b2",
+ "facts": [
+  {
+   "classification": "COMMENTARY",
+   "id": "4302c057968cdcdf37d1",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T21:00:00-05:00",
+   "text": "TFSA Investors: 2 Top Canadian Dividend Stocks to Consider for Passive Income in 2027",
+   "ticker": "CNQ.TO",
+   "url": "https://ca.finance.yahoo.com/news/tfsa-investors-2-top-canadian-020000639.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "5342de0c7f1ba0920e94",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:40:00-05:00",
+   "text": "Canadian Natural Resources vs. Suncor: The Better Dividend Stock to Own in 2027",
+   "ticker": "CNQ.TO",
+   "url": "https://ca.finance.yahoo.com/news/canadian-natural-resources-vs-suncor-214000606.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "da3e0ff5f752ad25dfd5",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T14:30:00-05:00",
+   "text": "RBC Royal Bank announces change to prime rate\nRBC Royal Bank is increasing its prime rate by 25 basis points from 4.70 per cent to 4.95 per cent, effective December 10, 2026. About RBC Royal Bank of Canada is a global financial institution with a purpose-driven, principles-led approach to delivering...",
+   "ticker": "RY.TO",
+   "url": "https://www.newswire.ca/news-releases/rbc-royal-bank-announces-change-to-prime-rate-852256905.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "00e949013f38a8ffe34c",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T11:45:00-05:00",
+   "text": "VFV vs. RY Stock: Where Should Your Next $5,000 Go?",
+   "ticker": "RY.TO",
+   "url": "https://ca.finance.yahoo.com/news/vfv-vs-ry-stock-where-164500088.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "5d263280462402c087e8",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:50:00-05:00",
+   "text": "Better Dividend Stock: TC Energy Vs. Enbridge",
+   "ticker": "ENB.TO",
+   "url": "https://ca.finance.yahoo.com/news/better-dividend-stock-tc-energy-215000113.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "40e4a1292985c9b2f2e8",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:20:00-05:00",
+   "text": "Dividend Stocks for Canadians to Consider in 2027",
+   "ticker": "ENB.TO",
+   "url": "https://ca.finance.yahoo.com/news/dividend-stocks-canadians-consider-2027-212000145.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "ab897073d88ba516b292",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T04:14:18-05:00",
+   "text": "Buyback Plan Altering The Investment Case For Suncor Stock (TSX:SU)?",
+   "ticker": "SU.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/buyback-plan-altering-investment-case-091418185.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "21147a69b6d6abe7a12c",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T02:10:30-05:00",
+   "text": "Suncor (TSX:SU) Stock May Trade At A Discount Despite Buyback News",
+   "ticker": "SU.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/suncor-tsx-su-stock-may-071030964.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "607d4d4e975925d8e3ee",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T06:00:00-05:00",
+   "text": "TD makes it easier for newcomers to start their banking journey before arriving in Canada\nTD has launched TD Pre-Arrival Banking, a new digital capability that allows eligible newcomers to open and fund a TD chequing account before arriving in Canada, helping...",
+   "ticker": "TD.TO",
+   "url": "https://www.newswire.ca/news-releases/td-makes-it-easier-for-newcomers-to-start-their-banking-journey-before-arriving-in-canada-873244911.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "04ff7d575121578841b7",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T14:48:00-05:00",
+   "text": "TD Canada Trust announces change to TD Prime Rate\nTD Canada Trust today announced that it has increased its TD Prime Rate by 25 basis points to 4.95%, effective December 10th, 2026. About TD Bank Group The Toronto-Dominion Bank and its subsidiaries are collectively known as TD Bank Group (\"TD\" or the \"Bank\")....",
+   "ticker": "TD.TO",
+   "url": "https://www.newswire.ca/news-releases/td-canada-trust-announces-change-to-td-prime-rate-883959807.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "b65814c825f62854311d",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T15:42:00-05:00",
+   "text": "Scotiabank increases prime lending rate\nScotiabank announced today that it is increasing its Canadian dollar prime lending rate to 4.95 per cent from 4.70 per cent, effective December 10, 2026. About Scotiabank Scotiabank's vision is to be our clients' most trusted financial partner and deliver...",
+   "ticker": "BNS.TO",
+   "url": "https://www.newswire.ca/news-releases/scotiabank-increases-prime-lending-rate-868322746.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "1b9803db3ed74ff15ad1",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T07:33:00-05:00",
+   "text": "Gifts top Canadians' holiday non-negotiables: New Scotiabank® survey\nAs Canadians make trade-offs to manage holiday spending, loyalty points can help offset costs and make room in the budget for the things they aren't willing to give up TORONTO, Dec. 9, 2026 /CNW/ -- Gifts are proving harder to give up than other expenses this holiday season. As Canadians...",
+   "ticker": "BNS.TO",
+   "url": "https://www.newswire.ca/news-releases/gifts-top-canadians-holiday-non-negotiables-new-scotiabank-r-survey-875719426.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "ea72a805096871c5bdb0",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T14:59:00-05:00",
+   "text": "BMO Increases CDN$ Prime Lending Rate to 4.95 Per Cent\nBMO Bank of Montreal today announced that it is increasing its CDN$ prime lending rate from 4.70 per cent to 4.95 per cent, effective December 10, 2026. About BMO Financial Group BMO Financial Group is the eighth largest bank in North America by assets, with...",
+   "ticker": "BMO.TO",
+   "url": "https://www.newswire.ca/news-releases/bmo-increases-cdn-prime-lending-rate-to-4-95-per-cent-876364067.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "873218281e9b37edf6bd",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T18:30:32-05:00",
+   "text": "BMO cuts Alberta power forecast, keeps bullish targets on TransAlta, Capital Power",
+   "ticker": "BMO.TO",
+   "url": "https://finance.yahoo.com/energy/articles/bmo-cuts-alberta-power-forecast-233032242.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "f9f34c5ca8ae11242e7c",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T14:58:00-05:00",
+   "text": "CIBC raises prime lending rate\nCIBC (TSX: CM) (NYSE: CM) today announced that it is raising its Canadian prime lending rate by 25 basis points from 4.70 per cent to 4.95 per cent, effective Thursday, December 10, 2026. About CIBC CIBC is a leading North American financial institution with...",
+   "ticker": "CM.TO",
+   "url": "https://www.newswire.ca/news-releases/cibc-raises-prime-lending-rate-821196541.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "44a88df03683344f360c",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-08T16:15:00-05:00",
+   "text": "CIBC to outline strategy for next phase of growth at 2026 Investor Day on December 9, 2026\nAs announced on August 27, 2026, CIBC (TSX: CM) (NYSE: CM) will host an Investor Day on December 9, 2026, beginning at 8:00 a.m. ET. The event will feature presentations from senior leaders at CIBC and provide an in-depth overview of the bank's strategic...",
+   "ticker": "CM.TO",
+   "url": "https://www.newswire.ca/news-releases/cibc-to-outline-strategy-for-next-phase-of-growth-at-2026-investor-day-on-december-9-2026-857736229.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "52d7db1f2c542e39c7c7",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T17:00:00-05:00",
+   "text": "Manulife John Hancock Investments Announces Updates to ETF Platform\nBOSTON, Dec. 10, 2026 /PRNewswire/ -- Manulife John Hancock Investments today announced the following updates to its ETF platform. John Hancock Short Duration Bond Fund Conversion The Board of Trustees of John Hancock Funds has approved the conversion of John Hancock Short Duration Bond Fund from an open-end mutual fund into an actively managed exchange-traded fund (\"ETF\") which is expected to trade under the ticker JHSD on NYSE Arca.",
+   "ticker": "MFC.TO",
+   "url": "https://www.prnewswire.com/news-releases/manulife-john-hancock-investments-announces-updates-to-etf-platform-302963947.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "2f6a3cdbad240e6cb3a5",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T11:45:00-05:00",
+   "text": "2 Top Canadian Dividend Stocks for $1,850 in Annual Passive Income",
+   "ticker": "MFC.TO",
+   "url": "https://ca.finance.yahoo.com/news/2-top-canadian-dividend-stocks-164500115.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "dab93d5df4f78cf8cf8e",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T11:30:00-05:00",
+   "text": "TaxValet Publishes Shopify Sales Tax Filing Guide and Tracker",
+   "ticker": "SHOP.TO",
+   "url": "https://finance.yahoo.com/small-business/articles/taxvalet-publishes-shopify-sales-tax-163000925.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "36403ff9096486f6aa28",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T09:57:00-05:00",
+   "text": "AI-Powered Website Builder Global Market Outlook Report 2026-2030 | Capitalize on 19.9% CAGR with Wix, Shopify, Webflow and Hostinger",
+   "ticker": "SHOP.TO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/ai-powered-website-builder-global-145700382.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "3ee384c84d8861025ae1",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T23:26:53-05:00",
+   "text": "TC Energy (TSX:TRP) Stock Gets Fair Value Bump After Mixed Analyst Revisions",
+   "ticker": "TRP.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tc-energy-tsx-trp-stock-042653386.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "dbeb512856e475579ea9",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:50:00-05:00",
+   "text": "Better Dividend Stock: TC Energy Vs. Enbridge",
+   "ticker": "TRP.TO",
+   "url": "https://ca.finance.yahoo.com/news/better-dividend-stock-tc-energy-215000113.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "86a597b1521e2e03f0c1",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T14:50:00-05:00",
+   "text": "National Bank of Canada increases its prime rate\nNational Bank of Canada announces an increase in its prime rate by 25 basis points to 4.95%, effective December 10, 2026. About National Bank of Canada With $644 billion in assets as at October 31, 2026, National Bank of Canada is one of Canada's six...",
+   "ticker": "NA.TO",
+   "url": "https://www.newswire.ca/news-releases/national-bank-of-canada-increases-its-prime-rate-833955797.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "dfda903938b89689cd19",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T06:00:00-05:00",
+   "text": "Deep Sky Secures Green Loan from National Bank of Canada to Advance Carbon Removal Infrastructure\nDeep Sky, a leading Canadian carbon removal infrastructure developer, today announced a green loan financing agreement with National Bank of...",
+   "ticker": "NA.TO",
+   "url": "https://www.newswire.ca/news-releases/deep-sky-secures-green-loan-from-national-bank-of-canada-to-advance-carbon-removal-infrastructure-837515917.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "cd124b8df1f1ad1f71d4",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:30:00-05:00",
+   "text": "Seize These TSX Stocks Before the New Year Bounce",
+   "ticker": "CNR.TO",
+   "url": "https://ca.finance.yahoo.com/news/seize-tsx-stocks-bounce-213000203.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "5c10ae349736ef460222",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:00:00-05:00",
+   "text": "2 Dividend Stocks to Hold for the Next 20 Years",
+   "ticker": "CNR.TO",
+   "url": "https://ca.finance.yahoo.com/news/2-dividend-stocks-hold-next-210000414.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "2841b87a94a6a9db83ed",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T22:16:29-05:00",
+   "text": "Our Pick Of The Best Canadian Undervalued Stocks In December 2026",
+   "ticker": "ABX.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/pick-best-canadian-undervalued-stocks-031629513.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "e410912cec3f1b6f46be",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T10:30:05-05:00",
+   "text": "Why Is Barrick Mining (B) Down 9.3% Since Last Earnings Report?",
+   "ticker": "ABX.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-barrick-mining-b-down-153005739.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "cf4eb4dc47835dca396b",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T08:00:59-05:00",
+   "text": "How A Top-Performing Value Fund Posts Big Returns Without Tech",
+   "ticker": "CVE.TO",
+   "url": "https://ca.finance.yahoo.com/m/47be52eb-643d-3863-879a-73a3eb76883b/how-a-top-performing-value.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "8c610c6f292dc83bd296",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T20:15:00-05:00",
+   "text": "Top Canadian Stocks to Buy With $3,000 Right Now",
+   "ticker": "CVE.TO",
+   "url": "https://ca.finance.yahoo.com/news/top-canadian-stocks-buy-3-011500945.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "2a7309e7d9486184872e",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T03:13:56-05:00",
+   "text": "How New Union Deals At Canadian Pacific Kansas City Stock Have Changed Its Investment Story",
+   "ticker": "CP.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/union-deals-canadian-pacific-kansas-081356841.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "5bb757e57e5426a1604f",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T02:11:47-05:00",
+   "text": "What Do Canadian Pacific Kansas City's (TSX:CP) 25 New Union Deals Mean?",
+   "ticker": "CP.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/canadian-pacific-kansas-citys-tsx-071147533.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "1c3148e3a7c1db41059d",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T07:20:00-05:00",
+   "text": "Newmont Stock Down 14% in 3 Months: What Should Investors Do Now?",
+   "ticker": "AEM.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/newmont-stock-down-14-3-122000702.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "3980be0ed5f40750491b",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-08T16:11:27-05:00",
+   "text": "Steel Duties Could Send Investors Beyond GDX Into 3 Funds",
+   "ticker": "AEM.TO",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/steel-duties-could-send-investors-211127253.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "21e7a383a74b2c55d807",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T20:00:00-05:00",
+   "text": "How Much Would You Need in a TFSA to Collect $300 a Month?",
+   "ticker": "PPL.TO",
+   "url": "https://ca.finance.yahoo.com/news/much-tfsa-collect-300-month-010000596.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "fcef7516d6dc311ba2bf",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T17:00:00-05:00",
+   "text": "How I’d Structure My $20,000 TFSA for Constant Income",
+   "ticker": "PPL.TO",
+   "url": "https://ca.finance.yahoo.com/news/d-structure-20-000-tfsa-220000810.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "18ce05a831563f85117c",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:45:03-05:00",
+   "text": "Celestica (CLS) Stock Moves -2.19%: What You Should Know",
+   "ticker": "CLS.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/celestica-cls-stock-moves-2-214503377.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "3bb4182cac64eb101474",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T12:31:12-05:00",
+   "text": "Rule of 72 Explained: 5 Stocks to Double Your Money in 4 Years",
+   "ticker": "CLS.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/rule-72-explained-5-stocks-173112389.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "9b903ee373646c2d3775",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:20:00-05:00",
+   "text": "Dividend Stocks for Canadians to Consider in 2027",
+   "ticker": "FTS.TO",
+   "url": "https://ca.finance.yahoo.com/news/dividend-stocks-canadians-consider-2027-212000145.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "50f3ebb87dcafbfac05f",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:00:00-05:00",
+   "text": "2 Dividend Stocks to Hold for the Next 20 Years",
+   "ticker": "FTS.TO",
+   "url": "https://ca.finance.yahoo.com/news/2-dividend-stocks-hold-next-210000414.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "dba25a49e1a1402119fa",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T09:00:00-05:00",
+   "text": "Bell Canada announces sale of minority ownership stake in Northwestel to Sixty North Unity, financed in partnership with Canada Growth Fund\nSixty North Unity, a consortium of Indigenous communities from the Yukon and Nunavut, has acquired a 15% stake in Northwestel Canada Growth Fund provided approximately $125 million in equity capital to catalyze Indigenous economic participation and growth across the North WHITEHORSE, YK...",
+   "ticker": "BCE.TO",
+   "url": "https://www.newswire.ca/news-releases/bell-canada-announces-sale-of-minority-ownership-stake-in-northwestel-to-sixty-north-unity-financed-in-partnership-with-canada-growth-fund-876080822.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "138f0ff9a6b820df0c22",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T07:00:00-05:00",
+   "text": "Kevin D. Strain joins the Board of Directors of BCE Inc.\nBCE (TSX: BCE) (NYSE: BCE) today announced the appointment of Kevin D. Strain as a director of BCE Inc. and Bell Canada. Mr. Strain is the President and CEO of Sunlife, a global asset management and insurance company. He has held this position since 2021....",
+   "ticker": "BCE.TO",
+   "url": "https://www.newswire.ca/news-releases/kevin-d-strain-joins-the-board-of-directors-of-bce-inc--848710895.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "ba0a2487bcda0836a968",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T08:12:43-05:00",
+   "text": "Canadian Stock Market Today: TSX Futures Edge Lower As Rate Hike Concerns Linger",
+   "ticker": "TOU.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-131243883.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "b5f75e7e974cfc2f553b",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-08T20:45:00-05:00",
+   "text": "3 Questions to Ask Before You Buy a Dividend Stock",
+   "ticker": "TOU.TO",
+   "url": "https://ca.finance.yahoo.com/news/3-questions-ask-buy-dividend-014500997.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "a94ae14a45502b9be6e8",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T13:04:00-05:00",
+   "text": "Boreal Gold Announces the Acquisition of Cameco's 15% Net-Profits Interest on the Mike 6 Claim (CB 12257) East of Flin Flon, Manitoba",
+   "ticker": "CCO.TO",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/boreal-gold-announces-acquisition-camecos-180400658.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "46dd930dab105508edb6",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T08:12:10-05:00",
+   "text": "Why Cameco Investors Could Look To ETFs After Saudi Reactor Bid",
+   "ticker": "CCO.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/why-cameco-investors-could-look-131210036.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "51b6a8238244ae5bfec2",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T16:32:00-05:00",
+   "text": "TSX Collapses on Central Bank Announcement",
+   "ticker": "WPM.TO",
+   "url": "https://ca.finance.yahoo.com/news/tsx-collapses-central-bank-announcement-213200402.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "9982b2554920a80438c3",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T12:14:12-05:00",
+   "text": "Which ETFs Best Capture China’s Gold Buying Without Just Chasing Bullion?",
+   "ticker": "WPM.TO",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/etfs-best-capture-china-gold-171412820.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "df7bd3ccc52235b431ea",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T07:00:00-05:00",
+   "text": "DOLLARAMA REPORTS FISCAL 2027 THIRD QUARTER RESULTS\nDollarama Inc. (TSX: DOL) (\"Dollarama\" or the \"Corporation\") today reported its financial results for the third quarter ended November 1, 2026. Refer to \"Selected Segmented Financial Information\" on page 6 of this press release for additional information...",
+   "ticker": "DOL.TO",
+   "url": "https://www.newswire.ca/news-releases/dollarama-reports-fiscal-2027-third-quarter-results-869223501.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "1627dd07d3ab06ed6ab1",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T08:15:21-05:00",
+   "text": "How Raised Guidance Will Impact Dollarama Stock Investors",
+   "ticker": "DOL.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/raised-guidance-impact-dollarama-stock-131521572.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "8cd78a30c5ab4252a603",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-08T17:22:00-05:00",
+   "text": "Franco-Nevada Announces $2.75 Billion Silver Stream with Rio Tinto\nFranco-Nevada Corporation (\"Franco-Nevada\" or the \"Company\") (TSX: FNV) (NYSE: FNV) is pleased to announce that its wholly-owned subsidiary, Franco-Nevada International Corporation (\"FNIC\"), has entered into a...",
+   "ticker": "FNV.TO",
+   "url": "https://www.newswire.ca/news-releases/franco-nevada-announces-2-75-billion-silver-stream-with-rio-tinto-834410008.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "excerpt_provider": "FMP matched archived issuer URL",
+   "id": "35a2efd2e6a143174ae6",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-08T17:22:00-05:00",
+   "retrieved_at": "2026-12-11T08:55:06.765298-05:00",
+   "text": "Franco-Nevada Announces $2.75 Billion Silver Stream with Rio Tinto\n(in U.S. dollars unless otherwise noted) TORONTO, Dec. 8, 2026 /PRNewswire/ -- Franco-Nevada Corporation (\"Franco-Nevada\" or the \"Company\") (TSX: FNV) (NYSE: FNV) is pleased to announce that its wholly-owned subsidiary, Franco-Nevada International Corporation (\"FNIC\"), has entered into a precious metals purchase agreement (the \"Stream\") with Rio Tinto plc and a wholly-owned UK subsidiary of Rio Tinto plc (\"RT Seller\" and, together with Rio Tinto plc, \"Rio Tinto\") with reference to silver produced from Rio Tinto's Kennecott copper operation (\"Kennecott\"), including the Bingham Canyon Mine (\"Bingham Canyon\" or the \"Mine\"), near Salt Lake City, Utah. FNIC will pay an upfront deposit of $2.75 billion upon closing (the \"Transaction\").",
+   "ticker": "FNV.TO",
+   "url": "https://www.prnewswire.com/news-releases/franco-nevada-announces-2-75-billion-silver-stream-with-rio-tinto-302961145.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "c6687dbf9059cd10e3cb",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T20:45:00-05:00",
+   "text": "Yield vs. Returns: Why You Shouldn’t Prioritize Dividends That Much",
+   "ticker": "ATZ.TO",
+   "url": "https://ca.finance.yahoo.com/news/yield-vs-returns-why-shouldn-014500669.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "ac3eedfdfc7761eeda24",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T10:30:00-05:00",
+   "text": "2 Canadian Stocks to Consider Adding to Your TFSA in 2027",
+   "ticker": "ATZ.TO",
+   "url": "https://ca.finance.yahoo.com/news/2-canadian-stocks-consider-adding-153000147.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "7272b8280a396664ae39",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T10:55:00-05:00",
+   "text": "ALIMENTATION COUCHE-TARD COMPLETES ACQUISITION OF CONTROLLING STAKE IN ŻABKA GROUP\nAlimentation Couche-Tard Inc. (\"Couche-Tard\" or the \"Corporation\") (TSX: ATD), a global leader in convenience and mobility, today announced it has completed the...",
+   "ticker": "ATD.TO",
+   "url": "https://www.newswire.ca/news-releases/alimentation-couche-tard-completes-acquisition-of-controlling-stake-in-zabka-group-813882367.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "452bbbacf2010131d099",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T09:30:00-05:00",
+   "text": "2 Dividend Stocks to Hold for the Next 20 Years",
+   "ticker": "ATD.TO",
+   "url": "https://ca.finance.yahoo.com/news/2-dividend-stocks-hold-next-143000658.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "c61a367a8cbe85c060c5",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T22:40:34-05:00",
+   "text": "Bell, Telus to shut down 3G networks in 2027, some customers may need to upgrade",
+   "ticker": "RCI-B.TO",
+   "url": "https://ca.finance.yahoo.com/news/bell-telus-shut-down-3g-090007871.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "2d04a55569d48ef17413",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-08T13:12:51-05:00",
+   "text": "Mario Gabelli’s Top 10 Dividend Picks for 2027",
+   "ticker": "RCI-B.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/mario-gabelli-top-10-dividend-181251380.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "e155859557264a52b68a",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T21:24:58-05:00",
+   "text": "The Wall Street Trick for Spotting 5 Stocks Quietly Putting Themselves Up for Sale",
+   "ticker": "T.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-trick-spotting-5-022458276.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "ffb8b34c4710d7f6c86d",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T10:30:00-05:00",
+   "text": "Telus Stock and Other Yield Boosters: 2 Investments I’d Buy to Supercharge Income for 2027",
+   "ticker": "T.TO",
+   "url": "https://ca.finance.yahoo.com/news/telus-stock-other-yield-boosters-153000898.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "2901907c46bdf8e5da10",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T12:10:00-05:00",
+   "text": "Cenovus Energy Trades at a Discount: Is It the Right Time to Buy?",
+   "ticker": "IMO.TO",
+   "url": "https://finance.yahoo.com/energy/articles/cenovus-energy-trades-discount-time-171000417.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "0e25c423a63aabf71ca3",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T08:40:03-05:00",
+   "text": "Are Oils-Energy Stocks Lagging  Imperial Oil (IMO) This Year?",
+   "ticker": "IMO.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/oils-energy-stocks-lagging-imperial-134003209.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "5d97a8fcfe1c1040d8a7",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T17:00:00-05:00",
+   "text": "WSP announces leadership appointments across North America and Australia & New Zealand, and names Global Chief Growth Officer",
+   "ticker": "WSP.TO",
+   "url": "https://finance.yahoo.com/small-business/articles/wsp-announces-leadership-appointments-across-220000217.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "12f6e27a2004505245d5",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T07:20:00-05:00",
+   "text": "Newmont Stock Down 14% in 3 Months: What Should Investors Do Now?",
+   "ticker": "K.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/newmont-stock-down-14-3-122000702.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "e924d72ec6457b25667e",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T16:40:00-05:00",
+   "text": "Defensive Stocks Every Canadian Investor Needs During Market Volatility",
+   "ticker": "L.TO",
+   "url": "https://ca.finance.yahoo.com/news/defensive-stocks-every-canadian-investor-214000115.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "d0bfac59684798541da1",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T15:45:00-05:00",
+   "text": "3 Blue-Chip Stocks Every Canadian Should Own",
+   "ticker": "L.TO",
+   "url": "https://ca.finance.yahoo.com/news/3-blue-chip-stocks-every-204500719.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "eabb46971eb93acaf21c",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T17:56:05-05:00",
+   "text": "77% Conviction: The 5 Stocks Billionaire Seth Klarman Trusts With Nearly His Entire 13F Portfolio",
+   "ticker": "QSR.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/77-conviction-5-stocks-billionaire-225605428.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "fedbc57c8fe0133f9fd8",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T07:10:00-05:00",
+   "text": "SBUX's $1B Matcha Business: Can Beverage Trend Sustain the Momentum?",
+   "ticker": "QSR.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/sbuxs-1b-matcha-business-beverage-121000731.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "c5d2b86dae050b4d361d",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T20:00:00-05:00",
+   "text": "Waste Connections: A Compelling 10-Year TFSA Hold for Long-Term Investors",
+   "ticker": "WCN.TO",
+   "url": "https://ca.finance.yahoo.com/news/waste-connections-compelling-10-tfsa-010000064.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "e3d6c7543f6418b28e86",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T16:30:00-05:00",
+   "text": "Seize These TSX Stocks Before the New Year Bounce",
+   "ticker": "WCN.TO",
+   "url": "https://ca.finance.yahoo.com/news/seize-tsx-stocks-bounce-213000203.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "3b0a719aeb2bd7ea88d4",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-11T08:07:00-05:00",
+   "text": "belairdirect becomes first Canadian auto insurer to offer auto insurance quoting in ChatGPT\nbelairdirect is the first Canadian auto insurer to offer auto insurance quoting through ChatGPT, giving eligible Ontario drivers a new, conversational and secure way to shop for...",
+   "ticker": "IFC.TO",
+   "url": "https://www.newswire.ca/news-releases/belairdirect-becomes-first-canadian-auto-insurer-to-offer-auto-insurance-quoting-in-chatgpt-827986745.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "6881a6d73cdfa09670dd",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T15:45:00-05:00",
+   "text": "$23,000 in a TFSA: 2 Stocks to Buy for About $102 a Month",
+   "ticker": "WCP.TO",
+   "url": "https://ca.finance.yahoo.com/news/23-000-tfsa-2-stocks-204500205.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "edc349842f3b9b3eecd9",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T07:30:00-05:00",
+   "text": "Bombardier Global 8000, World’s Fastest Business Jet, Receives Certification in Brazil, the UK and India",
+   "ticker": "BBD-B.TO",
+   "url": "https://finance.yahoo.com/technology/articles/bombardier-global-8000-world-fastest-123000696.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "54d834ef03362eb2d583",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T08:54:00-05:00",
+   "text": "Falcon Technic Signs Agreement with Aviation Services Management at MEBAA 2026",
+   "ticker": "BBD-B.TO",
+   "url": "https://finance.yahoo.com/technology/articles/falcon-technic-signs-agreement-aviation-135400369.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "28f47f80ef1b55c5685d",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T19:00:00-05:00",
+   "text": "TELUS Stock: Buy, Sell, or Hold Heading Into 2027?",
+   "ticker": "QBR-B.TO",
+   "url": "https://ca.finance.yahoo.com/news/telus-stock-buy-sell-hold-000000965.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "9b8daddcfea2cf7f37fb",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T22:16:29-05:00",
+   "text": "Our Pick Of The Best Canadian Undervalued Stocks In December 2026",
+   "ticker": "GIB-A.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/pick-best-canadian-undervalued-stocks-031629513.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "b0b52d14e7da2086d86f",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T16:05:00-05:00",
+   "text": "TFI International Declares Increased Quarterly Dividend\nMONTREAL, Dec. 10, 2026 (GLOBE NEWSWIRE) -- The Board of Directors of TFI International Inc. (NYSE and TSX: TFII), a North American leader in the transportation and logistics industry, approved and declared a quarterly dividend of US$0.50 per outstanding common share of its capital payable on January 15, 2027 to shareholders of record at the close of business on December 31, 2026 representing a 6.5% increase over the previous quarterly dividend of US$0.47 per outstanding common share.",
+   "ticker": "TFII.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/10/3419620/0/en/tfi-international-declares-increased-quarterly-dividend.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "excerpt_provider": "FMP matched archived issuer URL",
+   "id": "ef3f1cc0284fab663744",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-08T16:31:00-05:00",
+   "retrieved_at": "2026-12-11T08:55:07.107909-05:00",
+   "text": "TFI International Announces First-Time Investment-Grade Credit Ratings\nMONTREAL, Dec. 08, 2026 (GLOBE NEWSWIRE) -- TFI International Inc. (NYSE and TSX: TFII), a North American leader in the transportation and logistics industry, today announced that it has received investment-grade issuer credit ratings from the four following rating agencies: S&P: Issuer rating of BBB- with stable outlook Moody's: Issuer rating of Baa3 with stable outlook Fitch: Issuer rating of BBB with stable outlook DBRS: Issuer rating of BBB with stable outlook “Our investment-grade ratings announced today reflect our longstanding commitment to maintaining a strong balance sheet, which serves as a source of strength throughout economic and freight cycles,” said David Saperstein, Chief Financial Officer of TFI International. “The consistency of our cash flows through changing market conditions, coupled with the ongoing financial discipline that has long been a hallmark of TFI, will continue to support our thoughtful capital allocation approach, and achieving these ratings is an important step as we further improve our cost of capital,” added Mr.",
+   "ticker": "TFII.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/08/3417797/0/en/tfi-international-announces-first-time-investment-grade-credit-ratings.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "1992cf07a7ebd3a41a0c",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T22:16:29-05:00",
+   "text": "Our Pick Of The Best Canadian Undervalued Stocks In December 2026",
+   "ticker": "STN.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/pick-best-canadian-undervalued-stocks-031629513.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "04199bca33ecd64fc3d9",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T20:15:00-05:00",
+   "text": "Stantec Turns Infrastructure Spending Into a Long-Term Investment Case",
+   "ticker": "STN.TO",
+   "url": "https://ca.finance.yahoo.com/news/stantec-turns-infrastructure-spending-long-011500976.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "6abdf6444c1672a47f58",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T22:16:37-05:00",
+   "text": "Applied Digital (APLD) is Taking Another Hit. Here’s What Happened",
+   "ticker": "HUT.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/applied-digital-apld-taking-another-031637118.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "7abc70d9143a04738457",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-08T18:21:06-05:00",
+   "text": "Top 3 AI Cloud Stocks To Watch In December 2026",
+   "ticker": "HUT.TO",
+   "url": "https://finance.yahoo.com/technology/ai/articles/top-3-ai-cloud-stocks-232106031.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "1e9322931fdbd112bd03",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T08:00:00-05:00",
+   "text": "DB Regio, Deutsche Bahn's Regional Mobility Division, Selects Autofleet, an Element Mobility Company, To Pilot AV Fleet Management for Its Autonomous Mobility Operation\nDB Regio will use Autofleet's autonomous vehicle fleet management platform to pilot centralized fleet oversight and build the operational foundation required to scale autonomous mobility services. TEL AVIV-YAFO, Israel, Dec. 9, 2026 /CNW/ -- Autofleet, the fleet management optimization...",
+   "ticker": "EFN.TO",
+   "url": "https://www.newswire.ca/news-releases/db-regio-deutsche-bahn-s-regional-mobility-division-selects-autofleet-an-element-mobility-company-to-pilot-av-fleet-management-for-its-autonomous-mobility-operation-874897261.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "a09127fa4d43255ebd2d",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-08T17:00:00-05:00",
+   "text": "Lundin Gold Approves Mine-to-Mill Expansion to 7,000 Tonnes Per Day and Provides 2027 Guidance and Three-Year Outlook Maintaining 475,000 to 525,000 Ounces of Production Per Year\nLundin Gold Inc. (TSX: LUG) (Nasdaq Stockholm: LUG) (OTCQX: LUGDF) (\"Lundin Gold\" or the \"Company\") is pleased to announce that its Board of Directors has approved the integrated mine-to-mill expansion, comprising an expansion of the processing...",
+   "ticker": "LUG.TO",
+   "url": "https://www.newswire.ca/news-releases/lundin-gold-approves-mine-to-mill-expansion-to-7-000-tonnes-per-day-and-provides-2027-guidance-and-three-year-outlook-maintaining-475-000-to-525-000-ounces-of-production-per-year-896428538.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "44fd0d1af514f09e76d6",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T07:45:00-05:00",
+   "text": "CANDU MONARK reaches major Canadian nuclear licensing milestone\nAtkinsRéalis (TSX: ATRL), a world-class engineering services and nuclear company with offices around the world, today welcomed the...",
+   "ticker": "ATRL.TO",
+   "url": "https://www.newswire.ca/news-releases/candu-monark-reaches-major-canadian-nuclear-licensing-milestone-849438754.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "9828c64d93599239728e",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T02:17:04-05:00",
+   "text": "Does Board Refresh Change The Bull Case For Insulet (PODD)?",
+   "ticker": "BB.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/does-board-refresh-change-bull-071704768.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "76100326fb9c6a0fe0e0",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T12:13:27-05:00",
+   "text": "BlackBerry (TSX:BB) Looks Fully Valued After QNX Win And Royalty Backlog Focus",
+   "ticker": "BB.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/blackberry-tsx-bb-looks-fully-171327926.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "49130c84f49fcf32c200",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T05:06:28-05:00",
+   "text": "Gildan Activewear (TSX:GIL) Hit With Expanded Lawsuit Over $500 Million Revenue Claims",
+   "ticker": "GIL.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/gildan-activewear-tsx-gil-hit-100628389.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "16f1c8e52eb70fc68f38",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-08T16:00:00-05:00",
+   "text": "OpenText Announces Voting Results for Election of Directors\nOpen Text Corporation (NASDAQ: OTEX, TSX: OTEX) confirmed today that the nominees listed below were elected by shareholders at its annual meeting of shareholders (the \"Meeting\") held virtually today. The detailed results of the vote for the election of...",
+   "ticker": "OTEX.TO",
+   "url": "https://www.newswire.ca/news-releases/opentext-announces-voting-results-for-election-of-directors-837489775.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "82625246e558f7369ffe",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T18:09:00-05:00",
+   "text": "Nevada Organic Phosphate Announces BTV Engagement and VRIC Attendance",
+   "ticker": "AC.TO",
+   "url": "https://ca.finance.yahoo.com/news/nevada-organic-phosphate-announces-btv-230900537.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "c749b627a1e792080c05",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T06:45:00-05:00",
+   "text": "Descartes Announces TSX Acceptance of Normal Course Issuer Bid\nWATERLOO, Ontario and ATLANTA, Dec. 09, 2026 (GLOBE NEWSWIRE) -- The Descartes Systems Group Inc. (TSX:DSG) (Nasdaq:DSGX) today announced that the Toronto Stock Exchange (the TSX) has accepted Descartes' notice to launch a Normal Course Issuer Bid (the Bid).",
+   "ticker": "DSG.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/09/3418069/0/en/descartes-announces-tsx-acceptance-of-normal-course-issuer-bid.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "5aabd58ac6131b22aa31",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-08T09:49:00-05:00",
+   "text": "GFL Environmental Inc. Responds to Production Order obtained by Competition Bureau\nGFL Environmental Inc. (NYSE: GFL) (TSX: GFL) (\"GFL\" or the \"Company\") is aware that the Commissioner of Competition has obtained a document production order in relation to the acquisition by the Company of SECURE Waste Infrastructure Corp. (the...",
+   "ticker": "GFL.TO",
+   "url": "https://www.newswire.ca/news-releases/gfl-environmental-inc-responds-to-production-order-obtained-by-competition-bureau-857048904.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "a4ba2c45515e1405ebb3",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T17:00:00-05:00",
+   "text": "IAMGOLD Announces Results of Côté Gold Technical Report: Mineral Reserves up 93% to 13.6 Moz, Mine Life Extended to 35 Years\nAll monetary amounts are expressed in U.S. dollars, unless otherwise indicated. Toronto, Ontario--(Newsfile Corp. - December 10, 2026) - IAMGOLD Corporation (TSX: IMG) (NYSE: IAG) (\"IAMGOLD\" or the \"Company\") is pleased to provide updated Mineral Resource and Mineral Reserve (\"MRMR\") estimates and an accompanying updated life of mine (\"2027 LOM\") plan for the Company's Côté Gold Project (\"Côté Gold\" or the \"Project\"), located in Ontario, Canada.",
+   "ticker": "IMG.TO",
+   "url": "https://www.newsfilecorp.com/release/328214/IAMGOLD-Announces-Results-of-Ct-Gold-Technical-Report-Mineral-Reserves-up-93-to-13.6-Moz-Mine-Life-Extended-to-35-Years",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "247d2e4bd147f9ce7555",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T07:00:00-05:00",
+   "text": "Aya Gold & Silver Reports High-Grade Drill Results and New Native-Silver Zone at Boumadine\nMONTREAL, Dec. 10, 2026 (GLOBE NEWSWIRE) -- Aya Gold & Silver Inc. (TSX: AYA; NASDAQ: AYA) (“Aya” or the “Company”) is pleased to report new high-grade drill results at the Boumadine Project (“Boumadine” or the “Project”) from its ongoing infill drill program in the Kingdom of Morocco. These results confirm strong high-grade continuity along the Boumadine Main Trend and support the potential for continued resource growth and scale. Condemnation drilling has also identified a new native-silver mineralization style outside the known trends.",
+   "ticker": "AYA.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/10/3418951/0/en/aya-gold-silver-reports-high-grade-drill-results-and-new-native-silver-zone-at-boumadine.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "e0aea1fc2f93341c94a6",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T03:13:23-05:00",
+   "text": "3 Canadian Clean Energy Stocks With Revenue Up To CA$1.21b",
+   "ticker": "NPI.TO",
+   "url": "https://finance.yahoo.com/energy/articles/3-canadian-clean-energy-stocks-081323154.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "COMMENTARY",
+   "id": "9f15ff7fab685bbaba53",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T20:15:00-05:00",
+   "text": "Top Canadian Stocks to Buy With $3,000 Right Now",
+   "ticker": "NPI.TO",
+   "url": "https://ca.finance.yahoo.com/news/top-canadian-stocks-buy-3-011500945.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "aa722c1c41a5a333f6f6",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T07:30:00-05:00",
+   "text": "Mackenzie Investments renews partnership with Alpine Canada\nMackenzie Investments (\"Mackenzie\") today announced the extension of the firm's partnership with Alpine Canada through a new four-year agreement, building on more than 30 years of supporting Canadian skiing. The commitment reflects Mackenzie's belief in...",
+   "ticker": "IGM.TO",
+   "url": "https://www.newswire.ca/news-releases/mackenzie-investments-renews-partnership-with-alpine-canada-877733750.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "7e8b27b762bb00b7a1ed",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-11T07:00:00-05:00",
+   "text": "OceanaGold Closes Acquisition of Ausgold\nOceanaGold Corporation (TSX: OGC) (NYSE: OGC) (\"OceanaGold\" or the \"Company\") is pleased to announce the closing of the scheme of arrangement under which OceanaGold acquired 100% of Ausgold Limited (\"Ausgold\"), owner of the Katanning Gold Project...",
+   "ticker": "OGC.TO",
+   "url": "https://www.newswire.ca/news-releases/oceanagold-closes-acquisition-of-ausgold-885310828.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "137533dc03ca5c73eb22",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-11T07:00:00-05:00",
+   "text": "OceanaGold Closes Acquisition of Ausgold\nVANCOUVER, BC, Dec. 11, 2026 /PRNewswire/ -- OceanaGold Corporation (TSX: OGC) (NYSE: OGC) (\"OceanaGold\" or the \"Company\") is pleased to announce the closing of the scheme of arrangement under which OceanaGold acquired 100% of Ausgold Limited (\"Ausgold\"), owner of the Katanning Gold Project (\"Katanning\") in Western Australia, on December 11, 2026 (the \"Transaction\"). Gerard Bond, President and CEO of OceanaGold, said \"Completing the acquisition of Ausgold is an exciting milestone for OceanaGold, adding a fifth asset to our portfolio.",
+   "ticker": "OGC.TO",
+   "url": "https://www.prnewswire.com/news-releases/oceanagold-closes-acquisition-of-ausgold-302964306.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "f51fbe60e1a6b533d593",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T21:15:42-05:00",
+   "text": "Algonquin Power And Utilities (TSX:AQN) Stock May Be Undervalued On Its US Shift",
+   "ticker": "AQN.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/algonquin-power-utilities-tsx-aqn-021542385.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "excerpt_provider": "FMP matched archived issuer URL",
+   "id": "a12d62ab09580ebf81e4",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T06:01:00-05:00",
+   "retrieved_at": "2026-12-11T08:55:08.422454-05:00",
+   "text": "Eldorado Gold Announces Inaugural Inferred Mineral Resources at the Tesla and Bridge Zones, Expanding Growth Potential at McIlvenna Bay Complex\nVANCOUVER, British Columbia, Dec. 10, 2026 (GLOBE NEWSWIRE) -- Eldorado Gold Corporation (TSX: ELD, NYSE: EGO) (“Eldorado” or the “Company”) is pleased to announce inaugural Inferred Mineral Resource estimates totalling approximately 42.5 million tonnes at the Tesla and Bridge zones, located near the Company's McIlvenna Bay deposit in Saskatchewan, Canada (refer to Figure 1). The new Inferred Mineral Resources expand the mineral inventory at the McIlvenna Bay Complex, establishing Tesla as a substantial copper-zinc-gold-silver-lead deposit and identifying higher-grade copper mineralization at Bridge.",
+   "ticker": "ELD.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/10/3418921/0/en/eldorado-gold-announces-inaugural-inferred-mineral-resources-at-the-tesla-and-bridge-zones-expanding-growth-potential-at-mcilvenna-bay-complex.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "fc3f30673a55af5b4cf0",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T06:00:00-05:00",
+   "text": "Eldorado Gold Releases Updated Mineral Reserve and Mineral Resource Statement; Highlights Growth at the Lamaque Complex and Announces Inaugural Inferred Mineral Resource at Tesla\nEldorado reports 2026 MRMR: Reserves up 1% to 12.7Moz, Resources up 11% to 19.3Moz, Lamaque Reserves at record high, inaugural Tesla Inferred Resource.",
+   "ticker": "ELD.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/10/3418909/0/en/eldorado-gold-releases-updated-mineral-reserve-and-mineral-resource-statement-highlights-growth-at-the-lamaque-complex-and-announces-inaugural-inferred-mineral-resource-at-tesla.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "d8a215af49ae128fda03",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T16:05:00-05:00",
+   "text": "Brookfield Renewable Announces Closing Date for Simplification\nBROOKFIELD, NEWS, Dec. 09, 2026 (GLOBE NEWSWIRE) -- Brookfield Renewable (NYSE: BEP, BEPC; TSX: BEP.UN, BEPC) today announced that it has received all required securityholder approvals to complete the previously announced simplification of its corporate structure (the “Simplification”), with the Simplification expected to close on December 22, 2026 pending final court approval.",
+   "ticker": "BEPC.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/09/3418720/0/en/brookfield-renewable-announces-closing-date-for-simplification.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "5fe6518edd69c69fac60",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-09T09:33:00-05:00",
+   "text": "Can ENLT's Raised 2026 Outlook Turn Project Growth Into Better Cash?",
+   "ticker": "BEPC.TO",
+   "url": "https://finance.yahoo.com/energy/articles/enlts-raised-2026-outlook-turn-143300008.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "7a4460c4e2a05b4c57b7",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-11T08:12:43-05:00",
+   "text": "Canadian Stock Market Today: TSX Futures Edge Lower As Rate Hike Concerns Linger",
+   "ticker": "APTX.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/canadian-stock-market-today-tsx-131243883.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "93f4b8cb814cf66bc33b",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T06:30:00-05:00",
+   "text": "Empire Reports Fiscal 2027 Second Quarter Results\nEarnings per share (\"EPS\") of $0.70 Sales of $8,165 million, an increase of 2.1% Same-store sales(1) decline - food of 0.5% Operating income of $299 million, an increase of 1.4% EBITDA(1) margin of 7.4%, an increase of 10 basis points STELLARTON, NS, Dec. 10, 2026 /CNW/ -- Empire Company...",
+   "ticker": "EMP-A.TO",
+   "url": "https://www.newswire.ca/news-releases/empire-reports-fiscal-2027-second-quarter-results-845184473.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "c5bebc82d02c0c6b36ba",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-10T08:38:00-05:00",
+   "text": "RioCan Real Estate Investment Trust Completes Issuance of an Additional $150 Million of Series AQ Senior Unsecured Debentures",
+   "ticker": "REI-UN.TO",
+   "url": "https://finance.yahoo.com/real-estate/articles/riocan-real-estate-investment-trust-133800401.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "62c3131e5287353f1738",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-10T09:00:00-05:00",
+   "text": "Can-Am Returns To The Dakar Rally for 2027 with Driver Lineup Led by Chaleco Lopez and Rally Legend Matthias Walkner\nCan-Am, iconic brand of BRP Inc. (TSX: DOO) (NASDAQ: DOO) and a global leader in off-road performance, is proud to announce its factory driver lineup of Francisco \"Chaleco\" López, Jeremías González Ferioli, João Monteiro and Matthias Walkner for the...",
+   "ticker": "DOO.TO",
+   "url": "https://www.newswire.ca/news-releases/can-am-returns-to-the-dakar-rally-for-2027-with-driver-lineup-led-by-chaleco-lopez-and-rally-legend-matthias-walkner-836673045.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "UNCLASSIFIED",
+   "id": "11c7b86799ffd1785f80",
+   "issuer_verified": false,
+   "kind": "headline",
+   "published_at": "2026-12-08T18:20:38-05:00",
+   "text": "5N Plus (TSX:VNP) Stock Looks Expensive On Its Huge Five Year Run",
+   "ticker": "VNP.TO",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5n-plus-tsx-vnp-stock-232038098.html?.tsrc=rss",
+   "verification": "unverified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "6248aa7a39b11cfb3f83",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T16:56:00-05:00",
+   "text": "Equitable Bank increases prime rate\nEquitable Bank today announced it is increasing its prime lending rate by 25 basis points to 4.95% from 4.70%. Equitable Bank's wholly owned subsidiary, Concentra Bank, is also increasing its prime lending rate by 25 basis points to 4.95% from 4.70%. Both...",
+   "ticker": "EQB.TO",
+   "url": "https://www.newswire.ca/news-releases/equitable-bank-increases-prime-rate-826873715.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "e61c31539875a89506e3",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T05:00:00-05:00",
+   "text": "Enerflex Ltd. Announces Approval of Normal Course Issuer Bid\nAll amounts presented are in U.S. Dollars (“USD”) unless otherwise stated. CALGARY, Alberta, Dec. 09, 2026 (GLOBE NEWSWIRE) -- Enerflex Ltd.",
+   "ticker": "EFX.TO",
+   "url": "https://www.globenewswire.com/news-release/2026/12/09/3418024/0/en/enerflex-ltd-announces-approval-of-normal-course-issuer-bid.html",
+   "verification": "feed-classified"
+  },
+  {
+   "classification": "ISSUER_RELEASE",
+   "id": "050069baedc85044c0bd",
+   "issuer_verified": true,
+   "kind": "issuer_release",
+   "published_at": "2026-12-09T20:28:00-05:00",
+   "text": "H&R Announces TSX Acceptance of its Normal Course Issuer Bid, Declares December 2026 Distribution and 2026 Special Distribution\n/NOT FOR DISTRIBUTION TO U.S. NEWSWIRE SERVICES OR FOR DISSEMINATION IN THE UNITED STATES. ANY FAILURE TO COMPLY WITH THIS RESTRICTION MAY CONSTITUTE A VIOLATION OF U.S. SECURITIES LAW./ TORONTO, Dec. 9, 2026 /CNW/ -- H&R Real Estate Investment Trust (\"H&R\") (TSX: HR.UN) today announced...",
+   "ticker": "HR-UN.TO",
+   "url": "https://www.newswire.ca/news-releases/h-amp-r-announces-tsx-acceptance-of-its-normal-course-issuer-bid-declares-december-2026-distribution-and-2026-special-distribution-821342501.html",
+   "verification": "feed-classified"
+  },
+  {
+   "id": "0f832a32a97140c05dab",
+   "issuer_verified": false,
+   "kind": "macro",
+   "published_at": "2026-12-11T08:43:27-05:00",
+   "text": "wti: 77.59",
+   "ticker": "*",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/CL%3DF?interval=1d&range=5d",
+   "verification": "staged-provider-observation"
+  },
+  {
+   "id": "8d5a4c201fe3f13194f5",
+   "issuer_verified": false,
+   "kind": "macro",
+   "published_at": "2026-12-11T08:53:27-05:00",
+   "text": "cadusd: 0.6964",
+   "ticker": "*",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/CADUSD%3DX?interval=1d&range=5d",
+   "verification": "staged-provider-observation"
+  },
+  {
+   "id": "5423729d327e78320015",
+   "issuer_verified": false,
+   "kind": "macro",
+   "published_at": "2026-12-10T16:20:01-05:00",
+   "text": "tsx: 34845.65",
+   "ticker": "*",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPTSE?interval=1d&range=5d",
+   "verification": "staged-provider-observation"
+  },
+  {
+   "id": "4857b2bf1cd23ff4bdf9",
+   "issuer_verified": false,
+   "kind": "macro",
+   "published_at": "2026-12-11T08:38:16-05:00",
+   "text": "vix: 25.96",
+   "ticker": "*",
+   "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&range=5d",
+   "verification": "staged-provider-observation"
+  }
+ ],
+ "gaps": [
+  "Longer issuer text not obtained for 27 source checks; archived excerpts retained."
+ ],
+ "id": "0a02a0ad7a2a280e3c0fbfc3",
+ "opening_eligible": true,
+ "original_council": null,
+ "policy": "dda-decision-v2",
+ "record_note": "Research choices, not orders or calibrated predictions. Separate contexts do not establish independent predictive skill.",
+ "routes": [
+  {
+   "actual_model": "deepseek-v4-pro",
+   "assessed": 150,
+   "budget_seconds": 240,
+   "completed_at": "2026-12-11T08:56:44.634789-05:00",
+   "elapsed_seconds": 95.47,
+   "model": "deepseek-v4-pro",
+   "output_budget": 20000,
+   "pass": "Full-universe research",
+   "reasoning": "high",
+   "started_at": "2026-12-11T08:55:09.164811-05:00",
+   "status": "complete",
+   "usage": {
+    "completion_tokens": 10715,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 5826,
+     "rejected_prediction_tokens": null
+    },
+    "prompt_cache_hit_tokens": 384,
+    "prompt_cache_miss_tokens": 42783,
+    "prompt_tokens": 43167,
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cache_write_tokens": null,
+     "cached_tokens": 384
+    },
+    "total_tokens": 53882
+   }
+  }
+ ],
+ "runtime_budget": {
+  "challenge_reserved_seconds": 180,
+  "finalize_reserved_seconds": 10,
+  "research_limit_seconds": 240,
+  "total_seconds": 480,
+  "verification_limit_seconds": 18,
+  "version": 1
+ },
+ "schema_version": 2,
+ "session": "2026-12-11",
+ "source_revision": "f630732180de1255087222cd3ef052d249002b89",
+ "source_text": {
+  "budget_seconds": 15,
+  "excerpts_expanded": 3,
+  "issuers_requested": 30,
+  "note": "Bounded release excerpts; unavailable or unmatched text retains the archived summary. No full-document diligence claim.",
+  "receipts": [
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "RY.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "TD.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "BNS.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "BMO.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "CM.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "MFC.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "NA.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "BCE.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "DOL.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 1,
+    "status": "EXPANDED",
+    "ticker": "FNV.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "ATD.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "IFC.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 1,
+    "status": "EXPANDED",
+    "ticker": "TFII.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "EFN.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "LUG.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "ATRL.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "OTEX.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "DSG.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "GFL.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "IMG.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "AYA.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "IGM.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "OGC.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 1,
+    "status": "EXPANDED",
+    "ticker": "ELD.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "BEPC.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "EMP-A.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "DOO.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "EQB.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "EFX.TO"
+   },
+   {
+    "excerpt_limit": 4000,
+    "matched": 0,
+    "status": "UNMATCHED",
+    "ticker": "HR-UN.TO"
+   }
+  ]
+ },
+ "status": "MORNING RESEARCH",
+ "verification_context": []
+}
