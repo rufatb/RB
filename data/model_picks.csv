@@ -1306,34 +1306,34 @@ session,model,kind,side,ticker,confidence,abstain_probability,invalid_at,prompt_
 2026-12-10,top2count,pick,SHORT,BNS.TO,0.58,,119.69,day121-agreement,published_report,118.57,115.78,2.353,1,0,2026-12-10T16:20:55.425013-05:00,,,,,2 of 4
 2026-12-10,top2memory,pick,LONG,BBD-B.TO,0.32,,344.01,day130-memory,published_report,344.66,340.01,-1.3492,0,1,2026-12-10T16:20:55.425013-05:00,,,,,4 of 4 endorse
 2026-12-10,top2memory,pick,LONG,DOL.TO,0.46,,220.15,day130-memory,published_report,230.92,226.21,-2.0397,0,0,2026-12-10T16:20:55.425013-05:00,,,,,4 of 4 endorse
-2026-12-11,claude,nominated,LONG,DOL.TO,0.5,,223.76,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,claude,nominated,LONG,NA.TO,0.52,,,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,claude,nominated,SHORT,CNQ.TO,0.48,,68.65,day129-nominations,published_report,,,,,,,macro,,,,
-2026-12-11,claude,nominated,SHORT,CVE.TO,0.5,,40.68,day129-nominations,published_report,,,,,,,macro,,,,
-2026-12-11,deepseek,nominated,LONG,DOL.TO,0.58,,,day129-nominations,published_report,,,,,,,news,,,,
-2026-12-11,deepseek,nominated,LONG,SHOP.TO,0.62,,,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,deepseek,nominated,SHORT,BNS.TO,0.55,,117.5,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,deepseek,nominated,SHORT,MFC.TO,0.52,,58.5,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,deepseek,selected,LONG,RY.TO,0.55,,,day127-dated,published_report,,,,,,,technical,,,,
-2026-12-11,deepseek,selected,SHORT,CPX.TO,0.6,,,day127-dated,published_report,,,,,,,technical,,,,
-2026-12-11,engine,board,LONG,AC.TO,0.577,,,,published_report,,,,,,,,,,,
-2026-12-11,engine,board,LONG,NTR.TO,0.577,,,,published_report,,,,,,,,,,,
-2026-12-11,engine,board,SHORT,RY.TO,0.552,,,,published_report,,,,,,,,,,,
-2026-12-11,engine,board,SHORT,SLF.TO,0.562,,,,published_report,,,,,,,,,,,
-2026-12-11,gemini,nominated,LONG,DOL.TO,0.68,,223.76,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,gemini,nominated,LONG,PPL.TO,0.62,,,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,gemini,nominated,SHORT,CVE.TO,0.65,,40.68,day129-nominations,published_report,,,,,,,macro,,,,
-2026-12-11,gemini,nominated,SHORT,EMP-A.TO,0.72,,45.03,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-11,gemini,selected,LONG,DOL.TO,0.65,,223.76,day126-research-v1,published_report,,,,,,,news,,,,
-2026-12-11,gemini,selected,SHORT,EMP-A.TO,0.66,,45.03,day126-research-v1,published_report,,,,,,,technical,,,,
-2026-12-11,gemini,selected,SHORT,MFC.TO,0.61,,60.49,day126-research-v1,published_report,,,,,,,technical,,,,
-2026-12-11,jev,forced,LONG,CLS.TO,0.16,0.5,,,published_report,,,,,,,,,,,
-2026-12-11,jev,forced,SHORT,EMP-A.TO,0.4,0.5,,,published_report,,,,,,,,,,,
-2026-12-11,top2,pick,LONG,NA.TO,0.52,,,day144-claude-leads+day146-runs+day150-floor,published_report,,,,,,,,,,,"Claude 0.52; council 0 of 4 endorse, 3 object"
-2026-12-11,top2,pick,SHORT,CVE.TO,0.5,,40.68,day144-claude-leads+day146-runs+day150-floor,published_report,,,,,,,,,,,Claude 0.50; council 3 of 4 endorse
-2026-12-11,top2council,pick,LONG,DOL.TO,0.65,,223.76,day124-council+day129-nominations,published_report,,,,,,,,,,,4 of 4 endorse
-2026-12-11,top2council,pick,SHORT,EMP-A.TO,0.18,,45.03,day124-council+day129-nominations,published_report,,,,,,,,,,,4 of 4 endorse
-2026-12-11,top2count,pick,LONG,DOL.TO,0.65,,223.76,day121-agreement,published_report,,,,,,,,,,,2 of 4
-2026-12-11,top2count,pick,SHORT,EMP-A.TO,0.66,,45.03,day121-agreement,published_report,,,,,,,,,,,2 of 4
-2026-12-11,top2memory,pick,LONG,DOL.TO,0.65,,223.76,day130-memory,published_report,,,,,,,,,,,4 of 4 endorse
-2026-12-11,top2memory,pick,SHORT,EMP-A.TO,0.31,,45.03,day130-memory,published_report,,,,,,,,,,,4 of 4 endorse
+2026-12-11,claude,nominated,LONG,DOL.TO,0.5,,223.76,day129-nominations,published_report,225.89,222.69,-1.4166,0,1,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,claude,nominated,LONG,NA.TO,0.52,,,day129-nominations,published_report,204.9,206.47,0.7662,1,,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,claude,nominated,SHORT,CNQ.TO,0.48,,68.65,day129-nominations,published_report,64.11,63.64,0.7331,1,0,2026-12-11T16:20:41.916811-05:00,macro,,,,
+2026-12-11,claude,nominated,SHORT,CVE.TO,0.5,,40.68,day129-nominations,published_report,37.37,36.84,1.4182,1,0,2026-12-11T16:20:41.916811-05:00,macro,,,,
+2026-12-11,deepseek,nominated,LONG,DOL.TO,0.58,,,day129-nominations,published_report,225.89,222.69,-1.4166,0,,2026-12-11T16:20:41.916811-05:00,news,,,,
+2026-12-11,deepseek,nominated,LONG,SHOP.TO,0.62,,,day129-nominations,published_report,212.2,231.2,8.9538,1,,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,deepseek,nominated,SHORT,BNS.TO,0.55,,117.5,day129-nominations,published_report,114.88,114.58,0.2611,1,0,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,deepseek,nominated,SHORT,MFC.TO,0.52,,58.5,day129-nominations,published_report,57.49,56.81,1.1828,1,0,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,deepseek,selected,LONG,RY.TO,0.55,,,day127-dated,published_report,260.34,262.13,0.6876,1,,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,deepseek,selected,SHORT,CPX.TO,0.6,,,day127-dated,published_report,82.66,82.61,0.0605,1,,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,engine,board,LONG,AC.TO,0.577,,,,published_report,25.46,26.04,2.2781,1,,2026-12-11T16:20:41.916811-05:00,,,,,
+2026-12-11,engine,board,LONG,NTR.TO,0.577,,,,published_report,94,92.56,-1.5319,0,,2026-12-11T16:20:41.916811-05:00,,,,,
+2026-12-11,engine,board,SHORT,RY.TO,0.552,,,,published_report,260.34,262.13,-0.6876,0,,2026-12-11T16:20:41.916811-05:00,,,,,
+2026-12-11,engine,board,SHORT,SLF.TO,0.562,,,,published_report,97.58,96.64,0.9633,1,,2026-12-11T16:20:41.916811-05:00,,,,,
+2026-12-11,gemini,nominated,LONG,DOL.TO,0.68,,223.76,day129-nominations,published_report,225.89,222.69,-1.4166,0,1,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,gemini,nominated,LONG,PPL.TO,0.62,,,day129-nominations,published_report,72.57,71.51,-1.4607,0,,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,gemini,nominated,SHORT,CVE.TO,0.65,,40.68,day129-nominations,published_report,37.37,36.84,1.4182,1,0,2026-12-11T16:20:41.916811-05:00,macro,,,,
+2026-12-11,gemini,nominated,SHORT,EMP-A.TO,0.72,,45.03,day129-nominations,published_report,45.065,44.785,0.6213,1,1,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,gemini,selected,LONG,DOL.TO,0.65,,223.76,day126-research-v1,published_report,225.89,222.69,-1.4166,0,1,2026-12-11T16:20:41.916811-05:00,news,,,,
+2026-12-11,gemini,selected,SHORT,EMP-A.TO,0.66,,45.03,day126-research-v1,published_report,45.065,44.785,0.6213,1,1,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,gemini,selected,SHORT,MFC.TO,0.61,,60.49,day126-research-v1,published_report,57.49,56.81,1.1828,1,0,2026-12-11T16:20:41.916811-05:00,technical,,,,
+2026-12-11,jev,forced,LONG,CLS.TO,0.16,0.5,,,published_report,283.9,290.81,2.434,1,,2026-12-11T16:20:41.916811-05:00,,,,,
+2026-12-11,jev,forced,SHORT,EMP-A.TO,0.4,0.5,,,published_report,45.065,44.785,0.6213,1,,2026-12-11T16:20:41.916811-05:00,,,,,
+2026-12-11,top2,pick,LONG,NA.TO,0.52,,,day144-claude-leads+day146-runs+day150-floor,published_report,204.9,206.47,0.7662,1,,2026-12-11T16:20:41.916811-05:00,,,,,"Claude 0.52; council 0 of 4 endorse, 3 object"
+2026-12-11,top2,pick,SHORT,CVE.TO,0.5,,40.68,day144-claude-leads+day146-runs+day150-floor,published_report,37.37,36.84,1.4182,1,0,2026-12-11T16:20:41.916811-05:00,,,,,Claude 0.50; council 3 of 4 endorse
+2026-12-11,top2council,pick,LONG,DOL.TO,0.65,,223.76,day124-council+day129-nominations,published_report,225.89,222.69,-1.4166,0,1,2026-12-11T16:20:41.916811-05:00,,,,,4 of 4 endorse
+2026-12-11,top2council,pick,SHORT,EMP-A.TO,0.18,,45.03,day124-council+day129-nominations,published_report,45.065,44.785,0.6213,1,1,2026-12-11T16:20:41.916811-05:00,,,,,4 of 4 endorse
+2026-12-11,top2count,pick,LONG,DOL.TO,0.65,,223.76,day121-agreement,published_report,225.89,222.69,-1.4166,0,1,2026-12-11T16:20:41.916811-05:00,,,,,2 of 4
+2026-12-11,top2count,pick,SHORT,EMP-A.TO,0.66,,45.03,day121-agreement,published_report,45.065,44.785,0.6213,1,1,2026-12-11T16:20:41.916811-05:00,,,,,2 of 4
+2026-12-11,top2memory,pick,LONG,DOL.TO,0.65,,223.76,day130-memory,published_report,225.89,222.69,-1.4166,0,1,2026-12-11T16:20:41.916811-05:00,,,,,4 of 4 endorse
+2026-12-11,top2memory,pick,SHORT,EMP-A.TO,0.31,,45.03,day130-memory,published_report,45.065,44.785,0.6213,1,1,2026-12-11T16:20:41.916811-05:00,,,,,4 of 4 endorse
