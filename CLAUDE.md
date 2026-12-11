@@ -1,5 +1,78 @@
 # Working notes for this repo
 
+## Day162 — lab item 23 registered: the close at the session's high or low; 12-11's morning (2026-12-11)
+
+* **Lab item 23 registered** (`PREREGISTER_day162_close_location.md`).
+  * **Why.** On 12-11 no member endorsed the Top 2's LONG NA.TO. Claude,
+    DeepSeek and Gemini each opposed on its close the session before, three
+    cents above its 206.81 low ("closed right at its session low"). About 21
+    of 320 final votes since 11-25 cite a close at the session's high or low,
+    15 of them on the close's own side.
+  * **The test.** LONG after a close in the top tenth of d−1's range, SHORT
+    after one in the bottom tenth (`clv` from the brief's `prev_high`,
+    `prev_low` and close), 09:45 → close against XIU the next session.
+    * Cached bars, 2024-01 → 2026-10-29: 24,180 setups on all 711 sessions,
+      56% LONG, counted from prior-session bars only. The ten-year panel
+      (87,334) and the point-in-time S&P 500 (309,734) are beside it.
+  * **The bar** is items 20 and 22's at seed 162: both legs and both
+    secondary panels must agree.
+    * FOLLOWS (the members' reading) → a proposed remove-only pass-over of a
+      Claude pick against its prior close's side.
+    * REVERSES → the owner is told the objection removes winners.
+    * Anything else is rejection #78.
+  * **Not blind:** item 19's descriptive split (a close at the day's extreme
+    the move's way, −0.100%, t = −2.62) and #47, #53, #61, #67, #74, #75,
+    #77 are known. Expect a null.
+  * The counting code (6b4b3cc) and the scoring (ae2e7f5, 17 tests; each of
+    21 deliberate breaks fails one) were committed before any return.
+    `close_location.py --run` takes the one look next weekday (12-14) and
+    refuses a second.
+* **Next lab step:** item 23's one look on 12-14.
+* **12-11's morning was on time.** The machine restarted at 08:50 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints (the file keeps a
+  12-character prefix of each hash: compare by prefix).
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a2656520856f74c` | LONG NA.TO, SHORT CVE.TO |
+  | Open check | 09:32 | `1a26584a74abc989` | KEEP NA.TO, CAUTION CVE.TO |
+  | Report | 09:48 | `1a265940795c483d` | 2/5 legs ABSTAINED, NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG NA.TO (Claude 0.52; 0 of 4 endorse, 3 object,
+    Claude's own ballot among them, so it stands on the floor's confidence
+    leg; no "wrong if") and SHORT CVE.TO (Claude 0.50; 3 of 4; WTI −5.27%
+    before the open). CVE had moved 2.4 normal days its way by 09:31. The
+    council's own choice: LONG DOL.TO and SHORT EMP-A.TO, 4 of 4 each.
+  * Claude's desk (sealed 08:55:12) and ballot came through OpenRouter.
+  * The received HTML VERIFIED (edition `25f8f07e5bed…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records 39c72d4 (report run) and bec3d15 (open check); the pre-open desk
+    f630732 (4 calls, 2 material: LONG IMG.TO 0.80, LONG OGC.TO 0.65); the DDA
+    opening file it left uncommitted, bfb0a99. Page v61. The watchdog, the
+    warm-up and the bridge stood down.
+  * **Part 6 read PARTIAL: 4 verified reads across 12 candidate issuers.**
+    Featured: LONG OGC.TO (OceanaGold closes Ausgold) and SHORT CNR.TO (CN's
+    notice of dispute with the USW). Flagged: ★ SHORT APTX.TO 0.70 and
+    ★ LONG TVK.TO 0.60. The flag's forward record after 12-10: 7 of 8 right
+    (+1.93% a call), two sessions.
+* **12-10's later emails and the evening.**
+  * The noon check went at 12:00 ET (Gmail `1a260e64bf319d2b`, HTML OK,
+    recorded): LONG ALA.TO +0.72%, SHORT OTEX.TO +0.48% since 09:45.
+  * The event desk had nothing to send: no listed name reports on 12-11.
+  * **The evening job ran whole:** record f4f940b. 29 picks scored; every
+    scorer filled blanks only, checked cell by cell against HEAD. The wire's
+    59 releases were read whole by the clock; no LESSON row. EQB.TO's 12-09
+    picks still have no 09:40 bar and wait.
+  * The evening note went at 16:23 ET (Gmail `1a261d74a196c112`, HTML OK,
+    recorded): the CFTC positions and three Fed speakers on 12-11, Canada's
+    CPI on 12-14; no list name reports in the three sessions.
+  * **The Top 2 went 2 of 2:** LONG ALA.TO +1.55%, SHORT OTEX.TO +3.99%,
+    with XIU −1.79% after 09:45. Its record reads 31/68 (46%), −0.29% a pick:
+    still a coin flip. The council's own choice (LONG LUG.TO −0.57%, LONG
+    BBD-B.TO −1.35%) lost both.
+  * The flagged news-desk calls went 3 of 4: SHORT BHC.TO +3.84%, LONG BCE.TO
+    +3.00%, LONG HR-UN.TO +0.39%, LONG CNL.TO −0.40% (against XIU).
+
 ## Day161b — lab item 22: NULL, rejection #77; 12-10's morning (2026-12-10)
 
 * **Lab item 22: NULL, rejection #77** (`AUDIT_day161_rsi_extreme.md`;
