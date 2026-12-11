@@ -1,0 +1,33 @@
+{
+ "exported_at": "2026-12-11T08:56:46.388700-05:00",
+ "opening": {
+  "council_status": "READY",
+  "decided_at": "2026-12-11T08:56:46.354087-05:00",
+  "section": {
+   "picks": [
+    {
+     "agreement": "Claude 0.52; council 0 of 4 endorse, 3 object",
+     "confidence": 0.52,
+     "council_vote": "0 of 4 endorse, 3 object",
+     "invalid_at": null,
+     "reason": "CA market: rel_sector_pct +2.26 and rvol 1.89 while banks fell 2.76% show buyer support; at entry, holding above prev_low 206.81 shows that strength persisting.",
+     "side": "LONG",
+     "ticker": "NA.TO"
+    },
+    {
+     "agreement": "Claude 0.50; council 3 of 4 endorse",
+     "confidence": 0.5,
+     "council_vote": "3 of 4 endorse",
+     "invalid_at": 40.68,
+     "reason": "CA market: WTI -5.27% pre-market adds to a weak prior session (rel_sector -1.49, rvol 1.53, sma50 -6.27%); the open prices much of it, so follow-through is uncertain.",
+     "side": "SHORT",
+     "ticker": "CVE.TO"
+    }
+   ],
+   "reason": null,
+   "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+  }
+ },
+ "schema_version": 1,
+ "session": "2026-12-11"
+}
