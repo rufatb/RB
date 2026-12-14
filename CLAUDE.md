@@ -1,5 +1,79 @@
 # Working notes for this repo
 
+## Day162b — lab item 23: NULL, rejection #78; 12-14's morning; 12-11's and 12-13's evenings (2026-12-14)
+
+* **Lab item 23: NULL, rejection #78** (`AUDIT_day162_close_location.md`;
+  `close_location.py --run`, scoring ae2e7f5; `data/close_location_day162.json`;
+  24 s, no model).
+  * A pick on the prior close's own side (LONG after a close in the top tenth
+    of d−1's range, SHORT after one in the bottom tenth), 09:45 → close against
+    XIU: −0.013% a setup over 23,814, t = −0.71, 49.6% right. The blocks split
+    two and two; the legs disagree (LONG +0.011%, SHORT −0.044%).
+  * The secondary panels disagree too: the list's ten years +0.019% (a long
+    lean on today's list), the point-in-time S&P 500 −0.001%.
+  * Powered: a planted 0.20% shows at t = 10.58 (smallest detectable 0.053%).
+  * Beside it: open → 09:45, before the entry, +0.001% (t = 0.10). Unlike
+    items 20 and 22, nothing carries even before the entry. At the high or the
+    low itself (NA.TO's case) +0.022%. Claude's live nominations against the
+    prior close's side: 7, 5 right, +0.29%; far too few.
+  * Nothing live changes; no pass-over, and the members' prompts are not
+    re-worded.
+* **Next lab step:** no free row is left again; the next slot proposes and
+  registers a new free item.
+* **12-14's morning was on time.** The machine restarted at 08:50 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:58 | `1a274d9342d26e6e` | LONG SHOP.TO, no short |
+  | Open check | 09:31 | `1a274f7467152042` | KEEP SHOP.TO |
+  | Report | 09:48 | `1a2750720b081e5a` | 2/7 legs ABSTAINED, NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG SHOP.TO (Claude 0.42; 4 of 4 endorse, so it stands on
+    the floor's endorsement leg). No short: Claude's SHORT HUT.TO (0.37; 0 of
+    4, 3 object) fell below the floor. The council's own choice: LONG SHOP.TO
+    and LONG AC.TO, 4 of 4 each.
+  * Claude's desk (sealed 08:56:10; no selection) and ballot came through
+    OpenRouter.
+  * The received HTML VERIFIED (edition `0bdeb54ee0ec…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records e03621b (the job's own push, after one retry behind a DDA push),
+    6a4027a (report run) and 7d34b1e (open check); the pre-open desk a4426b2
+    (4 calls, 1 material: LONG OGC.TO 0.70). Page v62. The watchdog, the
+    warm-up and the bridge stood down.
+  * **Part 6 read PARTIAL: 2 verified reads across 12 candidate issuers.**
+    Featured: LONG OGC.TO (a rare-earth recovery agreement at Haile) and LONG
+    ENB.TO (noteholder approval of Westcoast's debt exchange). Flagged:
+    ★ LONG CNL.TO, ★ LONG LUN.TO and ★ LONG POW.TO, each 0.60.
+  * The research arm read 8 releases and called ENB.TO's same release SHORT
+    0.60, material. The research table leaves out a name the edition verified,
+    so the email shows only the edition's LONG.
+* **The web scout failed on every position on 12-14** (HTTP 400: "This API
+  key's spend limit does not cover another paid tool call in this request").
+  * OpenRouter read $60 bought, $46.41 used, $13.59 left; the key's own limit
+    $100, with $53.59 left. So it is not the credit plainly running out, and
+    the cause is not established.
+  * Claude's desk, ballot and nominations answered. It cost the council its
+    web news only; nothing was changed.
+  * At about $0.86 a morning the credit lasts to about 01-05.
+* **12-11's later emails and the evening.**
+  * The noon check went at 12:00 ET (Gmail `1a2660c759135988`, HTML OK,
+    recorded): LONG NA.TO +0.52%, SHORT CVE.TO +0.37% since 09:45.
+  * The event desk had nothing to send: no listed name reports on 12-14.
+  * **The evening job ran whole:** record 77554cf. 31 picks scored; every
+    scorer filled blanks only, checked cell by cell against HEAD. The wire's
+    44 releases. No evening note: Friday.
+  * **The Top 2 went 2 of 2:** LONG NA.TO +0.77% (the long the council had
+    opposed, 3 objecting) and SHORT CVE.TO +1.42%. Its record reads 33/70
+    (47%), −0.26% a pick: still a coin flip.
+  * Part 3's gap signal had 7 calls (six shorts after the oil-led gap down,
+    LONG AC.TO), all 7 right from 09:45.
+  * The flag's forward record: 8 of 11 right (+1.14% a call); the rest 6 of
+    13 (−0.77%).
+* **12-13's evening job (Sunday)** ran whole (record 3058150): the wire's 28
+  releases, nothing new to score. The evening note went at 16:21 ET (Gmail
+  `1a271483c94d8ece`, HTML OK, recorded).
+
 ## Day162 — lab item 23 registered: the close at the session's high or low; 12-11's morning (2026-12-11)
 
 * **Lab item 23 registered** (`PREREGISTER_day162_close_location.md`).
@@ -5601,15 +5675,16 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **77 rejections through
-day-161 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **78 rejections through
+day-162 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
 desk's top two and its material calls, day-155b; #73 the hedge line's live
 record, day-156h; #74 a heavy-volume move against the sector, day-157; #75 a
 close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
-day-159; #77 an RSI extreme at the prior close, day-161);
+day-159; #77 an RSI extreme at the prior close, day-161; #78 the close at
+the session's high or low, day-162);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On

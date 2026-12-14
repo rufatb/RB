@@ -6583,3 +6583,44 @@ live count.
   RSI extreme is a reason in neither direction after 09:45; the members'
   prompts are not re-worded against this result.
 * **Counts:** 77 rejections through day-161; 5 adoptions.
+
+## Day-162: REJECTION #78 — the close at the session's high or low, the council's "closed at its low" objection: null, powered
+
+Council lab item 23, registered 12-11 (`PREREGISTER_day162_close_location.md`),
+run once on 12-14 by `close_location.py --run` (scoring ae2e7f5, committed
+before any return). Read `AUDIT_day162_close_location.md`; summary
+`data/close_location_day162.json`. Cached bars only, plus FMP daily bars for
+the live count.
+* **The question.** On 12-11 three council members opposed Claude's LONG
+  NA.TO, each citing its close three cents above the session's low; about 21
+  of 320 final votes since 11-25 cite a close at the session's high or low, 15
+  on the close's own side. Does a pick on the prior close's own side (LONG
+  after a close in the top tenth of d−1's range, SHORT after one in the bottom
+  tenth; `clv` from the brief's own levels) win from 09:45 to the close,
+  against XIU?
+* **The population:** the 150 names, 2024-01 → 2026-10-29: 24,180 setups on
+  all 711 sessions (56% LONG), as registered; 23,814 scored.
+* **NULL, powered.**
+  * −0.013% a setup, t = −0.71, 49.6% right. The blocks split two and two
+    (+0.05, −0.10, −0.02, +0.02%).
+  * The legs disagree: LONG +0.011% (t = 0.44), SHORT −0.044% (t = −1.51).
+    The placebo puts the setups at the draws' 5th percentile.
+  * The secondary panels disagree: the list's ten years +0.019% (its LONG
+    leg +0.038%, a long lean on today's list), the point-in-time S&P 500
+    −0.001%.
+  * A planted 0.20% shows at t = 10.58; the smallest detectable effect is
+    0.053%.
+* **Beside it:**
+  * open → 09:45, before the entry, +0.001% (t = 0.10): unlike items 20 and
+    22, nothing carries even before the entry;
+  * at the high or the low itself (clv ≥ 0.98 or ≤ 0.02, NA.TO's case)
+    +0.022% (t = 0.69);
+  * item 19's split (inside heavy-volume moves against the sector, −0.100%)
+    does not hold on the whole population;
+  * Claude's live nominations against the prior close's side: 7, 5 right,
+    +0.29% (NA.TO +0.77%); on its side 46, 25 right, +0.22%. Far too few to
+    judge.
+* **So:** nothing live changes, and no remove-only pass-over is proposed. A
+  close at the session's high or low is a reason in neither direction after
+  09:45; the members' prompts are not re-worded against this result.
+* **Counts:** 78 rejections through day-162; 5 adoptions.
