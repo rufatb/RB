@@ -1,0 +1,220 @@
+{
+ "exported_at": "2026-12-14T09:46:25.344820-05:00",
+ "report": {
+  "generated_at": "2026-12-14T09:46:18.871574-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 2,
+    "calls": [
+     {
+      "answered_at": "2026-12-14T09:32:02.898746-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-14T09:31:56.485839-05:00",
+      "confidence": 0.7,
+      "evidence_quote": "construction of a commercial facility to recover rare earth elements from Haile's contact water",
+      "first_at": "2026-12-14T07:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the agreement is exploratory or capital-intensive without clear economics, enthusiasm may fade.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Rare earth recovery agreement at Haile adds potential new revenue stream and highlights sustainable mining innovation, likely prompting positive re-rating.",
+      "session": "2026-12-14",
+      "side": "LONG",
+      "ticker": "OGC.TO",
+      "title": "OceanaGold Announces Rare Earth Elements Recovery Agreement and Strong November Production at Haile",
+      "url": "https://www.newswire.ca/news-releases/oceanagold-announces-rare-earth-elements-recovery-agreement-and-strong-november-production-at-haile-810246449.html"
+     },
+     {
+      "answered_at": "2026-12-14T09:32:02.898746-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-14T09:31:56.485839-05:00",
+      "confidence": 0.6,
+      "evidence_quote": "WEI has successfully obtained approval for the previously announced transaction to exchange certain outstanding series of WEI's medium term note debentures",
+      "first_at": "2026-12-11T17:36:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the exchange creates additional net debt or dilutes existing bondholders, the benefit would be limited.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Successful noteholder approval of the debt exchange simplifies the corporate structure and likely reduces financing costs, which is mildly positive.",
+      "session": "2026-12-14",
+      "side": "LONG",
+      "ticker": "ENB.TO",
+      "title": "Enbridge Inc. and Westcoast Energy Inc. Announce Noteholder Approval of Proposed Debt Exchange Transaction",
+      "url": "https://www.newswire.ca/news-releases/enbridge-inc-and-westcoast-energy-inc-announce-noteholder-approval-of-proposed-debt-exchange-transaction-856822362.html"
+     }
+    ],
+    "candidates": 12,
+    "edition": "morning",
+    "edition_id": "0bdeb54ee0ec0cfbe142b739733abe7ce0bd72c880397d0e070525733c31c0ca",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, incomplete DeepSeek responses",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-14T08:18:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Generic market commentary with no company-specific news, so no clear directional impact on ATD.TO beyond overall market sentiment, which appears mildly positive given \"claw back some losses\"; treat as routine and mildly supportive for a bou",
+      "session": "2026-12-14",
+      "side": "LONG",
+      "ticker": "ATD.TO",
+      "title": "Indices Claw Back Some Losses Friday After a Rough Week of Selling",
+      "url": "https://www.newswire.ca/news-releases/indices-claw-back-some-losses-friday-after-a-rough-week-of-selling-841918496.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-14T06:30:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Inclusion in Russell US indexes can increase institutional demand and visibility, likely positive for share price.",
+      "session": "2026-12-14",
+      "side": "LONG",
+      "ticker": "CNL.TO",
+      "title": "Collective Mining Joins the Russell US Indexes",
+      "url": "https://www.newswire.ca/news-releases/collective-mining-joins-the-russell-us-indexes-860288516.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-14T07:30:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Routine quarterly distributions for ETFs and notice of earnings date are non-material announcements; no reason for sustained upward move, so slight mean reversion may favor SHORT.",
+      "session": "2026-12-14",
+      "side": "SHORT",
+      "ticker": "IGM.TO",
+      "title": "IGM Financial Inc. to announce fourth quarter 2026 results on February 11, 2027",
+      "url": "https://www.newswire.ca/news-releases/igm-financial-inc-to-announce-fourth-quarter-2026-results-on-february-11-2027-899026994.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-11T16:30:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Normal course issuer bid approval signals management's view that shares are undervalued and provides price support; likely positive for share price.",
+      "session": "2026-12-14",
+      "side": "LONG",
+      "ticker": "LUN.TO",
+      "title": "Lundin Mining Announces TSX Approval for Normal Course Issuer Bid",
+      "url": "https://www.newswire.ca/news-releases/lundin-mining-announces-tsx-approval-for-normal-course-issuer-bid-828376984.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-14T06:30:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Headline about buying Canadian products is not company-specific to National Bank and is more of a general economic sentiment piece; as a Canadian bank, it could see a mildly positive sentiment boost but nothing significant.",
+      "session": "2026-12-14",
+      "side": "LONG",
+      "ticker": "NA.TO",
+      "title": "Buying Canadian is gaining ground: Nearly one out of two Canadians say they're buying more Canadian products, with at least half of their holiday budget going to local purchases",
+      "url": "https://www.newswire.ca/news-releases/buying-canadian-is-gaining-ground-nearly-one-out-of-two-canadians-say-they-re-buying-more-canadian-products-with-at-least-half-of-their-holiday-budget-going-to-local-purchases-856117628.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-14T08:30:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Subsidiary Power Sustainable's successful first close of over C$730 million for energy infrastructure strategy is positive for Power Corporation's asset management business and could boost sentiment.",
+      "session": "2026-12-14",
+      "side": "LONG",
+      "ticker": "POW.TO",
+      "title": "Power Sustainable Announces Over C$730 Million First Close for Its Second Energy Infrastructure Strategy",
+      "url": "https://www.newswire.ca/news-releases/power-sustainable-announces-over-c-730-million-first-close-for-its-second-energy-infrastructure-strategy-805711955.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 152,
+       "mean": -0.324,
+       "right": 69
+      },
+      "clear": {
+       "calls": 138,
+       "mean": 0.656,
+       "right": 81
+      },
+      "first": {
+       "calls": 41,
+       "mean": 0.314,
+       "right": 23
+      },
+      "forward": {
+       "below": {
+        "calls": 13,
+        "mean": -0.765,
+        "right": 6
+       },
+       "clear": {
+        "calls": 11,
+        "mean": 1.143,
+        "right": 8
+       },
+       "first": {
+        "calls": 3,
+        "mean": 2.639,
+        "right": 3
+       },
+       "others": {
+        "calls": 8,
+        "mean": 0.581,
+        "right": 5
+       },
+       "sessions": 3,
+       "t": 1.41
+      },
+      "others": {
+       "calls": 97,
+       "mean": 0.801,
+       "right": 58
+      },
+      "sessions": 43,
+      "since": "2026-10-02",
+      "t": 3.11
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-14T09:32:05.770392-05:00",
+    "status": "PARTIAL",
+    "window_end": "2026-12-14T09:30:00-05:00",
+    "window_start": "2026-12-11T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.42; council 4 of 4 endorse",
+      "confidence": 0.42,
+      "invalid_at": null,
+      "reason": "CA/CAD: rel_sector +9.93 and move_atr +1.80 on rvol 1.85, closing near prev_high 232.33 above vwap 225.80; trend strength may carry past the open, not just a gap.",
+      "side": "LONG",
+      "ticker": "SHOP.TO"
+     }
+    ],
+    "reason": "No short today: Claude's SHORT HUT.TO (its own 0.37; council 0 of 4 endorse, 3 object) was below the quality floor (day-150: Claude 0.50 or higher, or two council members endorsing).",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-14"
+ },
+ "schema_version": 1,
+ "session": "2026-12-14"
+}
