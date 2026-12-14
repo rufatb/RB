@@ -240,3 +240,8 @@ session,period,kind,ticker,side,etf,invalid_at,entry,atr_pct,reach_atr,gate,reas
 2026-12-11,test,live,NA.TO,LONG,XFN.TO,,204.9,2.295,,dropped,no wrong-if,75,0,1,2026-12-11T16:22:35-05:00
 2026-12-11,test,round1,DOL.TO,LONG,XST.TO,223.76,,,,,,102,0,1,2026-12-11T16:22:35-05:00
 2026-12-11,test,round1,EMP-A.TO,SHORT,XST.TO,45.03,,,,,,90,0,2,2026-12-11T16:22:35-05:00
+2026-12-14,test,final,AC.TO,LONG,ZIN.TO,24.75,,,,,,59,0,2,2026-12-14T16:22:32-05:00
+2026-12-14,test,final,SHOP.TO,LONG,XIT.TO,210.51,,,,,,58,0,1,2026-12-14T16:22:32-05:00
+2026-12-14,test,live,SHOP.TO,LONG,XIT.TO,,240.2,4.9332,,dropped,no wrong-if,58,0,1,2026-12-14T16:22:32-05:00
+2026-12-14,test,round1,OVV.TO,SHORT,XEG.TO,82.69,,,,,,71,0,2,2026-12-14T16:22:32-05:00
+2026-12-14,test,round1,SHOP.TO,LONG,XIT.TO,210.51,,,,,,58,0,1,2026-12-14T16:22:32-05:00
