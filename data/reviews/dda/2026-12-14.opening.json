@@ -1,0 +1,24 @@
+{
+ "exported_at": "2026-12-14T08:57:42.322874-05:00",
+ "opening": {
+  "council_status": "READY",
+  "decided_at": "2026-12-14T08:57:42.274774-05:00",
+  "section": {
+   "picks": [
+    {
+     "agreement": "Claude 0.42; council 4 of 4 endorse",
+     "confidence": 0.42,
+     "council_vote": "4 of 4 endorse; named best by 4",
+     "invalid_at": null,
+     "reason": "CA/CAD: rel_sector +9.93 and move_atr +1.80 on rvol 1.85, closing near prev_high 232.33 above vwap 225.80; trend strength may carry past the open, not just a gap.",
+     "side": "LONG",
+     "ticker": "SHOP.TO"
+    }
+   ],
+   "reason": "No short today: Claude's SHORT HUT.TO (its own 0.37; council 0 of 4 endorse, 3 object) was below the quality floor (day-150: Claude 0.50 or higher, or two council members endorsing).",
+   "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+  }
+ },
+ "schema_version": 1,
+ "session": "2026-12-14"
+}
