@@ -1,0 +1,27 @@
+{
+ "exported_at": "2026-12-15T09:31:04.140575-05:00",
+ "open_check": {
+  "prepared_at": "2026-12-15T09:31:03.705346-05:00",
+  "rows": [
+   {
+    "at": "09:30",
+    "atr_pct": 4.8604,
+    "decision": "KEEP",
+    "decision_why": "nothing at the open contradicts it",
+    "open_days": 0.22589223270287595,
+    "price": 241.69,
+    "reach": {
+     "days": 0.9014990350691444,
+     "out_of_reach": false,
+     "pct": 4.38164591005007
+    },
+    "side": "LONG",
+    "ticker": "SHOP.TO",
+    "verdict": "STILL VALID"
+   }
+  ],
+  "session": "2026-12-15"
+ },
+ "schema_version": 1,
+ "session": "2026-12-15"
+}
