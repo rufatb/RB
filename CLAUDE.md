@@ -1,5 +1,87 @@
 # Working notes for this repo
 
+## Day163 — lab item 24 registered: a pick on the trend's own side; 12-14's later emails and evening; 12-15's morning (2026-12-15)
+
+* **Lab item 24 registered** (`PREREGISTER_day163_trend.md`).
+  * **Why.** The Top 2's only pick on 12-15 was Claude's LONG SHOP.TO (0.42),
+    on the trend: "trend intact (rsi 65, macd_hist +4.8, sma200 +28%)". All
+    four members endorsed it. DeepSeek's and Gemini's shorts on BMO.TO rested
+    on the mirror ("below both 50 and 200 SMAs").
+    * Across the 15 councils frozen since 11-25, 133 of 736 final votes cite
+      the 50- or 200-day average or the MACD histogram, on every council.
+    * 76 of them read it on the trend's own side, 9 the other way.
+  * **The test.** LONG when the close is above both averages and the MACD
+    histogram is positive, SHORT when all three are below (the brief's own
+    arithmetic on the closes up to d−1), 09:45 → close against XIU the next
+    session.
+    * Cached bars, 2024-01 → 2026-10-29: 46,935 setups on all 711 sessions,
+      74% LONG, counted from prior-session closes only.
+    * The ten-year panel (162,499) and the point-in-time S&P 500 (567,990)
+      are beside it.
+    * The MACD, run once over each series, differs from the brief's
+      `metrics.macd` on a year of closes by at most 9.0 × 10⁻⁷, never in
+      sign.
+  * **The bar** is items 20, 22 and 23's at seed 163: both legs and both
+    secondary panels must agree.
+    * FOLLOWS (the members' reading) → a proposed remove-only pass-over of a
+      Claude pick against its prior session's trend.
+    * REVERSES → the owner is told the reading endorses losers.
+    * Anything else is rejection #79.
+  * **Not blind:** day-117's field scan (each reading alone ranks nothing),
+    and #47, #53, #61, #67, #74, #75, #77, #78. Expect a null.
+  * The counting code (36357b5) and the scoring (2a59e31, 19 tests; each of
+    24 deliberate breaks fails one) were committed before any return.
+    `trend_align.py --run` takes the one look next weekday (12-16) and
+    refuses a second.
+* **Next lab step:** item 24's one look on 12-16.
+* **12-15's morning was on time.** The machine restarted at 08:12 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a279fedbcb35596` | LONG SHOP.TO, no short |
+  | Open check | 09:31 | `1a27a1daf6af05f5` | KEEP SHOP.TO |
+  | Report | 09:48 | `1a27a2d992e77937` | 1/4 legs ABSTAINED, NEWS DESK UNAVAILABLE |
+
+  * **The Top 2:** LONG SHOP.TO (Claude 0.42; 4 of 4 endorse, so it stands on
+    the floor's endorsement leg).
+    * No short: Claude's SHORT MG.TO (0.40; 0 of 4, 3 object) fell below the
+      floor.
+    * SHOP opened +1.10% on its prior close and stood +2.06% at 09:31, its
+      "wrong if" (231.1) 0.9 normal days away.
+    * The council's own choice: LONG SHOP.TO (4 of 4) and LONG TA.TO (3 of
+      4).
+  * Claude's desk (sealed 08:55:09; no selection) and ballot (08:56:43) came
+    through OpenRouter. The web scout answered: 12-14's HTTP 400 did not
+    recur.
+  * The received HTML VERIFIED (edition `54d36f60a834…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records b098035 (the job's own push), 11c7f6d (report run) and fbbfaeb
+    (open check); the pre-open desk 02aa04f (4 calls, 1 material: LONG CM.TO
+    0.60). Page v63. The watchdog, the warm-up and the bridge stood down.
+  * **Part 6 read UNAVAILABLE: 0 asked across 19 candidate issuers.**
+    * 12 had no issuer text: CNW releases with no FMP copy, the known limit.
+    * 7 were under the floors (5 traded value, 1 price, 1 not quoted in
+      CAD).
+    * The research arm still read 12 releases and printed beside it:
+      ★ LONG CNL.TO 0.70, ★ SHORT BHC.TO 0.60, ★ LONG SVM.TO 0.60; LONG
+      AAV.TO and LONG CSH-UN.TO 0.55.
+* **12-14's later emails and the evening.**
+  * The noon check went at 12:00 ET (Gmail `1a2757fa077e9957`, HTML OK,
+    recorded): LONG SHOP.TO −1.58% since 09:45.
+  * The event desk had nothing to send: no listed name reports on 12-15.
+  * **The evening job ran whole:** record 3604dd2. 33 picks scored; every
+    scorer filled blanks only, checked cell by cell against HEAD. The wire's
+    62 releases were read whole by the clock; no LESSON row.
+  * The evening note went at 16:23 ET (Gmail `1a27670a42e10259`, HTML OK,
+    recorded): BB.TO reports 12-17.
+  * **The Top 2 went 0 of 1:** LONG SHOP.TO −1.36%, with XIU −1.04% after
+    09:45. Its record reads 33/71 (46%), −0.27% a pick: still a coin flip.
+    * The floor's shadow, Claude's SHORT HUT.TO, made +8.16%.
+    * The council's own choice lost both: SHOP −1.36%, AC −4.58%.
+  * The flag's forward record: 12 of 16 right (+1.14% a call); the rest 7 of
+    16 (−0.58%), t = 1.75.
+
 ## Day162b — lab item 23: NULL, rejection #78; 12-14's morning; 12-11's and 12-13's evenings (2026-12-14)
 
 * **Lab item 23: NULL, rejection #78** (`AUDIT_day162_close_location.md`;
