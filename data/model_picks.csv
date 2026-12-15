@@ -1370,33 +1370,33 @@ session,model,kind,side,ticker,confidence,abstain_probability,invalid_at,prompt_
 2026-12-14,top2floor,pick,SHORT,HUT.TO,0.37,,,day144-claude-leads+day146-runs+day150-floor,published_report,84.72,77.805,8.1622,1,,2026-12-14T16:20:44.760610-05:00,,,,,"Claude 0.37; council 0 of 4 endorse, 3 object"
 2026-12-14,top2memory,pick,LONG,AC.TO,0.46,,24.75,day130-memory,published_report,25.76,24.58,-4.5807,0,1,2026-12-14T16:20:44.760610-05:00,,,,,4 of 4 endorse
 2026-12-14,top2memory,pick,LONG,SHOP.TO,0.16,,210.51,day130-memory,published_report,240.2,236.93,-1.3614,0,0,2026-12-14T16:20:44.760610-05:00,,,,,4 of 4 endorse
-2026-12-15,claude,nominated,LONG,SHOP.TO,0.42,,231.1,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,claude,nominated,LONG,TA.TO,0.38,,20.92,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,claude,nominated,SHORT,MG.TO,0.4,,,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,claude,nominated,SHORT,OTEX.TO,0.36,,,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,deepseek,nominated,LONG,HUT.TO,0.62,,,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,deepseek,nominated,LONG,SHOP.TO,0.58,,,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,deepseek,nominated,SHORT,BMO.TO,0.6,,216.48,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,deepseek,nominated,SHORT,BNS.TO,0.55,,114.62,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,engine,board,LONG,CVE.TO,0.572,,,,published_report,,,,,,,,,,,
-2026-12-15,engine,board,LONG,SU.TO,0.554,,,,published_report,,,,,,,,,,,
-2026-12-15,engine,board,SHORT,CM.TO,0.599,,,,published_report,,,,,,,,,,,
-2026-12-15,engine,board,SHORT,CNR.TO,0.6,,,,published_report,,,,,,,,,,,
-2026-12-15,gemini,nominated,LONG,DOL.TO,0.58,,222.21,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,gemini,nominated,LONG,SHOP.TO,0.62,,231.1,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,gemini,nominated,SHORT,BMO.TO,0.63,,217.32,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,gemini,nominated,SHORT,TECK-B.TO,0.61,,75.55,day129-nominations,published_report,,,,,,,technical,,,,
-2026-12-15,gemini,selected,LONG,SHOP.TO,0.58,,231.1,day126-research-v1,published_report,,,,,,,technical,,,,
-2026-12-15,gemini,selected,LONG,TA.TO,0.55,,20.92,day126-research-v1,published_report,,,,,,,technical,,,,
-2026-12-15,gemini,selected,SHORT,MG.TO,0.56,,94.38,day126-research-v1,published_report,,,,,,,technical,,,,
-2026-12-15,gemini,selected,SHORT,OTEX.TO,0.58,,30.71,day126-research-v1,published_report,,,,,,,technical,,,,
-2026-12-15,jev,forced,LONG,SHOP.TO,0.35,0.39,,,published_report,,,,,,,,,,,
+2026-12-15,claude,nominated,LONG,SHOP.TO,0.42,,231.1,day129-nominations,published_report,244.42,243.07,-0.5523,0,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,claude,nominated,LONG,TA.TO,0.38,,20.92,day129-nominations,published_report,21.69,21.59,-0.461,0,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,claude,nominated,SHORT,MG.TO,0.4,,,day129-nominations,published_report,87.9,84.79,3.5381,1,,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,claude,nominated,SHORT,OTEX.TO,0.36,,,day129-nominations,published_report,29.27,29.33,-0.205,0,,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,deepseek,nominated,LONG,HUT.TO,0.62,,,day129-nominations,published_report,79.32,79.25,-0.0882,0,,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,deepseek,nominated,LONG,SHOP.TO,0.58,,,day129-nominations,published_report,244.42,243.07,-0.5523,0,,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,deepseek,nominated,SHORT,BMO.TO,0.6,,216.48,day129-nominations,published_report,210.45,209.2,0.594,1,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,deepseek,nominated,SHORT,BNS.TO,0.55,,114.62,day129-nominations,published_report,112.04,112.01,0.0268,1,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,engine,board,LONG,CVE.TO,0.572,,,,published_report,36.44,35.63,-2.2228,0,,2026-12-15T16:20:52.538428-05:00,,,,,
+2026-12-15,engine,board,LONG,SU.TO,0.554,,,,published_report,92.04,91.02,-1.1082,0,,2026-12-15T16:20:52.538428-05:00,,,,,
+2026-12-15,engine,board,SHORT,CM.TO,0.599,,,,published_report,145.63,144.64,0.6798,1,,2026-12-15T16:20:52.538428-05:00,,,,,
+2026-12-15,engine,board,SHORT,CNR.TO,0.6,,,,published_report,174.03,171.38,1.5227,1,,2026-12-15T16:20:52.538428-05:00,,,,,
+2026-12-15,gemini,nominated,LONG,DOL.TO,0.58,,222.21,day129-nominations,published_report,227.39,222.96,-1.9482,0,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,gemini,nominated,LONG,SHOP.TO,0.62,,231.1,day129-nominations,published_report,244.42,243.07,-0.5523,0,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,gemini,nominated,SHORT,BMO.TO,0.63,,217.32,day129-nominations,published_report,210.45,209.2,0.594,1,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,gemini,nominated,SHORT,TECK-B.TO,0.61,,75.55,day129-nominations,published_report,73.475,73.06,0.5648,1,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,gemini,selected,LONG,SHOP.TO,0.58,,231.1,day126-research-v1,published_report,244.42,243.07,-0.5523,0,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,gemini,selected,LONG,TA.TO,0.55,,20.92,day126-research-v1,published_report,21.69,21.59,-0.461,0,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,gemini,selected,SHORT,MG.TO,0.56,,94.38,day126-research-v1,published_report,87.9,84.79,3.5381,1,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,gemini,selected,SHORT,OTEX.TO,0.58,,30.71,day126-research-v1,published_report,29.27,29.33,-0.205,0,0,2026-12-15T16:20:52.538428-05:00,technical,,,,
+2026-12-15,jev,forced,LONG,SHOP.TO,0.35,0.39,,,published_report,244.42,243.07,-0.5523,0,,2026-12-15T16:20:52.538428-05:00,,,,,
 2026-12-15,jev,forced,SHORT,CSU.TO,0.23,0.45,,,published_report,,,,,,,,,,,
-2026-12-15,top2,pick,LONG,SHOP.TO,0.42,,231.1,day144-claude-leads+day146-runs+day150-floor,published_report,,,,,,,,,,,Claude 0.42; council 4 of 4 endorse
-2026-12-15,top2council,pick,LONG,SHOP.TO,0.68,,231.1,day124-council+day129-nominations,published_report,,,,,,,,,,,4 of 4 endorse
-2026-12-15,top2council,pick,LONG,TA.TO,0.65,,20.92,day124-council+day129-nominations,published_report,,,,,,,,,,,3 of 4 endorse
-2026-12-15,top2count,pick,LONG,SHOP.TO,0.58,,231.1,day121-agreement,published_report,,,,,,,,,,,2 of 4
-2026-12-15,top2count,pick,SHORT,MG.TO,0.56,,94.38,day121-agreement,published_report,,,,,,,,,,,2 of 4
-2026-12-15,top2floor,pick,SHORT,MG.TO,0.4,,,day144-claude-leads+day146-runs+day150-floor,published_report,,,,,,,,,,,"Claude 0.40; council 0 of 4 endorse, 3 object"
-2026-12-15,top2memory,pick,LONG,SHOP.TO,0.55,,231.1,day130-memory,published_report,,,,,,,,,,,4 of 4 endorse
-2026-12-15,top2memory,pick,SHORT,MG.TO,0.27,,94.38,day130-memory,published_report,,,,,,,,,,,4 of 4 endorse
+2026-12-15,top2,pick,LONG,SHOP.TO,0.42,,231.1,day144-claude-leads+day146-runs+day150-floor,published_report,244.42,243.07,-0.5523,0,0,2026-12-15T16:20:52.538428-05:00,,,,,Claude 0.42; council 4 of 4 endorse
+2026-12-15,top2council,pick,LONG,SHOP.TO,0.68,,231.1,day124-council+day129-nominations,published_report,244.42,243.07,-0.5523,0,0,2026-12-15T16:20:52.538428-05:00,,,,,4 of 4 endorse
+2026-12-15,top2council,pick,LONG,TA.TO,0.65,,20.92,day124-council+day129-nominations,published_report,21.69,21.59,-0.461,0,0,2026-12-15T16:20:52.538428-05:00,,,,,3 of 4 endorse
+2026-12-15,top2count,pick,LONG,SHOP.TO,0.58,,231.1,day121-agreement,published_report,244.42,243.07,-0.5523,0,0,2026-12-15T16:20:52.538428-05:00,,,,,2 of 4
+2026-12-15,top2count,pick,SHORT,MG.TO,0.56,,94.38,day121-agreement,published_report,87.9,84.79,3.5381,1,0,2026-12-15T16:20:52.538428-05:00,,,,,2 of 4
+2026-12-15,top2floor,pick,SHORT,MG.TO,0.4,,,day144-claude-leads+day146-runs+day150-floor,published_report,87.9,84.79,3.5381,1,,2026-12-15T16:20:52.538428-05:00,,,,,"Claude 0.40; council 0 of 4 endorse, 3 object"
+2026-12-15,top2memory,pick,LONG,SHOP.TO,0.55,,231.1,day130-memory,published_report,244.42,243.07,-0.5523,0,0,2026-12-15T16:20:52.538428-05:00,,,,,4 of 4 endorse
+2026-12-15,top2memory,pick,SHORT,MG.TO,0.27,,94.38,day130-memory,published_report,87.9,84.79,3.5381,1,0,2026-12-15T16:20:52.538428-05:00,,,,,4 of 4 endorse
