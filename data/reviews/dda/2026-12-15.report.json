@@ -1,0 +1,265 @@
+{
+ "exported_at": "2026-12-15T09:46:30.585733-05:00",
+ "report": {
+  "generated_at": "2026-12-15T09:46:22.939519-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 0,
+    "calls": [],
+    "candidates": 19,
+    "edition": "morning",
+    "edition_id": "54d36f60a834490878197fdde703adac9f30fbef3a3c8b03bcb7da154ad02ca7",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-14T19:37:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Defeasance of convertible debentures removes potential dilution overhang and signals financial strength, likely positive for equity.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "AAV.TO",
+      "title": "Advantage Announces Intention to Defease Convertible Debentures and Make Whole Conversion Period",
+      "url": "https://www.newswire.ca/news-releases/advantage-announces-intention-to-defease-convertible-debentures-and-make-whole-conversion-period-872627246.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-15T08:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Reaffirming an acquisition proposal may raise concerns about integration risks, financing, and potential overpayment, pressuring shares.",
+      "session": "2026-12-15",
+      "side": "SHORT",
+      "ticker": "BHC.TO",
+      "title": "Bausch Health Reaffirms Proposal to Acquire Vanda Pharmaceuticals for $7.00 per Share",
+      "url": "https://www.newswire.ca/news-releases/bausch-health-reaffirms-proposal-to-acquire-vanda-pharmaceuticals-for-7-00-per-share-847197214.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-15T07:00:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "New fund launch is a routine product introduction with limited immediate financial impact, but could be mildly positive for sentiment.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "CM.TO",
+      "title": "CIBC announces call for submissions for fifth annual C² Art Program",
+      "url": "https://www.newswire.ca/news-releases/cibc-announces-call-for-submissions-for-fifth-annual-c2-art-program-884604302.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.7,
+      "first_at": "2026-12-15T06:30:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Receiving all requested approvals for Guayabales de-risks the project and advances development, clearly positive.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "CNL.TO",
+      "title": "Collective Mining Receives Approval for All Incomplete Cells Requested at Guayabales",
+      "url": "https://www.newswire.ca/news-releases/collective-mining-receives-approval-for-all-incomplete-cells-requested-at-guayabales-826750529.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-15T08:30:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Regular monthly distribution announcement is expected and non-material.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "CRT-UN.TO",
+      "title": "CT REIT Declares Distribution for the Period of December 1, 2026 to December 31, 2026",
+      "url": "https://www.newswire.ca/news-releases/ct-reit-declares-distribution-for-the-period-of-december-1-2026-to-december-31-2026-884152522.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-15T08:00:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Providing an update on same property occupancy could reveal positive operational momentum, supporting the stock.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "CSH-UN.TO",
+      "title": "Chartwell Announces December 2026 Distribution and Provides Update on Same Property Occupancy",
+      "url": "https://www.newswire.ca/news-releases/chartwell-announces-december-2026-distribution-and-provides-update-on-same-property-occupancy-898552240.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-15T08:00:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Announcing a future Investor Day is routine and unlikely to move the stock.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "MFC.TO",
+      "title": "Manulife to host Investor Day in Toronto in 2027",
+      "url": "https://www.newswire.ca/news-releases/manulife-to-host-investor-day-in-toronto-in-2027-826738498.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-15T08:30:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "CSR plan unveiling is a routine corporate responsibility update with no immediate financial impact, but could be mildly positive.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "MRU.TO",
+      "title": "LESS FOOD WASTE, LESS GARBAGE, MORE SUPPORT FOR COMMUNITIES: METRO unveils its 2027-2031 Corporate Responsibility (CR) Plan",
+      "url": "https://www.newswire.ca/news-releases/less-food-waste-less-garbage-more-support-for-communities-metro-unveils-its-2027-2031-corporate-responsibility-cr-plan-808405362.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-15T06:11:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Media advisory about financial anxieties survey is non-material.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "RY.TO",
+      "title": "Media Advisory: 2026 Roundup of Canadians' top financial anxieties",
+      "url": "https://www.newswire.ca/news-releases/media-advisory-2026-roundup-of-canadians-top-financial-anxieties-871378323.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-15T06:00:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Regular monthly dividend confirmation is expected and non-material.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "SGY.TO",
+      "title": "SURGE ENERGY INC. CONFIRMS JANUARY 2027 DIVIDEND",
+      "url": "https://www.newswire.ca/news-releases/surge-energy-inc-confirms-january-2027-dividend-871408148.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-14T17:05:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Update on construction plan and schedule for a major project provides clarity and indicates progress, likely positive.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "SVM.TO",
+      "title": "Silvercorp Provides an Update on the Construction Plan and Schedule for the Development of the Chaarat ZAAV Project",
+      "url": "https://www.newswire.ca/news-releases/silvercorp-provides-an-update-on-the-construction-plan-and-schedule-for-the-development-of-the-chaarat-zaav-project-882897690.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.5,
+      "first_at": "2026-12-15T06:45:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Research findings from a subsidiary have no direct financial impact.",
+      "session": "2026-12-15",
+      "side": "LONG",
+      "ticker": "T.TO",
+      "title": "CISOs say AI deployments are outpacing safety and security testing capabilities, TELUS Digital and CISO Executive Network research finds",
+      "url": "https://www.newswire.ca/news-releases/cisos-say-ai-deployments-are-outpacing-safety-and-security-testing-capabilities-telus-digital-and-ciso-executive-network-research-finds-822364912.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 155,
+       "mean": -0.314,
+       "right": 70
+      },
+      "clear": {
+       "calls": 143,
+       "mean": 0.673,
+       "right": 85
+      },
+      "first": {
+       "calls": 42,
+       "mean": 0.333,
+       "right": 24
+      },
+      "forward": {
+       "below": {
+        "calls": 16,
+        "mean": -0.583,
+        "right": 7
+       },
+       "clear": {
+        "calls": 16,
+        "mean": 1.141,
+        "right": 12
+       },
+       "first": {
+        "calls": 4,
+        "mean": 2.253,
+        "right": 4
+       },
+       "others": {
+        "calls": 12,
+        "mean": 0.771,
+        "right": 8
+       },
+       "sessions": 4,
+       "t": 1.75
+      },
+      "others": {
+       "calls": 101,
+       "mean": 0.815,
+       "right": 61
+      },
+      "sessions": 44,
+      "since": "2026-10-02",
+      "t": 3.2
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-15T09:31:09.735679-05:00",
+    "status": "UNAVAILABLE",
+    "window_end": "2026-12-15T09:30:00-05:00",
+    "window_start": "2026-12-14T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.42; council 4 of 4 endorse",
+      "confidence": 0.42,
+      "invalid_at": 231.1,
+      "reason": "CA/CAD: trend intact (rsi 65, macd_hist +4.8, sma200 +28%), rel_sector +2.3; premarket VIX -3.9% is a risk-on change the open may not fully price.",
+      "side": "LONG",
+      "ticker": "SHOP.TO"
+     }
+    ],
+    "reason": "No short today: Claude's SHORT MG.TO (its own 0.40; council 0 of 4 endorse, 3 object) was below the quality floor (day-150: Claude 0.50 or higher, or two council members endorsing).",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-15"
+ },
+ "schema_version": 1,
+ "session": "2026-12-15"
+}
