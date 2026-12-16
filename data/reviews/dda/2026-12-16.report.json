@@ -5,46 +5,7 @@
   "intraday": {
    "news_desk": {
     "answered": 7,
-    "calls": [
-     {
-      "answered_at": "2026-12-16T09:32:01.352440-05:00",
-      "arm": "full",
-      "asked_at": "2026-12-16T09:31:50.009268-05:00",
-      "confidence": 0.65,
-      "evidence_quote": "First Majestic will acquire all of the issued and outstanding common shares of Endeavour pursuant to a court-approved plan of arrangement",
-      "first_at": "2026-12-16T06:00:00-05:00",
-      "invalid_at": null,
-      "invalidation": "If the market views the acquisition as overpaying or dilutive to First Majestic shareholders.",
-      "material": true,
-      "model": "deepseek-v4-pro",
-      "prompt_version": "news-desk-edition-v1",
-      "reason": "Acquisition of Endeavour Silver creates a leading primary silver producer with additional producing mines and a feasibility-stage project, likely accretive and positive for growth.",
-      "session": "2026-12-16",
-      "side": "LONG",
-      "ticker": "AG.TO",
-      "title": "First Majestic Announces Acquisition of Endeavour Silver to Create the Leading Primary Silver Producer",
-      "url": "https://www.newsfilecorp.com/release/328932/First-Majestic-Announces-Acquisition-of-Endeavour-Silver-to-Create-the-Leading-Primary-Silver-Producer"
-     },
-     {
-      "answered_at": "2026-12-16T09:32:01.352440-05:00",
-      "arm": "full",
-      "asked_at": "2026-12-16T09:31:50.009268-05:00",
-      "confidence": 0.6,
-      "evidence_quote": "reflects our continued focus on disciplined investment to increase profitable volumes, lower unit cash cos.",
-      "first_at": "2026-12-15T16:30:00-05:00",
-      "invalid_at": null,
-      "invalidation": "If guidance reveals lower than expected production or higher capital expenditures.",
-      "material": true,
-      "model": "deepseek-v4-pro",
-      "prompt_version": "news-desk-edition-v1",
-      "reason": "Corporate guidance outlook for 2027 provides new information about strategy and potential growth; positive tone likely supports shares.",
-      "session": "2026-12-16",
-      "side": "LONG",
-      "ticker": "IMO.TO",
-      "title": "Imperial provides 2027 corporate guidance outlook",
-      "url": "https://www.businesswire.com/news/home/20261215882687/en/Imperial-provides-2027-corporate-guidance-outlook/"
-     }
-    ],
+    "calls": [],
     "candidates": 22,
     "edition": "morning",
     "edition_id": "053f4499bf95b395b547e658534512c0774a348ae61dd028f00d579388a89507",
@@ -53,20 +14,6 @@
     "prompt_version": "news-desk-edition-v1",
     "reason": "issuer body unavailable",
     "research_calls": [
-     {
-      "arm": "full",
-      "asked_at": null,
-      "confidence": 0.6,
-      "first_at": "2026-12-15T17:30:00-05:00",
-      "flagged": true,
-      "material": true,
-      "reason": "Closing a previously announced acquisition of Irving Oil's retail fuel assets in Quebec and Ontario adds to Couche-Tard's network and should be viewed positively as it expands its footprint, though the exact financial terms are not disclose",
-      "session": "2026-12-16",
-      "side": "LONG",
-      "ticker": "ATD.TO",
-      "title": "ALIMENTATION COUCHE-TARD ANNOUNCES THE CLOSING OF ITS ACQUISITION OF IRVING OIL'S RETAIL FUEL AND CARDLOCK ASSETS IN QUÉBEC AND ONTARIO",
-      "url": "https://www.newswire.ca/news-releases/alimentation-couche-tard-announces-the-closing-of-its-acquisition-of-irving-oil-s-retail-fuel-and-cardlock-assets-in-quebec-and-ontario-827752036.html"
-     },
      {
       "arm": "full",
       "asked_at": null,
@@ -84,30 +31,16 @@
      {
       "arm": "full",
       "asked_at": null,
-      "confidence": 0.55,
-      "first_at": "2026-12-15T17:03:00-05:00",
-      "flagged": false,
+      "confidence": 0.6,
+      "first_at": "2026-12-15T17:30:00-05:00",
+      "flagged": true,
       "material": true,
-      "reason": "Completing a debt exchange transaction is a routine financial restructuring that may have already been priced in and does not offer new growth or earnings upside, potentially leading to slight profit-taking.",
-      "session": "2026-12-16",
-      "side": "SHORT",
-      "ticker": "ENB.TO",
-      "title": "Enbridge Inc. and Westcoast Energy Inc. Announce Completion of Debt Exchange Transaction",
-      "url": "https://www.newswire.ca/news-releases/enbridge-inc-and-westcoast-energy-inc-announce-completion-of-debt-exchange-transaction-863627685.html"
-     },
-     {
-      "arm": "full",
-      "asked_at": null,
-      "confidence": 0.55,
-      "first_at": "2026-12-15T17:01:00-05:00",
-      "flagged": false,
-      "material": false,
-      "reason": "Announcing a regular monthly distribution is routine and expected, and may have a minimal positive effect as income investors reward consistent payouts, but it is not material new information.",
+      "reason": "Closing a previously announced acquisition of Irving Oil's retail fuel assets in Quebec and Ontario adds to Couche-Tard's network and should be viewed positively as it expands its footprint, though the exact financial terms are not disclose",
       "session": "2026-12-16",
       "side": "LONG",
-      "ticker": "FCR-UN.TO",
-      "title": "First Capital REIT Announces December 2026 Distribution",
-      "url": "https://www.newswire.ca/news-releases/first-capital-reit-announces-december-2026-distribution-833165496.html"
+      "ticker": "ATD.TO",
+      "title": "ALIMENTATION COUCHE-TARD ANNOUNCES THE CLOSING OF ITS ACQUISITION OF IRVING OIL'S RETAIL FUEL AND CARDLOCK ASSETS IN QUÉBEC AND ONTARIO",
+      "url": "https://www.newswire.ca/news-releases/alimentation-couche-tard-announces-the-closing-of-its-acquisition-of-irving-oil-s-retail-fuel-and-cardlock-assets-in-quebec-and-ontario-827752036.html"
      },
      {
       "arm": "full",
@@ -126,34 +59,6 @@
      {
       "arm": "full",
       "asked_at": null,
-      "confidence": 0.55,
-      "first_at": "2026-12-16T08:10:00-05:00",
-      "flagged": false,
-      "material": false,
-      "reason": "Adding a new feature to Intact Insurance's app is a product enhancement that could improve customer engagement and potentially reduce claims, but it is unlikely to move the stock materially in the short term.",
-      "session": "2026-12-16",
-      "side": "LONG",
-      "ticker": "IFC.TO",
-      "title": "Know your home's risks: Intact Insurance adds new Climate Risk Assessment feature to its app to help Canadians prepare for extreme weather",
-      "url": "https://www.newswire.ca/news-releases/know-your-home-s-risks-intact-insurance-adds-new-climate-risk-assessment-feature-to-its-app-to-help-canadians-prepare-for-extreme-weather-839747193.html"
-     },
-     {
-      "arm": "full",
-      "asked_at": null,
-      "confidence": 0.55,
-      "first_at": "2026-12-15T16:30:00-05:00",
-      "flagged": false,
-      "material": false,
-      "reason": "Declaring a regular quarterly dividend of $0.30 per share is expected and provides no new information, with a slight positive bias as it confirms stability.",
-      "session": "2026-12-16",
-      "side": "LONG",
-      "ticker": "LIF.TO",
-      "title": "LABRADOR IRON ORE ROYALTY CORPORATION - CASH DIVIDEND FOR THE FOURTH QUARTER OF 2026 - $0.30 PER COMMON SHARE",
-      "url": "https://www.newswire.ca/news-releases/labrador-iron-ore-royalty-corporation-cash-dividend-for-the-fourth-quarter-of-2026-0-30-per-common-share-818766670.html"
-     },
-     {
-      "arm": "full",
-      "asked_at": null,
       "confidence": 0.6,
       "first_at": "2026-12-15T21:00:00-05:00",
       "flagged": true,
@@ -164,20 +69,6 @@
       "ticker": "RY.TO",
       "title": "Royal Bank of Canada completes acquisition of Yarra Capital Management",
       "url": "https://www.newswire.ca/news-releases/royal-bank-of-canada-completes-acquisition-of-yarra-capital-management-831350342.html"
-     },
-     {
-      "arm": "full",
-      "asked_at": null,
-      "confidence": 0.55,
-      "first_at": "2026-12-15T17:00:00-05:00",
-      "flagged": false,
-      "material": false,
-      "reason": "Confirming the monthly dividend is routine and expected, providing no new information but reinforcing income stability, which may lead to a slight positive bias.",
-      "session": "2026-12-16",
-      "side": "LONG",
-      "ticker": "WCP.TO",
-      "title": "WHITECAP RESOURCES INC. CONFIRMS MONTHLY DIVIDEND FOR DECEMBER 2026 OF $0.0617 PER SHARE",
-      "url": "https://www.newswire.ca/news-releases/whitecap-resources-inc-confirms-monthly-dividend-for-december-2026-of-0-0617-per-share-808315105.html"
      }
     ],
     "research_flag": {
@@ -237,6 +128,63 @@
     },
     "sealed_at": "2026-12-16T09:32:01.352870-05:00",
     "status": "PARTIAL",
+    "trade_list": {
+     "amended": {
+      "at": "2026-12-16T17:10:15-05:00",
+      "reason": "The owner asked on 2026-12-16 for the website to show the flagged calls alone today. The 09:46 export listed the edition's two verified reads as calls and all nine research calls.",
+      "rule": "news_desk.TRADE_LIST (day-163); from 2026-12-17 the morning export carries this shape itself"
+     },
+     "calls": [
+      "LONG EFR.TO",
+      "LONG ATD.TO",
+      "SHORT GRGD.TO",
+      "LONG RY.TO"
+     ],
+     "error": null,
+     "note": "The flagged calls alone: research_calls carries exactly these, and calls is empty.",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day163"
+    },
+    "verified_reads": [
+     {
+      "answered_at": "2026-12-16T09:32:01.352440-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-16T09:31:50.009268-05:00",
+      "confidence": 0.65,
+      "evidence_quote": "First Majestic will acquire all of the issued and outstanding common shares of Endeavour pursuant to a court-approved plan of arrangement",
+      "first_at": "2026-12-16T06:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the market views the acquisition as overpaying or dilutive to First Majestic shareholders.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Acquisition of Endeavour Silver creates a leading primary silver producer with additional producing mines and a feasibility-stage project, likely accretive and positive for growth.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "AG.TO",
+      "title": "First Majestic Announces Acquisition of Endeavour Silver to Create the Leading Primary Silver Producer",
+      "url": "https://www.newsfilecorp.com/release/328932/First-Majestic-Announces-Acquisition-of-Endeavour-Silver-to-Create-the-Leading-Primary-Silver-Producer"
+     },
+     {
+      "answered_at": "2026-12-16T09:32:01.352440-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-16T09:31:50.009268-05:00",
+      "confidence": 0.6,
+      "evidence_quote": "reflects our continued focus on disciplined investment to increase profitable volumes, lower unit cash cos.",
+      "first_at": "2026-12-15T16:30:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If guidance reveals lower than expected production or higher capital expenditures.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Corporate guidance outlook for 2027 provides new information about strategy and potential growth; positive tone likely supports shares.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "IMO.TO",
+      "title": "Imperial provides 2027 corporate guidance outlook",
+      "url": "https://www.businesswire.com/news/home/20261215882687/en/Imperial-provides-2027-corporate-guidance-outlook/"
+     }
+    ],
     "window_end": "2026-12-16T09:30:00-05:00",
     "window_start": "2026-12-15T16:00:00-05:00"
    },
