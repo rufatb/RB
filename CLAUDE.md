@@ -1,5 +1,114 @@
 # Working notes for this repo
 
+## Day163b — Part 6 opens with the trade list, the flagged calls alone (owner); lab item 24: NULL, rejection #79; 12-16's morning (2026-12-16)
+
+* **The owner, after the 09:48 email:** "I trade based on the ones that are
+  flagged and those are the only ones that should be in the intelligent
+  capital website … the top two pics morning news desk pics are on the top of
+  it. It's very confusing as to which ones I should trade." On 12-16 the
+  flagged calls were LONG EFR.TO, LONG ATD.TO, SHORT GRGD.TO and LONG RY.TO;
+  the edition's verified reads, LONG AG.TO and LONG IMO.TO, led Part 6.
+* **What ships from the 12-17 morning** (`news_desk.TRADE_LIST = True`,
+  `TRADE = 'day163'`; display and export only; read `NEWS_DESK_OPERATIONS.md`).
+  * Every edition, READY included, carries the research arm's whole section
+    and `trade`: its flagged calls (day-160's bar) in the email's order,
+    frozen with the report (`news_desk.with_trade`, `trade_list`).
+  * **The email's Part 6** (`trade_lines`, concise):
+    * the "★ Trade list" table (no row numbers: the order picks nothing);
+    * the flag's record line;
+    * one line counting what is not on the list (the edition's verified
+      reads, the calls below the flag, routine releases);
+    * the edition's receipt.
+
+    A name the edition read the other way gets a ⚠ line, and so does a
+    release the model left unanswered.
+  * **The full report and the page:** the list, then "Also read today, not on
+    the trade list": the edition's lines and the calls below the flag.
+  * **The DDA export** (`dda_desk.public_news`):
+    * `research_calls` holds the flagged calls alone, in the list's order;
+    * `calls` is empty;
+    * the edition's reads travel as `verified_reads`;
+    * `trade_list` is new.
+
+    The website's own code cannot be reached from here; it is shaped like the
+    11-27 export, which had `calls` empty.
+  * **The checks.**
+    * `news_edition.verify_render` reads the list in order (side, ticker,
+      confidence) between Part 6's title and the receipt, with no verified read
+      there.
+    * `verify-delivery` checks the received HTML against the published section,
+      which carries the list.
+    * `audit` compares the export's research calls with the list and prints
+      `trade_list`.
+  * **Unchanged:** the subject's NEWS DESK PARTIAL or UNAVAILABLE label (the
+    edition's), every call, the ledger, the flag and its forward test. A
+    section from before renders and exports as it did.
+  * **Dry run on 12-16's real state.** `prepare_delivery.artifacts` verified
+    the email's text and HTML: 21.4 KB of HTML, against 48,995 bytes for the
+    whole send that morning. The HTML with every ticker linked as Gmail does
+    verified too, and the page renders.
+  * `tests/test_news_desk_day163.py`: 13 tests, all failing with the change
+    reverted (the last pins a section from before). `tests/conftest.py` pins
+    the switch off unless a test is marked `day163`.
+  * **Not claimed:** that the flagged calls are right more often. In-sample
+    they made 88 of 146 (+0.68% a call) against 75 of 164 (−0.28%), chosen on
+    that record. Forward from 12-09 they made 15 of 19 (+1.12%), t = 2.01 over
+    5 sessions. The harm check comes at 20 sessions, the decision at 40.
+* **Lab item 24: NULL, rejection #79** (`AUDIT_day163_trend.md`;
+  `trend_align.py --run`, scoring 2a59e31; `data/trend_align_day163.json`;
+  31 s, no model).
+  * A pick on the trend's own side, 09:45 → close against XIU: −0.009% a
+    setup over 46,336, t = −0.48, 50.0% right. The blocks split two and two;
+    the legs disagree (LONG +0.003%, SHORT −0.042%).
+  * The placebo puts the setups below 99.95% of draws that average +0.019%,
+    the list's long drift. The other REVERSES legs fail.
+  * The secondary panels disagree: the list's ten years +0.031% (its LONG leg
+    t = 3.41, the survivor shape), the S&P 500 −0.002%.
+  * Powered: a planted 0.20% shows at t = 10.73 (smallest detectable 0.052%).
+  * Beside it: open → 09:45, before the entry, +0.034% (t = 3.20). The trend
+    carries before the entry, as items 20 and 22 did, and is spent by 09:45.
+    Claude's live nominations on the trend's side: 80, 43 right, −0.08%.
+  * Nothing live changes; the members' prompts are not re-worded.
+* **Next lab step:** no free row is left again; the next slot proposes and
+  registers a new free item.
+* **12-16's morning was on time.** The machine restarted at 08:50 ET with the
+  disk intact; the four keys matched the 11-26 fingerprints.
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a27f24d10d20027` | no pick; 5 release reads |
+  | Open check | 09:31 | `1a27f43f72a62c36` | no pick; AG.TO −11.3% against its read |
+  | Report | 09:48 | `1a27f53cc3bbb632` | NEWS DESK PARTIAL |
+
+  * **No pick.** Claude's LONG CNQ.TO (0.42, 0 of 4) fell below the floor,
+    and its shorts TRI.TO and GMIN.TO followed four-day falls. The council's
+    own choice: LONG SHOP.TO and LONG EFX.TO.
+  * Claude's desk (sealed 08:55:04, no selection) and ballot (08:56:24) came
+    through OpenRouter.
+  * The received HTML VERIFIED (edition `053f4499bf95…`); the audit exited 6
+    for the status alone; one primary email in Sent.
+  * Records a784ea3 (the job's own push) and af544a4 (report run); the
+    pre-open desk 89766aa (6 calls, 5 material). Page v64. The watchdog, the
+    warm-up and the bridge stood down.
+  * **Part 6 read PARTIAL: 7 verified reads across 22 candidate issuers.**
+    Featured: LONG AG.TO (First Majestic to acquire Endeavour Silver) and LONG
+    IMO.TO (Imperial's 2027 guidance). The research arm read 9 releases:
+    ★ LONG EFR.TO 0.70, ★ LONG ATD.TO, ★ SHORT GRGD.TO, ★ LONG RY.TO 0.60;
+    SHORT ENB.TO 0.55 below the flag; four routine.
+* **12-15's later emails and the evening.**
+  * The noon check went at 12:00 ET (Gmail `1a27aa5d958a713a`, HTML OK,
+    recorded): LONG SHOP.TO +0.45% since 09:45.
+  * The event desk had nothing to send.
+  * **The evening job ran whole:** record d3ec1c5. 29 of 30 picks scored
+    (Jev's SHORT CSU.TO has no bars); every scorer filled blanks only. The
+    wire's 91 releases were read whole by the clock; no LESSON row.
+  * The evening note went at 16:24 ET (Gmail `1a27b97bde16bd27`, HTML OK,
+    recorded).
+  * **The Top 2 went 0 of 1:** LONG SHOP.TO −0.55%. The floor's shadow,
+    Claude's SHORT MG.TO, made +3.54%.
+  * The flag's forward record: 15 of 19 right (+1.12% a call); the rest 12 of
+    25 (−0.30%), t = 2.01.
+
 ## Day163 — lab item 24 registered: a pick on the trend's own side; 12-14's later emails and evening; 12-15's morning (2026-12-15)
 
 * **Lab item 24 registered** (`PREREGISTER_day163_trend.md`).
@@ -5757,8 +5866,8 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **78 rejections through
-day-162 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **79 rejections through
+day-163 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
@@ -5766,7 +5875,8 @@ desk's top two and its material calls, day-155b; #73 the hedge line's live
 record, day-156h; #74 a heavy-volume move against the sector, day-157; #75 a
 close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
 day-159; #77 an RSI extreme at the prior close, day-161; #78 the close at
-the session's high or low, day-162);
+the session's high or low, day-162; #79 a pick on the trend's own side,
+day-163);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On

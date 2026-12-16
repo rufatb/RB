@@ -90,6 +90,18 @@ def _pre_day148_hedge(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _pre_day163_trade_list(request, monkeypatch):
+    """Day-163 (owner, 2026-12-16) opens Part 6 with the trade list, the research arm's
+    flagged calls alone, and exports only those to the website (`news_desk.TRADE_LIST`).
+    The suite was written before it, so every test runs with it off unless it is marked
+    `day163`, which runs on the production value (tests/test_news_desk_day163.py)."""
+    if request.node.get_closest_marker('day163'):
+        return
+    import news_desk
+    monkeypatch.setattr(news_desk, 'TRADE_LIST', False)
+
+
+@pytest.fixture(autouse=True)
 def _pre_day150_rules(request, monkeypatch):
     """Day-150 (owner, 2026-11-10) changed three switches for the morning of
     2026-11-11: a quality floor on Claude's Top 2 (`council.FLOOR`), one

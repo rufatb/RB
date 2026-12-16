@@ -666,6 +666,8 @@ def deal_closed(title):
 
 
 def with_research(edition, state_dir, now, path=LEDGER):
+    if TRADE_LIST:
+        return with_trade(edition, state_dir, now, path)
     if edition.get('status') == 'READY':
         return edition
     try:
@@ -1062,11 +1064,152 @@ def _clear_lines(sec, out):
     return out
 
 
+# ── day-163: the trade list, the flagged calls alone at the head of Part 6 ──
+#
+# The owner, 2026-12-16, after the 09:48 email: "I trade based on the ones that are
+# flagged and those are the only ones that should be in the intelligent capital website
+# … the top two pics morning news desk pics are on the top of it. It's very confusing as
+# to which ones I should trade." Part 6 now opens with the research arm's flagged calls
+# (day-160's bar: marked material, its own confidence 0.60 or more), every one of them
+# and nothing else. In the email the edition's verified reads and the calls below the
+# flag are one line naming how many there are; the full report and the page print them
+# under the list. The website export carries the flagged calls alone
+# (`dda_desk.public_news`). Display and export only: no call, ledger row, flag, order or
+# registration changes, every edition carries the research arm's section (a READY one
+# included), and a section from before renders and exports as it did. It claims no
+# accuracy: the flag is judged forward from 12-09 (PREREGISTER_day160_newsdesk_bar.md).
+
+TRADE_LIST = True
+TRADE = 'day163'
+
+
+def with_trade(edition, state_dir, now, path=LEDGER):
+    """Every edition, READY included, with the research arm's whole section and the
+    trade list drawn from it. A failure to read the desk is named and never costs
+    the edition."""
+    try:
+        research = dict(research_section(state_dir, now, path), version=RESEARCH)
+    except Exception as exc:
+        research = {'version': RESEARCH, 'error': type(exc).__name__, 'calls': []}
+    return dict(edition, research=research, trade=trade_list(research))
+
+
+def trade_list(research):
+    """The research section's flagged calls in the email's order (its own confidence,
+    then ticker), never a closed takeover: frozen with the section."""
+    bar = research.get('bar')
+    bar = bar if isinstance(bar, dict) and bar.get('version') == BAR else None
+    out = {'version': TRADE, 'confidence': float((bar or {}).get('confidence', BAR_CONFIDENCE))}
+    if research.get('error'):
+        return dict(out, error=research['error'], calls=[])
+    if not bar:
+        return dict(out, error='NO_FLAG', calls=[])
+    return dict(out, calls=[c for c in sorted(research.get('calls') or [], key=order_key)
+                            if clears_bar(c, bar) and not deal_closed(c.get('title'))])
+
+
+def is_trade(sec):
+    trade = (sec or {}).get('trade')
+    return isinstance(trade, dict) and trade.get('version') == TRADE
+
+
+def _trade_row(c):
+    when = _when(c.get('first_at'))
+    return (f"| {c['side']} {c['ticker']} | {float(c['confidence']):.2f} | "
+            f"{(when + ' ') if when else ''}{str(c.get('title'))[:80].replace('|', '/')} | "
+            f"{str(c.get('reason'))[:160].replace('|', '/')} |")
+
+
+def _plural(n, word):
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def trade_lines(sec, concise=False):
+    """Part 6 under a trade list. The email (`concise`): the list, the flag's record,
+    one line counting what is not on it, the edition's receipt. The full report and
+    the page: the list, then the edition and the calls below the flag under it."""
+    from news_edition import MORNING_TITLE, edition_lines
+    trade, research = sec['trade'], sec.get('research') or {}
+    calls = trade.get('calls') or []
+    out = ['', '## ' + MORNING_TITLE,
+           f"**{BAR_MARK} Trade list** · the news desk's flagged calls: marked material at its own "
+           f"confidence of {float(trade.get('confidence', BAR_CONFIDENCE)):.2f} or more, read from the "
+           "release titles and available excerpts; 09:45 ET to the close."]
+    if trade.get('error'):
+        out.append(f"The desk's own calls could not be read today ({trade['error']}): nothing on the trade list.")
+    elif research.get('status') == 'BLIND':
+        out.append(f"⚠ The news desk could not read the wire today: {research.get('reason')}. "
+                   "This is not a quiet morning: nothing on the trade list.")
+    elif not calls and research.get('status') not in {'READY', 'PARTIAL'}:
+        out.append(f"The desk's own read is unavailable today: {research.get('reason')}. "
+                   "Nothing on the trade list.")
+    elif not calls:
+        out.append('No call cleared the flag today: nothing on the trade list.')
+    else:
+        out += ['', '| Call | Own conf. | Release | Why |', '|---|---:|---|---|']
+        out += [_trade_row(c) for c in calls]
+    asked, answered = _num(research.get('events')), len(research.get('calls') or [])
+    if asked and asked > answered and not trade.get('error'):
+        out.append(f"⚠ The model left {_plural(int(asked - answered), 'release')} of {int(asked)} "
+                   "unanswered, so the list may be incomplete.")
+    # the separate full-text check read one of these names the other way: said, never hidden
+    other = {(r.get('ticker'), r.get('side')) for r in sec.get('calls') or [] if _is_material(r.get('material'))}
+    for c in calls:
+        flip = 'SHORT' if c['side'] == 'LONG' else 'LONG'
+        if (c['ticker'], flip) in other and (c['ticker'], c['side']) not in other:
+            out.append(f"⚠ {c['side']} {c['ticker']}: the separate full-text check read it the other way "
+                       f"({flip}), on the full report.")
+    bar = research.get('bar')
+    if isinstance(bar, dict) and bar.get('version') == BAR:
+        out += bar_lines(bar, calls)[1:]          # the record; the list itself names the calls
+    on = {(c['side'], c['ticker']) for c in calls}
+    rest = [c for c in research.get('calls') or [] if (c['side'], c['ticker']) not in on]
+    if concise:
+        closed = sum(1 for c in rest if _is_material(c.get('material')) and deal_closed(c.get('title')))
+        below = sum(1 for c in rest if _is_material(c.get('material'))) - closed
+        routine = len(rest) - below - closed
+        n = len(sec.get('featured') or [])
+        parts = [(_plural(n, 'call') if n else 'no call') + ' from the separate full-text check '
+                 f"({sec.get('status')} · {_plural(int(sec.get('answered') or 0), 'verified read')} across "
+                 f"{_plural(int(sec.get('candidates') or 0), 'candidate issuer')})"]
+        if below:
+            parts.append(_plural(below, 'material call') + ' below the flag')
+        if closed:
+            parts.append(_plural(closed, 'closed takeover') + ' (no trade)')
+        if routine:
+            parts.append(_plural(routine, 'routine release'))
+        out.append('Not on the trade list (see the full report): ' + ', '.join(parts) + '.')
+        out.append(f"News Desk receipt {sec['edition_id'][:12]}.")
+        return out
+    out += ['', '**Also read today, not on the trade list:** the separate full-text check, then the '
+                "desk's calls below the flag."]
+    out += edition_lines(sec)[2:]
+    material = sorted((c for c in rest if _is_material(c.get('material'))),
+                      key=lambda c: (deal_closed(c.get('title')), order_key(c)))
+    routine = [c for c in rest if not _is_material(c.get('material'))]
+    if material:
+        out += ['', "The desk's other material calls, below the flag:", '',
+                '| Call | Own conf. | Release | Why |', '|---|---:|---|---|']
+        out += [_trade_row(c) for c in material]
+        out += [f"⚠ {c['side']} {c['ticker']} is no trade: its release says its takeover has closed, "
+                "so the shares sit at the deal price until they are delisted."
+                for c in material if deal_closed(c.get('title'))]
+    if routine:
+        out.append('Routine releases, no view (the model expects no move): ' + '; '.join(
+            f"{c['ticker']} — {str(c.get('title'))[:70]}" for c in routine) + '.')
+    line = rank_line(research.get('rank_record'))
+    if line:
+        out.append(line)
+    return out
+
+
 def lines(sec, concise=False):
     """`concise` is the email: no backtest, record or caveat lines."""
     if not sec:
         return []
     if sec.get('edition_version'):
+        if is_trade(sec):
+            return trade_lines(sec, concise)
         from news_edition import edition_lines
         return edition_lines(sec) + research_lines(sec.get('research'))
     clear = concise and sec.get('layout') == LAYOUT

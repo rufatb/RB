@@ -55,6 +55,26 @@ flag's record, frozen at publication; the DDA export gives each `research_calls`
 out: on the record the table's order did not pick among them. Display only; judged
 forward from 12-09 (`PREREGISTER_day160_newsdesk_bar.md`, `news_desk.flag_verdict`).
 
+The trade list (day-163, the owner's request of 2026-12-16: the flagged calls are the
+ones they trade, and the only ones the website should show). From the 12-17 morning
+every edition, READY included, carries the research arm's whole section and `trade`:
+its flagged calls in the email's order (`news_desk.trade_list`), frozen with the report.
+- The email's Part 6 is the "★ Trade list" table, the flag's record line, one line
+  counting what is not on the list (the edition's verified reads, the calls below the
+  flag, routine releases), then the edition's receipt. A name the edition read the other
+  way, and releases the model left unanswered, each get a ⚠ line.
+- The full report and the page print the list first, then the edition's lines and the
+  calls below the flag under "Also read today, not on the trade list".
+- The DDA export gives `research_calls` the flagged calls alone, in the list's order,
+  `calls` empty, the edition's verified reads as `verified_reads`, and `trade_list`.
+- `verify_render` checks the list (side, ticker and confidence, in order) between Part
+  6's title and the receipt, and that no verified read prints there. `verify-delivery`
+  checks the received HTML against the published section, which carries the list.
+  `audit` compares the export's research calls with the list and adds `trade_list`.
+- The subject's NEWS DESK PARTIAL or UNAVAILABLE label still reports the edition.
+- Display and export only: no call, ledger row, flag or order changes, and a section
+  from before renders and exports as it did (`news_desk.TRADE_LIST = False` restores it).
+
 Issuer text (day-157, 2026-12-02): newswire.ca refuses its release pages to
 this host, so a CNW release is verified from FMP's copy of the same release:
 FMP's press row at the same address or, since FMP's copies sit on PR Newswire,

@@ -406,14 +406,23 @@ def public_news(news, session):
             'edition_id', 'edition_version', 'edition', 'parent_edition_id', 'sealed_at',
             'window_start', 'window_end', 'candidates', 'answered', 'reason',
         )})
+        import news_desk
         research = (news.get('research') or {}).get('calls')
+        # day-163 (owner, 2026-12-16: "those are the only ones that should be in the intelligent
+        # capital website"): a section carrying the trade list exports its flagged calls alone as
+        # the research calls, in the email's order, and no edition call; the edition's verified
+        # reads travel as `verified_reads`, which the website is not asked to show. A section
+        # from before exports as it did.
+        trade = news.get('trade') if news_desk.is_trade(news) else None
+        if trade:
+            research = trade.get('calls') if isinstance(trade.get('calls'), list) else []
+            projection['verified_reads'], projection['calls'] = projection['calls'], []
         if isinstance(research, list):
             research_fields = ('session', 'ticker', 'side', 'arm', 'material', 'confidence',
                                'reason', 'title', 'url', 'first_at', 'asked_at')
             # day-160 (owner, 2026-12-08): a section carrying the desk's flag marks each call that
             # clears it (`flagged`) and exports the rule with its frozen record (`research_flag`);
             # one from before exports as it did.
-            import news_desk
             bar = (news.get('research') or {}).get('bar')
             bar = bar if isinstance(bar, dict) and bar.get('version') == news_desk.BAR else None
             projection['research_calls'] = [
@@ -428,6 +437,13 @@ def public_news(news, session):
                     'version': bar['version'], 'rule': 'material and own confidence >= %.2f' % float(bar['confidence']),
                     'forward_from': bar.get('forward_from'), 'record': bar.get('record'),
                     'registration': 'PREREGISTER_day160_newsdesk_bar.md'}
+        if trade:
+            projection['trade_list'] = {
+                'version': trade['version'],
+                'rule': 'material and own confidence >= %.2f' % float(trade.get('confidence', news_desk.BAR_CONFIDENCE)),
+                'calls': ['%s %s' % (row['side'], row['ticker']) for row in projection.get('research_calls', [])],
+                'error': trade.get('error'),
+                'note': 'The flagged calls alone: research_calls carries exactly these, and calls is empty.'}
     return projection
 
 

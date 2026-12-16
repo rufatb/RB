@@ -741,6 +741,16 @@ def verify_render(record, rendered):
     # space before a closing ** is the received HTML, not a different call.
     calls = re.findall(r'\b(LONG|SHORT) ([A-Z0-9.-]+)\s*(?:\*\*)?\s*·\s*'
                        r'[A-Za-z]{3} \d{2}:\d{2} ET release\s*·\s*reviewed \d{2}:\d{2} ET\b', section)
+    if desk.is_trade(record):
+        # day-163: the email's Part 6 is the trade list, in order with each call's own
+        # confidence, and the edition's verified reads are not in it (they are on the full
+        # report, under the list)
+        listed = re.findall(r'\b(LONG|SHORT) ([A-Z0-9][A-Z0-9.-]*)\s*(?:\*\*)?\s*\|?\s*(\d\.\d\d)(?![\d%])', section)
+        expected = [(row['side'], row['ticker'], '%.2f' % float(row['confidence']))
+                    for row in record['trade'].get('calls') or []]
+        if not heading or not marker or content.count(receipt) != 1 or listed != expected or calls:
+            raise ValueError('NEWS_DESK_RENDER_MISMATCH')
+        return
     expected = [(row['side'], row['ticker']) for row in record['featured']]
     if not heading or not marker or content.count(receipt) != 1 or calls != expected:
         raise ValueError('NEWS_DESK_RENDER_MISMATCH')
@@ -759,13 +769,25 @@ def audit(root, now=None):
     received = read(Path(root)/'news_editions'/f'{session}.delivery.json') or {}
     ident = section.get('edition_id')
     expected = [pick.get('ticker') for pick in section.get('featured', [])]
-    published = bool(ident and public.get('edition_id') == ident and public.get('status') == section.get('status')
-                     and [pick.get('ticker') for pick in public.get('calls', [])] == expected)
+    same = bool(ident and public.get('edition_id') == ident and public.get('status') == section.get('status'))
+    trade = None
+    if desk.is_trade(section):
+        # day-163: the export carries the trade list as its research calls and no edition call;
+        # the edition's verified reads travel as `verified_reads`
+        trade = [(c.get('side'), c.get('ticker')) for c in section['trade'].get('calls') or []]
+        published = (same and public.get('calls') == []
+                     and [pick.get('ticker') for pick in public.get('verified_reads', [])] == expected
+                     and [(c.get('side'), c.get('ticker')) for c in public.get('research_calls', [])] == trade)
+    else:
+        published = same and [pick.get('ticker') for pick in public.get('calls', [])] == expected
     verified = bool(ident and received.get('edition_id') == ident and received.get('status') == 'VERIFIED'
                     and received.get('message_id'))
-    return {'session': session, 'checked_at': now.isoformat(), 'edition_id': ident,
-            'news_status': section.get('status') or 'UNAVAILABLE', 'report_matches_export': published,
-            'received_html_verified': verified, 'email_delivery': (Store(root).delivery(session) or {}).get('state')}
+    out = {'session': session, 'checked_at': now.isoformat(), 'edition_id': ident,
+           'news_status': section.get('status') or 'UNAVAILABLE', 'report_matches_export': bool(published),
+           'received_html_verified': verified, 'email_delivery': (Store(root).delivery(session) or {}).get('state')}
+    if trade is not None:
+        out['trade_list'] = ['%s %s' % pair for pair in trade]
+    return out
 
 
 def preflight(root, *, now=None):
@@ -881,6 +903,13 @@ def main(argv=None):
             record = read(edition_path(root, now.date()))
             if not record:
                 raise ValueError('NO_MORNING_EDITION')
+            # day-163: the email printed the published section's trade list, which the sealed
+            # edition does not carry, so a report with one is checked against it
+            from report_store import Store
+            published = (((Store(root).get(now.date().isoformat()) or {}).get('intraday') or {})
+                         .get('news_desk') or {})
+            if desk.is_trade(published) and published.get('edition_id'):
+                record = published
             verify_render(record, args.received_html.read_text(encoding='utf-8'))
             result = save_first(root / 'news_editions' / f'{now.date()}.delivery.json',
                                 {'checked_at': now.isoformat(), 'edition_id': record['edition_id'],
