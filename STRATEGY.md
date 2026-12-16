@@ -6624,3 +6624,42 @@ the live count.
   close at the session's high or low is a reason in neither direction after
   09:45; the members' prompts are not re-worded against this result.
 * **Counts:** 78 rejections through day-162; 5 adoptions.
+
+## Day-163: REJECTION #79 — a pick on the trend's own side, the council's "trend intact" reading: null, powered
+
+Council lab item 24, registered 12-15 (`PREREGISTER_day163_trend.md`), run once
+on 12-16 by `trend_align.py --run` (scoring 2a59e31, committed before any
+return). Read `AUDIT_day163_trend.md`; summary `data/trend_align_day163.json`.
+Cached bars only, plus FMP daily bars for the live count.
+* **The question.** On 12-15 the Top 2's only pick, Claude's LONG SHOP.TO, rested
+  on "trend intact (rsi 65, macd_hist +4.8, sma200 +28%)", and all four members
+  endorsed it. 133 of 736 final votes since 11-25 cite the 50- or 200-day
+  average or the MACD histogram, 76 on the trend's own side. Does a pick on the
+  trend's own side (LONG when the close is above both averages and the MACD
+  histogram is positive, SHORT when all three are below; the brief's own
+  arithmetic on the closes up to d−1) win from 09:45 to the close, against XIU?
+* **The population:** the 150 names, 2024-01 → 2026-10-29: 46,935 setups on all
+  711 sessions (74% LONG), as registered; 46,336 scored.
+* **NULL, powered.**
+  * −0.009% a setup, t = −0.48, 50.0% right. The blocks split two and two
+    (+0.02, −0.01, +0.02, −0.06%).
+  * The legs disagree: LONG +0.003% (t = 0.14), SHORT −0.042% (t = −0.98).
+  * The placebo puts the setups below 99.95% of the draws, whose +0.019% is the
+    list's long drift; the mean, the blocks, the legs and the panels all fail
+    REVERSES.
+  * The secondary panels disagree: the list's ten years +0.031% (its LONG leg
+    +0.041%, t = 3.41, a long lean on today's list), the point-in-time S&P 500
+    −0.002%.
+  * A planted 0.20% shows at t = 10.73; the smallest detectable effect is
+    0.052%.
+* **Beside it:**
+  * open → 09:45, before the entry, +0.034% (t = 3.20): the trend carries
+    before the entry, as items 20 and 22 did, and is spent by 09:45;
+  * the full stack −0.011%; far from the 200-day (SHOP.TO's case) −0.040%;
+    also at an RSI extreme −0.065% (t = −1.73);
+  * Claude's live nominations on the trend's own side: 80, 43 right, −0.08%;
+    against it 24, 13 right, −0.09%. Far too few to judge.
+* **So:** nothing live changes, and no pass-over or tie-break is proposed. A
+  trend at the prior close is a reason in neither direction after 09:45; the
+  members' prompts are not re-worded against this result.
+* **Counts:** 79 rejections through day-163; 5 adoptions.
