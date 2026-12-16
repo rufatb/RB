@@ -1,0 +1,253 @@
+{
+ "exported_at": "2026-12-16T09:46:30.680693-05:00",
+ "report": {
+  "generated_at": "2026-12-16T09:46:19.895537-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 7,
+    "calls": [
+     {
+      "answered_at": "2026-12-16T09:32:01.352440-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-16T09:31:50.009268-05:00",
+      "confidence": 0.65,
+      "evidence_quote": "First Majestic will acquire all of the issued and outstanding common shares of Endeavour pursuant to a court-approved plan of arrangement",
+      "first_at": "2026-12-16T06:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the market views the acquisition as overpaying or dilutive to First Majestic shareholders.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Acquisition of Endeavour Silver creates a leading primary silver producer with additional producing mines and a feasibility-stage project, likely accretive and positive for growth.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "AG.TO",
+      "title": "First Majestic Announces Acquisition of Endeavour Silver to Create the Leading Primary Silver Producer",
+      "url": "https://www.newsfilecorp.com/release/328932/First-Majestic-Announces-Acquisition-of-Endeavour-Silver-to-Create-the-Leading-Primary-Silver-Producer"
+     },
+     {
+      "answered_at": "2026-12-16T09:32:01.352440-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-16T09:31:50.009268-05:00",
+      "confidence": 0.6,
+      "evidence_quote": "reflects our continued focus on disciplined investment to increase profitable volumes, lower unit cash cos.",
+      "first_at": "2026-12-15T16:30:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If guidance reveals lower than expected production or higher capital expenditures.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Corporate guidance outlook for 2027 provides new information about strategy and potential growth; positive tone likely supports shares.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "IMO.TO",
+      "title": "Imperial provides 2027 corporate guidance outlook",
+      "url": "https://www.businesswire.com/news/home/20261215882687/en/Imperial-provides-2027-corporate-guidance-outlook/"
+     }
+    ],
+    "candidates": 22,
+    "edition": "morning",
+    "edition_id": "053f4499bf95b395b547e658534512c0774a348ae61dd028f00d579388a89507",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-15T17:30:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Closing a previously announced acquisition of Irving Oil's retail fuel assets in Quebec and Ontario adds to Couche-Tard's network and should be viewed positively as it expands its footprint, though the exact financial terms are not disclose",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "ATD.TO",
+      "title": "ALIMENTATION COUCHE-TARD ANNOUNCES THE CLOSING OF ITS ACQUISITION OF IRVING OIL'S RETAIL FUEL AND CARDLOCK ASSETS IN QUÉBEC AND ONTARIO",
+      "url": "https://www.newswire.ca/news-releases/alimentation-couche-tard-announces-the-closing-of-its-acquisition-of-irving-oil-s-retail-fuel-and-cardlock-assets-in-quebec-and-ontario-827752036.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.7,
+      "first_at": "2026-12-15T16:15:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Signing an MoU with German and Dutch governments and European industrial companies to double rare earth magnet production capacity signals strong strategic support and future demand, which is a positive development for the company's growth ",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "EFR.TO",
+      "title": "Energy Fuels Signs Memorandum of Understanding with German and Dutch Governments and European Industrial Companies to Pursue Expansion of Rare Earth Magnet Production in Germany",
+      "url": "https://www.newswire.ca/news-releases/energy-fuels-signs-memorandum-of-understanding-with-german-and-dutch-governments-and-european-industrial-companies-to-pursue-expansion-of-rare-earth-magnet-production-in-germany-880494147.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-15T17:03:00-05:00",
+      "flagged": false,
+      "material": true,
+      "reason": "Completing a debt exchange transaction is a routine financial restructuring that may have already been priced in and does not offer new growth or earnings upside, potentially leading to slight profit-taking.",
+      "session": "2026-12-16",
+      "side": "SHORT",
+      "ticker": "ENB.TO",
+      "title": "Enbridge Inc. and Westcoast Energy Inc. Announce Completion of Debt Exchange Transaction",
+      "url": "https://www.newswire.ca/news-releases/enbridge-inc-and-westcoast-energy-inc-announce-completion-of-debt-exchange-transaction-863627685.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-15T17:01:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Announcing a regular monthly distribution is routine and expected, and may have a minimal positive effect as income investors reward consistent payouts, but it is not material new information.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "FCR-UN.TO",
+      "title": "First Capital REIT Announces December 2026 Distribution",
+      "url": "https://www.newswire.ca/news-releases/first-capital-reit-announces-december-2026-distribution-833165496.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-15T17:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "An officer exercising expiring stock options and selling related shares can signal insider lack of confidence or at least creates selling pressure, which may lead to a short-term decline.",
+      "session": "2026-12-16",
+      "side": "SHORT",
+      "ticker": "GRGD.TO",
+      "title": "GROUPE DYNAMITE ANNOUNCES EXERCISE OF EXPIRING STOCK OPTIONS AND RELATED SHARE SALE BY AN OFFICER OF THE COMPANY",
+      "url": "https://www.newswire.ca/news-releases/groupe-dynamite-announces-exercise-of-expiring-stock-options-and-related-share-sale-by-an-officer-of-the-company-836871494.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-16T08:10:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Adding a new feature to Intact Insurance's app is a product enhancement that could improve customer engagement and potentially reduce claims, but it is unlikely to move the stock materially in the short term.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "IFC.TO",
+      "title": "Know your home's risks: Intact Insurance adds new Climate Risk Assessment feature to its app to help Canadians prepare for extreme weather",
+      "url": "https://www.newswire.ca/news-releases/know-your-home-s-risks-intact-insurance-adds-new-climate-risk-assessment-feature-to-its-app-to-help-canadians-prepare-for-extreme-weather-839747193.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-15T16:30:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Declaring a regular quarterly dividend of $0.30 per share is expected and provides no new information, with a slight positive bias as it confirms stability.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "LIF.TO",
+      "title": "LABRADOR IRON ORE ROYALTY CORPORATION - CASH DIVIDEND FOR THE FOURTH QUARTER OF 2026 - $0.30 PER COMMON SHARE",
+      "url": "https://www.newswire.ca/news-releases/labrador-iron-ore-royalty-corporation-cash-dividend-for-the-fourth-quarter-of-2026-0-30-per-common-share-818766670.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-15T21:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Completing the acquisition of Yarra Capital Management expands RBC's asset management business into Australia and Asia-Pacific, which is a positive strategic move that could enhance growth and was likely not fully priced in.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "RY.TO",
+      "title": "Royal Bank of Canada completes acquisition of Yarra Capital Management",
+      "url": "https://www.newswire.ca/news-releases/royal-bank-of-canada-completes-acquisition-of-yarra-capital-management-831350342.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.55,
+      "first_at": "2026-12-15T17:00:00-05:00",
+      "flagged": false,
+      "material": false,
+      "reason": "Confirming the monthly dividend is routine and expected, providing no new information but reinforcing income stability, which may lead to a slight positive bias.",
+      "session": "2026-12-16",
+      "side": "LONG",
+      "ticker": "WCP.TO",
+      "title": "WHITECAP RESOURCES INC. CONFIRMS MONTHLY DIVIDEND FOR DECEMBER 2026 OF $0.0617 PER SHARE",
+      "url": "https://www.newswire.ca/news-releases/whitecap-resources-inc-confirms-monthly-dividend-for-december-2026-of-0-0617-per-share-808315105.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 164,
+       "mean": -0.285,
+       "right": 75
+      },
+      "clear": {
+       "calls": 146,
+       "mean": 0.68,
+       "right": 88
+      },
+      "first": {
+       "calls": 43,
+       "mean": 0.377,
+       "right": 25
+      },
+      "forward": {
+       "below": {
+        "calls": 25,
+        "mean": -0.296,
+        "right": 12
+       },
+       "clear": {
+        "calls": 19,
+        "mean": 1.12,
+        "right": 15
+       },
+       "first": {
+        "calls": 5,
+        "mean": 2.25,
+        "right": 5
+       },
+       "others": {
+        "calls": 14,
+        "mean": 0.717,
+        "right": 10
+       },
+       "sessions": 5,
+       "t": 2.01
+      },
+      "others": {
+       "calls": 103,
+       "mean": 0.807,
+       "right": 63
+      },
+      "sessions": 45,
+      "since": "2026-10-02",
+      "t": 3.28
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-16T09:32:01.352870-05:00",
+    "status": "PARTIAL",
+    "window_end": "2026-12-16T09:30:00-05:00",
+    "window_start": "2026-12-15T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [],
+    "reason": "Claude's pick did not clear the quality floor (day-150: Claude 0.50 or higher, or two council members endorsing), so there is no pick today: LONG CNQ.TO (its own 0.42; council 0 of 4 endorse). Claude's short nominations followed three-day runs, passed over by the three-day-run rule (day-146), so the short slot is left empty.",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-16"
+ },
+ "schema_version": 1,
+ "session": "2026-12-16"
+}
