@@ -1113,11 +1113,36 @@ def is_trade(sec):
     return isinstance(trade, dict) and trade.get('version') == TRADE
 
 
+def _clip(text, limit):
+    """Text cut at a word boundary with an ellipsis, never mid-word (day-163b)."""
+    text = ' '.join(str(text or '').split()).replace('|', '/')
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(' ', 1)[0].rstrip(' ,;:-–—')
+    return (cut or text[:limit]) + '…'
+
+
 def _trade_row(c):
     when = _when(c.get('first_at'))
     return (f"| {c['side']} {c['ticker']} | {float(c['confidence']):.2f} | "
-            f"{(when + ' ') if when else ''}{str(c.get('title'))[:80].replace('|', '/')} | "
-            f"{str(c.get('reason'))[:160].replace('|', '/')} |")
+            f"{(when + ' · ') if when else ''}{_clip(c.get('title'), 90)} | {_clip(c.get('reason'), 180)} |")
+
+
+def trade_record_line(bar):
+    """The flag's frozen record in one short line for the email (day-163b), or None
+    when the record is missing or malformed: display only, never raises."""
+    try:
+        rec = bar['record']
+        clear, below = rec['clear'], rec['below']
+        line = ("Flagged calls so far, 09:45 to the close against the market: %d of %d right, %+.2f%% a call "
+                "(the desk's other calls %+.2f%%)." % (clear['right'], clear['calls'], clear['mean'], below['mean']))
+        fwd = (rec.get('forward') or {}).get('clear') or {}
+        if fwd.get('calls'):
+            day = dt.date.fromisoformat(bar['forward_from'])
+            line += ' Since %s %d: %d of %d right.' % (day.strftime('%b'), day.day, fwd['right'], fwd['calls'])
+        return line + ' Not proven yet.'
+    except Exception:
+        return None
 
 
 def _plural(n, word):
@@ -1132,9 +1157,8 @@ def trade_lines(sec, concise=False):
     trade, research = sec['trade'], sec.get('research') or {}
     calls = trade.get('calls') or []
     out = ['', '## ' + MORNING_TITLE,
-           f"**{BAR_MARK} Trade list** · the news desk's flagged calls: marked material at its own "
-           f"confidence of {float(trade.get('confidence', BAR_CONFIDENCE)):.2f} or more, read from the "
-           "release titles and available excerpts; 09:45 ET to the close."]
+           f"**{BAR_MARK} Trade list** · the news desk's flagged calls (marked material, its own confidence "
+           f"{float(trade.get('confidence', BAR_CONFIDENCE)):.2f} or more) · 09:45 ET to the close."]
     if trade.get('error'):
         out.append(f"The desk's own calls could not be read today ({trade['error']}): nothing on the trade list.")
     elif research.get('status') == 'BLIND':
@@ -1160,7 +1184,12 @@ def trade_lines(sec, concise=False):
             out.append(f"⚠ {c['side']} {c['ticker']}: the separate full-text check read it the other way "
                        f"({flip}), on the full report.")
     bar = research.get('bar')
-    if isinstance(bar, dict) and bar.get('version') == BAR:
+    bar = bar if isinstance(bar, dict) and bar.get('version') == BAR else None
+    if bar and concise:                          # day-163b: the email's record is one short line
+        line = trade_record_line(bar)
+        if line:
+            out.append(line)
+    elif bar:
         out += bar_lines(bar, calls)[1:]          # the record; the list itself names the calls
     on = {(c['side'], c['ticker']) for c in calls}
     rest = [c for c in research.get('calls') or [] if (c['side'], c['ticker']) not in on]
@@ -1169,17 +1198,15 @@ def trade_lines(sec, concise=False):
         below = sum(1 for c in rest if _is_material(c.get('material'))) - closed
         routine = len(rest) - below - closed
         n = len(sec.get('featured') or [])
-        parts = [(_plural(n, 'call') if n else 'no call') + ' from the separate full-text check '
-                 f"({sec.get('status')} · {_plural(int(sec.get('answered') or 0), 'verified read')} across "
-                 f"{_plural(int(sec.get('candidates') or 0), 'candidate issuer')})"]
+        parts = [(_plural(n, 'full-text read') if n else 'no full-text read') + f" (coverage {sec.get('status')})"]
         if below:
-            parts.append(_plural(below, 'material call') + ' below the flag')
+            parts.append(_plural(below, 'call') + ' below the flag')
         if closed:
             parts.append(_plural(closed, 'closed takeover') + ' (no trade)')
         if routine:
             parts.append(_plural(routine, 'routine release'))
-        out.append('Not on the trade list (see the full report): ' + ', '.join(parts) + '.')
-        out.append(f"News Desk receipt {sec['edition_id'][:12]}.")
+        out.append('Also on the full report, not the trade list: ' + ', '.join(parts)
+                   + f". News Desk receipt {sec['edition_id'][:12]}.")
         return out
     out += ['', '**Also read today, not on the trade list:** the separate full-text check, then the '
                 "desk's calls below the flag."]

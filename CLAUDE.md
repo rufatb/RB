@@ -54,6 +54,20 @@
     they made 88 of 146 (+0.68% a call) against 75 of 164 (−0.28%), chosen on
     that record. Forward from 12-09 they made 15 of 19 (+1.12%), t = 2.01 over
     5 sessions. The harm check comes at 20 sessions, the decision at 40.
+* **The email's Part 6 is one table (owner, the evening of 12-16:** "why is it not just
+  one table that consolidates all? fix it").
+  * From 12-17 it is the "★ Trade list" table, then two short lines:
+    * the record, `news_desk.trade_record_line`, e.g. "Flagged calls so far … 88 of 146
+      right, +0.68% a call (the desk's other calls −0.28%). Since Dec 9: 15 of 19
+      right. Not proven yet.";
+    * what is not on the list, with the receipt.
+  * The long record paragraphs and the edition's coverage lines are on the full report
+    only. Titles and reasons are cut at a word (`_clip`).
+  * `verify_render` and the pre-send path passed on 12-16's real data (21.0 KB of HTML).
+  * **Asked whether the email uses FMP:** yes. "FMP final coverage · 81 of 81" is the
+    09:31 check of FMP's press-release feed for the 81 names that also trade in New York.
+    FMP also supplies the issuer text when newswire.ca refuses it, and prices, earnings
+    dates and analyst changes elsewhere.
 * **The website's Catalyst tab, the evening of 12-16** (the owner and Nazim).
   * **What it shows** (the owner pasted it). It reads `data/reviews/dda/<date>.report.json` →
     `report.intraday.news_desk`:

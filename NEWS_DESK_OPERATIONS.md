@@ -59,10 +59,13 @@ The trade list (day-163, the owner's request of 2026-12-16: the flagged calls ar
 ones they trade, and the only ones the website should show). From the 12-17 morning
 every edition, READY included, carries the research arm's whole section and `trade`:
 its flagged calls in the email's order (`news_desk.trade_list`), frozen with the report.
-- The email's Part 6 is the "★ Trade list" table, the flag's record line, one line
-  counting what is not on the list (the edition's verified reads, the calls below the
-  flag, routine releases), then the edition's receipt. A name the edition read the other
-  way, and releases the model left unanswered, each get a ⚠ line.
+- The email's Part 6 is one table, the "★ Trade list", then two short lines: the flag's
+  record (`news_desk.trade_record_line`: so far, the desk's other calls, since the forward
+  test began) and one line counting what is not on the list (the edition's verified
+  reads, the calls below the flag, routine releases) with the edition's receipt
+  (day-163b: "why is it not just one table that consolidates all?"). Titles and reasons
+  are cut at a word, never mid-word. A name the edition read the other way, and releases
+  the model left unanswered, each get a ⚠ line. The full report keeps the long record.
 - The full report and the page print the list first, then the edition's lines and the
   calls below the flag under "Also read today, not on the trade list".
 - The DDA export gives `research_calls` the flagged calls alone, in the list's order,

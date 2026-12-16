@@ -75,14 +75,48 @@ def test_the_email_is_the_trade_list_alone_and_its_check_reads_it(tmp_path):
     # nothing else names a side: not the edition's verified read, not the calls below the flag
     for name in ('AG.TO', 'ENB.TO', 'CAE.TO', 'JWEL.TO'):
         assert name not in text
-    assert ('Not on the trade list (see the full report): 1 call from the separate full-text check '
-            '(PARTIAL · 1 verified read across 9 candidate issuers), 1 material call below the flag, '
-            '1 closed takeover (no trade), 1 routine release.') in out
-    assert out[-1] == f"News Desk receipt {sec['edition_id'][:12]}."
+    assert out[-1] == ('Also on the full report, not the trade list: 1 full-text read (coverage PARTIAL), '
+                       '1 call below the flag, 1 closed takeover (no trade), 1 routine release. '
+                       f"News Desk receipt {sec['edition_id'][:12]}.")
     news_edition.verify_render(sec, text)
     html = email_render.html_from_text('# T\nstamp\n' + text)
     news_edition.verify_render(sec, html)
     news_edition.verify_render(sec, as_gmail_returns_it(html))     # Gmail links every ticker
+
+
+BAR_163 = {'version': N.BAR, 'confidence': 0.6, 'forward_from': '2026-12-09',
+           'record': {'since': '2026-10-02', 'clear': {'calls': 150, 'right': 89, 'mean': 0.637},
+                      'below': {'calls': 169, 'right': 77, 'mean': -0.284},
+                      'forward': {'sessions': 6, 'clear': {'calls': 23, 'right': 16, 'mean': 0.762},
+                                  'below': {'calls': 30, 'right': 14, 'mean': -0.291}}}}
+
+
+def test_the_email_is_one_table_and_two_short_lines(tmp_path, monkeypatch):
+    """Day-163b (owner, 2026-12-16): "why is it not just one table that consolidates all?"
+    The email's Part 6 is the table, the record in one short line and one line for the
+    rest with the receipt; the long record paragraphs stay on the full report."""
+    monkeypatch.setattr(N, 'bar_section', lambda path, before=None: BAR_163)
+    sec = make(tmp_path)
+    out = N.lines(sec, concise=True)
+    table = [i for i, line in enumerate(out) if line.startswith('|')]
+    assert [line for line in out[table[-1] + 1:] if line] == [
+        "Flagged calls so far, 09:45 to the close against the market: 89 of 150 right, +0.64% a call "
+        "(the desk's other calls -0.28%). Since Dec 9: 16 of 23 right. Not proven yet.",
+        'Also on the full report, not the trade list: 1 full-text read (coverage PARTIAL), 1 call below the '
+        f"flag, 1 closed takeover (no trade), 1 routine release. News Desk receipt {sec['edition_id'][:12]}."]
+    assert not any(line.startswith('Record since') for line in out)
+    news_edition.verify_render(sec, '\n'.join(out))
+    # the full report keeps the whole record
+    assert any(line.startswith('Record since 2026-10-02') for line in N.lines(sec))
+    assert N.trade_record_line(dict(BAR_163, record=None)) is None
+
+
+def test_long_text_is_cut_at_a_word_never_mid_word():
+    assert N._clip('Energy Fuels Signs Memorandum of Understanding', 20) == 'Energy Fuels Signs…'
+    assert N._clip('A | short', 20) == 'A / short'
+    row = N._trade_row(call('EFR.TO', title='Energy Fuels Signs Memorandum of Understanding with German and '
+                                            'Dutch Governments and European Industrial Companies'))
+    assert '…' in row and 'Companie |' not in row
 
 
 def test_the_check_refuses_an_email_that_is_not_the_list(tmp_path):
