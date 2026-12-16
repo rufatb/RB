@@ -54,6 +54,32 @@
     they made 88 of 146 (+0.68% a call) against 75 of 164 (−0.28%), chosen on
     that record. Forward from 12-09 they made 15 of 19 (+1.12%), t = 2.01 over
     5 sessions. The harm check comes at 20 sessions, the decision at 40.
+* **The website's Catalyst tab, the evening of 12-16** (the owner and Nazim).
+  * **What it shows** (the owner pasted it). It reads `data/reviews/dda/<date>.report.json` →
+    `report.intraday.news_desk`:
+    * `calls` → "Morning News Desk picks";
+    * the material `research_calls` → "News Desk research calls".
+
+    It prices each call itself from 09:45 ("Prices checked 05:03 PM ET"). It
+    also prints the RB commit it read ("Saved commit e3e8eec").
+  * **Its code is not reachable from here.** It is a private repository under
+    the GitHub account `banriq-ai`, not attached to this session. That covers
+    the refresh button ("Authenticated GitHub refresh is unavailable. Showing
+    the latest scheduled research.") and "Commit time unavailable". Fixing
+    them needs that repository attached, or Codex with the prompts given that
+    day.
+  * **Measured from here:** `raw.githubusercontent.com/.../main/...` answers
+    with `cache-control: max-age=300`.
+  * **Today's export amended at the owner's request** (7def0f1, 17:10 ET).
+    It now carries the trade-list shape, labelled `trade_list.amended`: the
+    four flagged calls, `calls` empty, the edition's reads as
+    `verified_reads`. So today's `news_edition.py audit` would read
+    `report_matches_export` false: the morning's publication carries no
+    `trade`. That is expected.
+  * **By tonight's scorer, the flagged calls went 1 of 4 on 12-16:** EFR
+    −2.71%, ATD −1.85%, GRGD +0.81%, RY −0.00%; −0.94% a call. The flag's
+    forward record is 16 of 23 (+0.76%) against 14 of 30 (−0.29%), t = 1.56
+    over 6 sessions.
 * **Lab item 24: NULL, rejection #79** (`AUDIT_day163_trend.md`;
   `trend_align.py --run`, scoring 2a59e31; `data/trend_align_day163.json`;
   31 s, no model).
