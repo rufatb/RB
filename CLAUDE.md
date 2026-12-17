@@ -1,5 +1,45 @@
 # Working notes for this repo
 
+## Day164 — lab item 25 registered: the prior close against its VWAP, the council's "closed above VWAP" reading (2026-12-17)
+
+* **Lab item 25 registered** (`PREREGISTER_day164_vwap.md`).
+  * **Why.** The Top 2's SHORT ATD.TO on 12-17 was Claude's, on "Closed 83.80,
+    below VWAP 84.06 … may see continued distribution". Its LONG CLS.TO was
+    endorsed on "a close … above VWAP 323.56".
+    * Across the 17 councils frozen since 11-25, 149 of 828 final votes cite
+      the VWAP, on 15 of them: 100 on the close's own side, 9 the other way.
+    * 50 of the 207 proposers' reasons cite it too.
+  * **The test.** LONG when d−1's last close sat above its VWAP, SHORT when
+    below; 09:45 → close against XIU the next session.
+    * The VWAP is `metrics.vwap`'s arithmetic on FMP fifteen-minute bars, and
+      needs the complete 26-bar session, as the brief's `vwap` does.
+    * 99,442 setups on 709 of 711 sessions (52% LONG), counted from
+      prior-session bars only. The sessions after the Dec-24 half days have
+      none.
+    * The ten-year panel (384,045) and the point-in-time S&P 500 (1,348,718)
+      read the one-bar proxy: the close against (H + L + C) / 3. It agrees with
+      the fifteen-minute side on 86% of the primary's name-days.
+  * **New data.** Day-143's cache keeps no volume, so FMP's fifteen-minute
+    bars were downloaded for this test (`vwap_side.py --fetch`;
+    `.rb-state/vwap_day164`, reduced per session). 5,250 calls in 900 s; no
+    month failed or reached the cap.
+  * **The brief check** (inputs only): on 12-16, 107 of the brief's 112 names
+    with a `vwap` sit on the same side in both sources. The other 5 closed
+    within 0.1% of it.
+  * **The bar** is items 20 to 24's at seed 164: both legs and both secondary
+    panels must agree.
+    * FOLLOWS → a proposed remove-only pass-over of a Claude pick against its
+      prior close's side.
+    * REVERSES → the owner is told the reading endorses losers.
+    * Anything else is rejection #83.
+  * **Not blind:** day-117's field scan ("last vs VWAP" ranks nothing), #44
+    (today's VWAP at 09:45) and #78 (item 23 sits mostly inside this one).
+    Expect a null.
+  * The counting code was committed with the registration. The scoring
+    follows in its own commit before any return; `vwap_side.py --run` takes
+    the one look next weekday (12-18) and refuses a second.
+* **Next lab step:** item 25's one look on 12-18.
+
 ## Day163e — the trade list marks Catalyst's Top 2 by confidence (owner); 12-17's morning, the first live 09:31 list (2026-12-17)
 
 * **The owner, mid-morning on 12-17** (with the website's guide, `Catalyst_Top_2_guide.pdf`):
