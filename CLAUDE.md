@@ -96,6 +96,22 @@
   * **The desks' picks:** nothing (Claude −0.38% per +0.10, t = −1.70; DeepSeek
     +0.04%; Gemini 0.00%).
   * **Told the owner:** do not size or rank calls by confidence.
+* **The website's own test** (the owner's Codex, pasted late on 12-16; the site's
+  repo, 2,401 tests, CI and Azure green).
+  * **The test:** the first two flagged calls against all flagged calls over 24
+    sessions: +1.11% (16/24 positive) against +0.84% (18/24). "Statistically
+    inconclusive"; the site keeps its logic and tests forward.
+  * **Checked here** (descriptive; sessions with 3+ flagged, 09:45 → close
+    against XIU):
+    * live Oct–Dec: +0.94% (19/28) against +0.78% (20/28), difference +0.16%
+      (t = 0.85);
+    * July–Sept: no better on any read: −0.38% (t = −2.60), +0.01%, −0.02%.
+  * **Told the owner:** the email's "Top 2" is Claude's council pick, not the
+    news desk. The ★ trade list is unranked; its first two rows are the
+    highest confidence, which sorts nothing.
+  * **FMP ideas proposed next** (not registered):
+    * the earnings consensus on results releases;
+    * the New York pre-market tape as a check on cross-listed calls.
 * **The owner, the same evening:** "we dont have to skip anything i can trade
   canadian and us and global stocks by ticker". Nothing is skipped: H3 asked
   only whether dropping New York-listed names would help, and it would not. A
