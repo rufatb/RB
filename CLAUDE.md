@@ -35,9 +35,11 @@
   * **Not blind:** day-117's field scan ("last vs VWAP" ranks nothing), #44
     (today's VWAP at 09:45) and #78 (item 23 sits mostly inside this one).
     Expect a null.
-  * The counting code was committed with the registration. The scoring
-    follows in its own commit before any return; `vwap_side.py --run` takes
-    the one look next weekday (12-18) and refuses a second.
+  * The counting code (2aa8ec7, with the registration) and the scoring
+    (24794d4, 24 tests; each of 35 deliberate breaks fails one) were
+    committed before any return. The run's wiring was tested on a synthetic
+    panel only. `vwap_side.py --run` takes the one look next weekday (12-18)
+    and refuses a second.
 * **Next lab step:** item 25's one look on 12-18.
 
 ## Day163e — the trade list marks Catalyst's Top 2 by confidence (owner); 12-17's morning, the first live 09:31 list (2026-12-17)
