@@ -1075,11 +1075,18 @@ def prepare_open(state_dir, now=None, *, quote=None):
     council = K.load(root, now)
     reads = reads_today(now)[0] if COMBINED else []        # day-150: the release reads are checked too
     early = early_today(now) if COMBINED and EARLY_TRADE else False   # day-163c: the 09:20 read's list
+    # Before the open the 09:20 read may not have run yet: wait for it rather than
+    # call the morning empty at 09:01 and never look again.
+    pending = early is None and now.time() < OPEN_AT
     sat = council.get('status') in SAT
     if not sat and not reads and not early:
+        if pending:
+            return 'WAITING', {}
         return 'NOTHING', {'reason': 'no council today, so nothing to check'}
     sec = K.top_two(council) if sat and council.get('status') != 'NO_POSITIONS' else {}
     if not sec.get('picks') and not sec.get('runner_up') and not reads and not early:
+        if pending:
+            return 'WAITING', {}
         return 'NOTHING', {'reason': 'the council chose no position, so nothing to check'}
     if now.time() < OPEN_AT:
         return 'WAITING', {}

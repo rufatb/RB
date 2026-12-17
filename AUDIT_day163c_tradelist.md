@@ -240,6 +240,9 @@ the 9:48 complete email and update early to enter at 9:31".
     (`council_flash.EARLY_TRADE`).
   * A name on that list is not repeated among the release reads.
   * The email now sends when that list is the only thing in it.
+  * Before 09:31 the check waits for the 09:20 read. The session first asks at
+    about 09:01, and on a pick-less morning it would otherwise have stopped
+    before that read existed.
 * **The 09:48 email.** Part 6 adds one line saying how its 09:32 list compares
   (`news_desk.early_line`, frozen as `trade['early']`).
 * **Unchanged:** every call, the ledger, the flag, the trade list, the website

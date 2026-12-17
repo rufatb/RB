@@ -166,3 +166,17 @@ def test_a_release_read_on_a_listed_name_is_not_shown_twice():
     reads = text.split('## The overnight releases at the open')[1]
     assert 'AG.TO' in reads and 'EFR.TO' not in reads.split('No verdict')[0]
     assert 'Names on the trade list above are not repeated here.' in reads
+
+
+def test_before_the_0920_read_it_waits_rather_than_call_the_morning_empty(tmp_path, monkeypatch):
+    """The session asks at about 09:00, right after the 09:00 email: with no pick and no
+    release read, the 09:20 read has not run yet, so it must wait, not stop."""
+    path = tmp_path / 'calls.csv'
+    monkeypatch.setattr(N, 'LEDGER', ledger(path, [pre('OLD.TO', session='2026-11-26')]))
+    early_morning = OPEN.replace(hour=9, minute=1)
+    assert F.prepare_open(tmp_path, early_morning, quote=quote_book(BOOK))[0] == 'WAITING'
+    assert F.prepare_open(tmp_path, OPEN, quote=quote_book(BOOK))[0] == 'NOTHING'   # it never ran
+    ledger(path)                                                    # the 09:20 read lands
+    assert F.prepare_open(tmp_path, OPEN, quote=quote_book(BOOK))[0] == 'READY'
+    monkeypatch.setattr(F, 'EARLY_TRADE', False)                    # off: the day as it was
+    assert F.prepare_open(tmp_path, early_morning, quote=quote_book(BOOK))[0] == 'NOTHING'

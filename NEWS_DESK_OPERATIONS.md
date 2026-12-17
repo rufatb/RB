@@ -85,7 +85,9 @@ the open, so from the 12-17 morning:
   now": that read's flagged calls (`news_desk.early_list`: the same rule, the email's
   order, never a closed takeover), each with where it opened and stands against the prior
   close. A name on it is not repeated among the release reads. The email now sends when
-  this list is all there is. A read that did not run, or flagged nothing, is said.
+  this list is all there is. A read that did not run, or flagged nothing, is said. Before
+  09:31 the check waits for the 09:20 read instead of calling a pick-less morning empty at
+  09:01 (the session first asks right after the 09:00 email).
 - The 09:48 email's Part 6 adds one line under the table (`news_desk.early_line`, frozen
   as `trade['early']`): which of the 09:31 names the 09:32 read flags again, turns, drops
   or adds. It names tickers only, never a confidence, so `verify_render` still reads the

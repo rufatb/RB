@@ -66,6 +66,9 @@
     * A name on it is not repeated among the release reads.
     * It sends even when that list is all there is.
     * A read that did not run, or flagged nothing, is said.
+    * **Before 09:31 it waits for the 09:20 read.** The session first asks at
+      about 09:01. On a morning with no pick and no release read, it used to
+      stop there, so the list would never have gone out.
   * **The 09:48 email's Part 6** adds one line (`early_line`, frozen as
     `trade['early']`): which of the 09:31 names the 09:32 read flags again,
     turns, drops or adds.
@@ -75,7 +78,7 @@
   * **Unchanged:** the 08:50 Routine's text (the session already sends the
     09:31 email verbatim), the trade list, the website export (it still comes
     at 09:46), the ledger and every test.
-  * `tests/test_early_trade_list.py`: 8 tests, all failing with the change
+  * `tests/test_early_trade_list.py`: 9 tests, all failing with the change
     reverted. `tests/conftest.py` pins both switches off unless a test is
     marked `day163c`.
   * **The 09:20 read** ran on 33 of 34 sessions since 10-27 (not 11-13). It
