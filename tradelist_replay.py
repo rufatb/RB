@@ -6,6 +6,7 @@ raise its hit rate. Runs PREREGISTER_day163c_tradelist.md exactly.
     python tradelist_replay.py --ask     # three asks of every session, pinned; no price read
     python tradelist_replay.py --run     # the one look: bars, outcomes, verdicts (refuses a second)
     python tradelist_replay.py --forward # amendment 1: the open entry, judged forward from the ledger
+    python tradelist_replay.py --entry   # amendment 2: the 09:31 entry on history (one look)
 
 The population is day-122's (news_desk.events) on 2026-07-02 → 2026-10-01; the
 input is what the live FULL arm reads now (the title, and FMP's copy of the
@@ -749,6 +750,263 @@ def forward(path=None, *, draws=DRAWS, seed=SEED):
                 w_day_mean=None if own is None else round(own, 4), t_planted=round(planted, 2))
 
 
+# ── amendment 2: the 09:31 entry, on history ────────────────────────────────
+
+ENTRY_OUT = ROOT / 'data' / 'tradelist_day163c_entry.json'
+ENTRY_PLANT = 0.25
+PREOPEN_LIVE = ('2026-10-27', '2026-12-16')
+EARLY_READ = dt.time(9, 20)
+MARKS = (('0931', '09:31'), ('0932', '09:32'), ('0935', '09:35'), ('0945', '09:45'),
+         ('0950', '09:50'), ('close', '16:00'))
+LEGS = {'e0931': ('0931', 'close'), 'e0932': ('0932', 'close'), 'eopen': ('open', 'close'),
+        'e0935': ('0935', 'close'), 'e0945': ('0945', 'close'), 'e0950': ('0950', 'close'),
+        'first_minute': ('open', '0931')}
+
+
+def bars1(ticker, session):
+    """{HH:MM: {'open', 'close'}} for one session from FMP's one-minute bars, cached."""
+    path = CACHE / 'bars1' / f'{ticker}_{session}.json'
+    if path.exists():
+        return json.loads(path.read_text())
+    rows = _fmp('historical-chart/1min', symbol=ticker, timeout=30, **{'from': session, 'to': session})
+    out = {}
+    for b in rows if isinstance(rows, list) else []:
+        stamp = str(b.get('date', ''))
+        if ' ' not in stamp:
+            continue
+        day, t = stamp.split(' ', 1)
+        if day == session and '09:30' <= t[:5] < '16:00':
+            out[t[:5]] = {'open': b.get('open'), 'close': b.get('close')}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out))
+    return out
+
+
+def _px(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v > 0 else None
+
+
+def price_at(b, hhmm):
+    """The close of the last bar that starts before hhmm (from 09:30); with no
+    trade by then, the open of the first bar at or after it; else None."""
+    keys = sorted(b)
+    before = [k for k in keys if k < hhmm and _px((b[k] or {}).get('close'))]
+    if before:
+        return _px(b[before[-1]]['close'])
+    after = [k for k in keys if k >= hhmm and _px((b[k] or {}).get('open'))]
+    return _px(b[after[0]]['open']) if after else None
+
+
+def marks(b):
+    """The open, the prices at 09:31, 09:32, 09:35, 09:45, 09:50 and the close."""
+    keys = [k for k in sorted(b) if _px((b[k] or {}).get('open'))]
+    out = {'open': _px(b[keys[0]]['open']) if keys else None}
+    for name, t in MARKS:
+        out[name] = price_at(b, t)
+    return out
+
+
+def entry_outcomes(side, stock, market):
+    """Each leg against XIU and raw, signed by the side; d = 09:31 -> close
+    minus 09:50 -> close (what entering at 09:31 instead of 09:50 changes)."""
+    s = 1 if side == 'LONG' else -1
+    out = {}
+    for name, (a, b) in LEGS.items():
+        if None not in (stock.get(a), stock.get(b), market.get(a), market.get(b)):
+            r = stock[b] / stock[a] - 1
+            out[name] = round(s * (r - (market[b] / market[a] - 1)) * 100, 4)
+            out[name + '_raw'] = round(s * r * 100, 4)
+    if 'e0931' in out and 'e0950' in out:
+        out['d'] = round(out['e0931'] - out['e0950'], 4)
+    return out
+
+
+def wmean(xs):
+    """(mean, se, t) of weighted values clustered by session: xs = [(session, value, weight)]."""
+    W = sum(w for _, _, w in xs)
+    if len(xs) < 2 or W <= 0:
+        return None, None, None
+    m = sum(v * w for _, v, w in xs) / W
+    g = collections.defaultdict(float)
+    for s, v, w in xs:
+        g[s] += w * (v - m)
+    G = len(g)
+    if G < 2:
+        return m, None, None
+    se = math.sqrt(sum(x * x for x in g.values()) / W ** 2 * G / (G - 1))
+    return m, se, (m / se if se else None)
+
+
+def wflip_p(xs, observed, rng):
+    """Sign-flip placebo on a weighted mean, each session flipped whole; one-sided."""
+    W = sum(w for _, _, w in xs)
+    by = collections.defaultdict(float)
+    for s, v, w in xs:
+        by[s] += w * v
+    sums, hits = list(by.values()), 0
+    for _ in range(DRAWS):
+        m = sum(x if rng.random() < 0.5 else -x for x in sums) / W
+        hits += (m >= observed) if observed >= 0 else (m <= observed)
+    return round(hits / DRAWS, 4)
+
+
+def whalves(xs):
+    days = sorted({s for s, _, _ in xs})
+    h = len(days) // 2
+    first, second = set(days[:h]), set(days[h:])
+    return [wmean([x for x in xs if x[0] in first])[0], wmean([x for x in xs if x[0] in second])[0]]
+
+
+def wdescribe(rows, key):
+    """Weighted share right and clustered mean of `key` over rows carrying 'w'."""
+    xs = [(r['session'], r[key], r.get('w', 1.0)) for r in rows if r.get(key) is not None]
+    m, se, t = wmean(xs)
+    W = sum(w for _, _, w in xs)
+    return {'n': len(xs), 'weight': round(W, 2),
+            'hit': round(sum(w for _, v, w in xs if v > 0) / W, 3) if W else None,
+            'mean': None if m is None else round(m, 4), 't': None if t is None else round(t, 2),
+            'sessions': len({s for s, _, _ in xs})}
+
+
+def entry_verdict(s1, s2, rng):
+    """Amendment 2's bar. s1, s2 = [(session, d, weight)]."""
+    m, se, t = wmean(s1)
+    m2, se2, t2 = wmean(s2)
+    if m is None or se is None:
+        return {'status': 'TOO_FEW', 'calls': len(s1)}
+    p = wflip_p(s1, m, rng)
+    hv = whalves(s1)
+    planted = ENTRY_PLANT / se
+    if planted < 3:
+        status = 'UNDERPOWERED'
+    elif (t >= 3 and p < 0.01 and all(h is not None and h > 0 for h in hv)
+          and m2 is not None and m2 > 0):
+        status = 'EARLIER_BETTER'
+    elif (t <= -3 and p < 0.01 and all(h is not None and h < 0 for h in hv)
+          and m2 is not None and m2 < 0):
+        status = 'EARLIER_WORSE'
+    else:
+        status = 'NOT_SHOWN'
+    return {'status': status, 'mean': round(m, 4), 'se': round(se, 4), 't': round(t, 2),
+            'placebo_p': p, 'halves': [None if h is None else round(h, 4) for h in hv],
+            't_planted': round(planted, 2), 'calls': len(s1),
+            'sessions': len({s for s, _, _ in s1}),
+            'live': {'mean': None if m2 is None else round(m2, 4),
+                     't': None if t2 is None else round(t2, 2), 'calls': len(s2),
+                     'sessions': len({s for s, _, _ in s2})}}
+
+
+def fetch_marks(pairs):
+    """{(ticker, session): marks}; a pair FMP cannot answer is counted, not guessed."""
+    failed = collections.Counter()
+
+    def one(pair):
+        try:
+            return pair, marks(bars1(*pair))
+        except Exception as exc:          # counted below; the pair has no outcome
+            failed[type(exc).__name__] += 1
+            return pair, None
+    with cf.ThreadPoolExecutor(8) as pool:
+        got = dict(pool.map(one, sorted(pairs)))
+    return got, dict(failed)
+
+
+def entry():
+    """The one look of amendment 2; refuses a second."""
+    if ENTRY_OUT.exists():
+        sys.exit(f'{ENTRY_OUT.name} exists: the one look was taken')
+    pinned = json.loads(CALLS.read_text())
+    evs, _ = gather()
+    first = {}
+    for s in evs:
+        for e in evs[s]:
+            at = min(dt.datetime.fromisoformat(r['published_at']).astimezone(N.ET) for r in e['releases'])
+            first[e['id']] = at
+    ledger = N.read()
+    live = {}
+    for r in ledger:
+        if (r.get('arm') in ('preopen', 'full') and not N.deal_closed(r.get('title'))
+                and LIVE_FIRST <= r.get('session', '') <= LIVE_LAST):
+            live.setdefault((r['arm'], r['session'], r['ticker']), r)
+
+    pairs = {(e['ticker'], s) for s, v in pinned['sessions'].items() for e in v['events']}
+    pairs |= {(t, s) for (_, s, t) in live}
+    pairs |= {(MARKET, s) for s in pinned['sessions']} | {(MARKET, s) for (_, s, _) in live}
+    px, failed = fetch_marks(pairs)
+
+    def out_for(side, t, s):
+        st, mk = px.get((t, s)), px.get((MARKET, s))
+        return entry_outcomes(side, st, mk) if st and mk else {}
+
+    s1_rows, per_read, all_a1, kept, dropped = [], {a: [] for a in ASKS}, [], 0, 0
+    for s, v in sorted(pinned['sessions'].items()):
+        cut = dt.datetime.combine(dt.date.fromisoformat(s), EARLY_READ, tzinfo=N.ET)
+        for e in v['events']:
+            if e['deal_closed']:
+                continue
+            if e['id'] not in first or first[e['id']] >= cut:
+                dropped += 1
+                continue
+            kept += 1
+            for a in ASKS:
+                c = v['asks'][a]['calls'].get(e['id'])
+                if not c:
+                    continue
+                o = out_for(c['side'], e['ticker'], s)
+                row = dict(session=s, ticker=e['ticker'], side=c['side'], read=a, w=1 / len(ASKS), **o)
+                if a == 'A1':
+                    all_a1.append(dict(row, w=1.0))
+                if is_flag(c):
+                    s1_rows.append(row)
+                    per_read[a].append(dict(row, w=1.0))
+    s2_rows, s3_rows = [], []
+    for (arm, s, t), r in sorted(live.items()):
+        if not is_flag(r):
+            continue
+        row = dict(session=s, ticker=t, side=r['side'], w=1.0, **out_for(r['side'], t, s))
+        if arm == 'preopen' and PREOPEN_LIVE[0] <= s <= PREOPEN_LIVE[1]:
+            s2_rows.append(row)
+        elif arm == 'full' and r.get('w945') not in ('', None):
+            s3_rows.append(dict(row, ledger_w945=float(r['w945'])))
+
+    xs1 = [(r['session'], r['d'], r['w']) for r in s1_rows if r.get('d') is not None]
+    xs2 = [(r['session'], r['d'], 1.0) for r in s2_rows if r.get('d') is not None]
+    verdict = entry_verdict(xs1, xs2, random.Random(SEED))
+
+    keys = ('e0931', 'e0932', 'eopen', 'e0935', 'e0945', 'e0950', 'first_minute', 'd', 'e0931_raw', 'e0950_raw')
+    oos_check = []
+    for r in all_a1:
+        five = legs(bars(r['ticker'], r['session'])) if (CACHE / 'bars' / f"{r['ticker']}_{r['session']}.json").exists() else None
+        mk5 = legs(bars(MARKET, r['session'])) if (CACHE / 'bars' / f"{MARKET}_{r['session']}.json").exists() else None
+        if five and mk5 and r.get('e0945') is not None:
+            w5 = outcomes(r['side'], five, mk5).get('w945')
+            if w5 is not None:
+                oos_check.append(abs(w5 - r['e0945']))
+    live_check = [abs(r['ledger_w945'] - r['e0945']) for r in s3_rows if r.get('e0945') is not None]
+    result = {
+        'registered': REGISTERED + ' (amendment 2)', 'run_at': dt.datetime.now(N.ET).isoformat(timespec='seconds'),
+        'verdict': verdict,
+        'population': {'s1_events_kept': kept, 's1_events_after_0920': dropped,
+                       's1_flagged_rows': len(s1_rows), 's1_rows_with_d': len(xs1),
+                       's2_flagged': len(s2_rows), 's2_with_d': len(xs2), 's3_flagged': len(s3_rows),
+                       'bars_failed': failed,
+                       'pairs_without_bars': sum(1 for k, v in px.items() if not v)},
+        'data_check': {'oos_09:45_one_minute_vs_five_minute_median_abs': round(statistics.median(oos_check), 4) if oos_check else None,
+                       'oos_compared': len(oos_check),
+                       'live_09:45_one_minute_vs_ledger_median_abs': round(statistics.median(live_check), 4) if live_check else None,
+                       'live_compared': len(live_check)},
+        'descriptive': {
+            's1_pooled': {k: wdescribe(s1_rows, k) for k in keys},
+            's1_each_read': {a: {k: wdescribe(per_read[a], k) for k in ('e0931', 'e0950', 'd', 'first_minute')} for a in ASKS},
+            's1_all_calls_A1': {k: wdescribe(all_a1, k) for k in ('e0931', 'e0950', 'd', 'first_minute')},
+            's1_long': wdescribe([r for r in s1_rows if r['side'] == 'LONG'], 'd'),
+            's1_short': wdescribe([r for r in s1_rows if r['side'] == 'SHORT'], 'd'),
+            's2_live_preopen': {k: wdescribe(s2_rows, k) for k in keys},
+            's3_live_full_in_sample': {k: wdescribe(s3_rows, k) for k in keys}}}
+    ENTRY_OUT.write_text(json.dumps(result, indent=1, ensure_ascii=False))
+    print(json.dumps({'verdict': verdict, 'population': result['population'], 'data_check': result['data_check']}, indent=1))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = p.add_mutually_exclusive_group(required=True)
@@ -756,11 +1014,14 @@ def main(argv=None):
     g.add_argument('--ask', action='store_true')
     g.add_argument('--run', action='store_true')
     g.add_argument('--forward', action='store_true', help='amendment 1: the open entry, from the ledger')
+    g.add_argument('--entry', action='store_true', help='amendment 2: the 09:31 entry on history (one look)')
     a = p.parse_args(argv)
     if a.count:
         count()
     elif a.ask:
         ask()
+    elif a.entry:
+        entry()
     elif a.forward:
         print(json.dumps(forward(), indent=1))
     else:

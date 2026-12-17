@@ -138,3 +138,64 @@ def test_the_forward_open_entry_reads_a_planted_stretch(tmp_path):
     assert got['mean'] == pytest.approx(0.5, abs=0.06)
     gone = T.forward(_ledger(tmp_path, 60, 0.0, seed=1))
     assert gone['status'] in ('SHORT', 'UNDERPOWERED')
+
+
+# ── amendment 2: the 09:31 entry ─────────────────────────────────────────────
+
+def test_price_at_takes_the_last_trade_before_the_minute():
+    b = {'09:30': {'open': 10.0, 'close': 10.1}, '09:32': {'open': 10.2, 'close': 10.3}}
+    assert T.price_at(b, '09:31') == pytest.approx(10.1)      # the 09:30 bar's close
+    assert T.price_at(b, '09:33') == pytest.approx(10.3)
+    assert T.price_at(b, '09:30') == pytest.approx(10.0)      # nothing before: the first open
+    thin = {'09:41': {'open': 5.0, 'close': 5.1}}
+    assert T.price_at(thin, '09:31') == pytest.approx(5.0)    # no trade by 09:31: fills at the first
+    assert T.price_at(thin, '09:50') == pytest.approx(5.1)
+    assert T.price_at({}, '09:31') is None
+    m = T.marks(b)
+    assert m['open'] == pytest.approx(10.0) and m['0931'] == pytest.approx(10.1)
+
+
+def test_the_entry_difference_is_signed_and_net_of_the_market():
+    stock = {'open': 10.0, '0931': 10.1, '0932': 10.1, '0935': 10.1, '0945': 10.2, '0950': 10.2, 'close': 10.4}
+    flat = {k: 100.0 for k in stock}
+    long_ = T.entry_outcomes('LONG', stock, flat)
+    assert long_['e0931'] == pytest.approx((10.4 / 10.1 - 1) * 100, abs=1e-3)
+    assert long_['e0950'] == pytest.approx((10.4 / 10.2 - 1) * 100, abs=1e-3)
+    assert long_['d'] == pytest.approx(long_['e0931'] - long_['e0950'], abs=1e-3)
+    assert long_['first_minute'] == pytest.approx(1.0, abs=1e-3)
+    short = T.entry_outcomes('SHORT', stock, flat)
+    assert short['d'] == pytest.approx(-long_['d'], abs=1e-3)
+    moved = dict(flat, close=101.0)                            # the market +1% from 09:31 and 09:50
+    assert T.entry_outcomes('LONG', stock, moved)['e0931'] == pytest.approx(long_['e0931'] - 1.0, abs=1e-3)
+
+
+def test_a_weighted_mean_with_equal_weights_is_the_clustered_mean():
+    rng = random.Random(3)
+    xs = [(f's{i % 7}', rng.gauss(0.2, 1.0)) for i in range(70)]
+    m, se, t = T.wmean([(s, v, 1 / 3) for s, v in xs])
+    m0, se0, t0 = T.clustered_mean(xs)
+    assert m == pytest.approx(m0) and se == pytest.approx(se0) and t == pytest.approx(t0)
+
+
+def _entry_rows(effect, sessions=60, per=4, seed=0):
+    rng = random.Random(seed)
+    return [(f'2026-08-{s:03d}', rng.gauss(effect, 0.3), 1 / 3) for s in range(sessions) for _ in range(per)]
+
+
+def test_the_entry_bar_reads_better_worse_and_underpowered():
+    rng = lambda: random.Random(T.SEED)
+    live_up = [(f'2026-11-{s:02d}', 0.2, 1.0) for s in range(10)]
+    live_down = [(f'2026-11-{s:02d}', -0.2, 1.0) for s in range(10)]
+    assert T.entry_verdict(_entry_rows(0.6), live_up, rng())['status'] == 'EARLIER_BETTER'
+    assert T.entry_verdict(_entry_rows(0.6), live_down, rng())['status'] == 'NOT_SHOWN'
+    assert T.entry_verdict(_entry_rows(-0.6), live_down, rng())['status'] == 'EARLIER_WORSE'
+    noisy = [(s, v * 20, w) for s, v, w in _entry_rows(0.6, sessions=6)]
+    assert T.entry_verdict(noisy, live_up, rng())['status'] == 'UNDERPOWERED'
+
+
+def test_the_entry_look_refuses_a_second(tmp_path, monkeypatch):
+    out = tmp_path / 'entry.json'
+    out.write_text('{}')
+    monkeypatch.setattr(T, 'ENTRY_OUT', out)
+    with pytest.raises(SystemExit, match='one look was taken'):
+        T.entry()

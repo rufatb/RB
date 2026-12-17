@@ -304,3 +304,82 @@ session with such a call, on the first 60.
 
 **What it changes:** nothing until then. Moving the entry to the open needs the
 list before 09:30 and is the owner's decision.
+
+## Amendment 2: the 09:31 entry, on history (registered 2026-12-16 at about 22:20 ET, before any 09:31 price is read)
+
+**Why.** The owner, after the one look: "Buy at the open instead of ~09:50 test
+this one … update early to enter at 9:31". Today they enter the trade list
+after the 09:48 email, at about 09:50. Only the 09:20 pre-open read exists
+before the open, so an entry at 09:31 means the 09:20 read's flagged calls.
+
+**Seen before writing this (not blind):**
+
+* Open → 09:45 for the flagged calls:
+  * July–Sept: +0.45%, +0.23% and +0.10% on the three reads;
+  * live FULL arm: +0.44%;
+  * live pre-open read: +0.43% from the open against +0.18% from 09:45.
+* **Never computed:** the stretch from 09:31 to 09:50. The first minute after
+  the open may hold most of it.
+
+**The populations.**
+
+* **S1, July–Sept, out of sample.** The three pinned reads.
+  * Events whose first release came before 09:20 (a 09:20 read would have
+    seen them), not deal-closed.
+  * Each read's flagged calls, each weighted one third: the expectation of
+    one read, which is what a morning gets. The weights are chosen before any
+    09:31 price, and they lower A1's estimate rather than raise it.
+* **S2, live.** `data/news_calls.csv`, arm `preopen` (the 09:20 read),
+  2026-10-27 → 2026-12-16, flagged, not deal-closed. One read a day, as it
+  would run.
+
+**Prices.** FMP one-minute bars, labelled by the minute's start, ET. XIU.TO is
+the market.
+
+* The price at time T is the close of the last bar before T, from 09:30 on.
+  With no trade by then, it is the open of the first bar after T.
+* The open is the first bar's open.
+* The close is the price at 16:00.
+
+**The statistic.**
+
+* For each call, d = (09:31 → close) − (09:50 → close). Each leg is the
+  stock's return minus XIU's, signed by the call's side.
+* d is what entering at 09:31 instead of 09:50 changes on the trade.
+* The weighted mean is clustered by session.
+
+**The bar** (`tradelist_replay.py --entry`, one look; it refuses a second):
+
+* **EARLIER_BETTER** needs all of:
+  * on S1, t ≥ 3;
+  * on S1, a sign-flip placebo p < 0.01, one-sided (10,000 draws at seed 163,
+    each session flipped whole);
+  * both halves of S1's sessions positive;
+  * S2's estimate positive.
+* **EARLIER_WORSE:** the mirror, at t ≤ −3 with both halves and S2 negative.
+  The owner is told the early entry would have cost.
+* **UNDERPOWERED:** a planted 0.25% shows below t = 3 on S1. It is read
+  first.
+* **NOT_SHOWN:** anything else.
+
+**Beside it** (descriptive):
+
+* The hit rate and mean from 09:31, 09:32 (an email read at 09:31:30), the
+  open, 09:45 and 09:50.
+* The open → 09:31 first minute.
+* Each read alone, and all calls.
+* LONG against SHORT.
+* The live FULL arm's flagged calls (in sample).
+
+**Caveats, said now.**
+
+* Spreads are wider in the first minutes, and FMP keeps no historical quotes,
+  so no extra cost is measured.
+* The 09:20 read misses releases from 09:20 to 09:30: 6 of 231 live events
+  since 10-27.
+
+**What it changes:** nothing live. Amendment 1 runs on.
+
+* EARLIER_BETTER goes to the owner as a proposal: the 09:20 read's flagged
+  calls in the 09:31 email.
+* Whatever it reads, the owner is told.
