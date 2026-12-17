@@ -78,6 +78,25 @@ its flagged calls in the email's order (`news_desk.trade_list`), frozen with the
 - Display and export only: no call, ledger row, flag or order changes, and a section
   from before renders and exports as it did (`news_desk.TRADE_LIST = False` restores it).
 
+The early list (day-163c, the owner's request of 2026-12-16: "update early to enter at
+9:31"). Only the news desk's 09:20 read (arm `preopen`, `morning_full.sh`) exists before
+the open, so from the 12-17 morning:
+- The 09:31 email (`council_flash.py --open-check`) leads with "★ Trade list for an entry
+  now": that read's flagged calls (`news_desk.early_list`: the same rule, the email's
+  order, never a closed takeover), each with where it opened and stands against the prior
+  close. A name on it is not repeated among the release reads. The email now sends when
+  this list is all there is. A read that did not run, or flagged nothing, is said.
+- The 09:48 email's Part 6 adds one line under the table (`news_desk.early_line`, frozen
+  as `trade['early']`): which of the 09:31 names the 09:32 read flags again, turns, drops
+  or adds. It names tickers only, never a confidence, so `verify_render` still reads the
+  table alone.
+- Display only: the trade list, the website export (still at 09:46), the ledger and
+  every test are unchanged. `council_flash.EARLY_TRADE = False` and
+  `news_desk.EARLY_TRADE = False` restore both emails.
+- On history the 09:31 entry added +0.25% a call over 09:50 (July–September, t = 2.44)
+  and +0.36% live since 10-27 (t = 2.11): UNDERPOWERED as registered
+  (`PREREGISTER_day163c_tradelist.md`, amendment 2); amendment 1 judges it forward.
+
 Issuer text (day-157, 2026-12-02): newswire.ca refuses its release pages to
 this host, so a CNW release is verified from FMP's copy of the same release:
 FMP's press row at the same address or, since FMP's copies sit on PR Newswire,

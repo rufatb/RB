@@ -102,6 +102,22 @@ def _pre_day163_trade_list(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _pre_day163c_early_list(request, monkeypatch):
+    """Day-163c (owner, 2026-12-16): the news desk's 09:20 read's flagged calls go first in
+    the 09:31 email (`council_flash.EARLY_TRADE`), and the 09:48 email says in one line how
+    the later list compares (`news_desk.EARLY_TRADE`). The suite was written before it, so
+    every test runs with both off unless it is marked `day163c`
+    (tests/test_early_trade_list.py): a pre-open row recorded tomorrow in the real ledger
+    must not change today's fixture."""
+    if request.node.get_closest_marker('day163c'):
+        return
+    import council_flash
+    import news_desk
+    monkeypatch.setattr(council_flash, 'EARLY_TRADE', False)
+    monkeypatch.setattr(news_desk, 'EARLY_TRADE', False)
+
+
+@pytest.fixture(autouse=True)
 def _pre_day150_rules(request, monkeypatch):
     """Day-150 (owner, 2026-11-10) changed three switches for the morning of
     2026-11-11: a quality floor on Claude's Top 2 (`council.FLOOR`), one

@@ -1086,12 +1086,73 @@ TRADE = 'day163'
 def with_trade(edition, state_dir, now, path=LEDGER):
     """Every edition, READY included, with the research arm's whole section and the
     trade list drawn from it. A failure to read the desk is named and never costs
-    the edition."""
+    the edition. Day-163c: the 09:20 read's list, sent at 09:31, is frozen beside it."""
     try:
         research = dict(research_section(state_dir, now, path), version=RESEARCH)
     except Exception as exc:
         research = {'version': RESEARCH, 'error': type(exc).__name__, 'calls': []}
-    return dict(edition, research=research, trade=trade_list(research))
+    trade = trade_list(research)
+    if EARLY_TRADE:
+        early = early_list(now.date().isoformat(), path)
+        if early is not None:
+            trade = dict(trade, early={'version': EARLY, 'calls': early})
+    return dict(edition, research=research, trade=trade)
+
+
+# Day-163c (owner, 2026-12-16): "update early to enter at 9:31". Only the 09:20
+# pre-open read exists before the open, so its flagged calls go first in the 09:31
+# email (`council_flash.EARLY_TRADE`), and the 09:48 email says in one line how the
+# later 09:32 read compares. Display only: the trade list, the ledger, the flag and
+# its forward tests are unchanged. On history the 09:31 entry beat the 09:50 one by
+# +0.25% a call (July-September, t = 2.44) and +0.36% since Oct 27 (t = 2.11), short
+# of its registered bar (PREREGISTER_day163c_tradelist.md, amendment 2).
+EARLY = 'day163c'
+EARLY_TRADE = True
+
+
+def early_list(session, path=LEDGER):
+    """The 09:20 read's flagged calls for `session` (arm `preopen`), in the email's
+    order, never a closed takeover; None when that read left no row today. Never
+    raises: a ledger that cannot be read gives None."""
+    try:
+        rows = {}
+        for r in read(path):
+            if r.get('arm') == PREOPEN_ARM and r.get('session') == session:
+                rows.setdefault(r['ticker'], r)
+        if not rows:
+            return None
+        return [{'side': r['side'], 'ticker': r['ticker'], 'confidence': float(r['confidence']),
+                 'material': True, 'title': r.get('title'), 'first_at': r.get('first_at'),
+                 'reason': r.get('reason'), 'asked_at': r.get('asked_at')}
+                for r in sorted(rows.values(), key=order_key)
+                if clears_bar(r) and not deal_closed(r.get('title'))]
+    except Exception:
+        return None
+
+
+def early_line(early, calls):
+    """How this list compares with the 09:20 read's list the 09:31 email carried.
+    Tickers only, never a confidence beside one, so `verify_render` reads the table
+    alone."""
+    if not early:
+        return 'The 09:31 email had no trade list: no call cleared the flag in the 09:20 read.'
+    later = {c['ticker']: c['side'] for c in calls}
+    first = {c['ticker'] for c in early}
+    again = [c['ticker'] for c in early if later.get(c['ticker']) == c['side']]
+    other = [c['ticker'] for c in early if later.get(c['ticker']) not in (None, c['side'])]
+    dropped = [c['ticker'] for c in early if c['ticker'] not in later]
+    added = [c['ticker'] for c in calls if c['ticker'] not in first]
+    parts = ["The 09:31 email's list (the 09:20 read, for an entry at the open): "
+             + ', '.join(f"{c['side']} {c['ticker']}" for c in early) + '.']
+    if again:
+        parts.append('Flagged again at 09:32: ' + ', '.join(again) + '.')
+    if other:
+        parts.append('Read the other way at 09:32: ' + ', '.join(other) + '.')
+    if dropped:
+        parts.append('Not flagged at 09:32: ' + ', '.join(dropped) + '.')
+    if added:
+        parts.append('New at 09:32, too late for the open: ' + ', '.join(added) + '.')
+    return ' '.join(parts)
 
 
 def trade_list(research):
@@ -1183,6 +1244,9 @@ def trade_lines(sec, concise=False):
         if (c['ticker'], flip) in other and (c['ticker'], c['side']) not in other:
             out.append(f"⚠ {c['side']} {c['ticker']}: the separate full-text check read it the other way "
                        f"({flip}), on the full report.")
+    early = trade.get('early')                   # day-163c: the list the 09:31 email carried
+    if isinstance(early, dict) and early.get('version') == EARLY:
+        out.append(early_line(early.get('calls') or [], calls))
     bar = research.get('bar')
     bar = bar if isinstance(bar, dict) and bar.get('version') == BAR else None
     if bar and concise:                          # day-163b: the email's record is one short line

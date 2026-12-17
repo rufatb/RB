@@ -1,0 +1,443 @@
+{
+ "registered": "PREREGISTER_day163c_tradelist.md (amendment 2)",
+ "run_at": "2026-12-16T22:17:17-05:00",
+ "verdict": {
+  "status": "UNDERPOWERED",
+  "mean": 0.2481,
+  "se": 0.1018,
+  "t": 2.44,
+  "placebo_p": 0.0086,
+  "halves": [
+   0.0831,
+   0.4387
+  ],
+  "t_planted": 2.46,
+  "calls": 569,
+  "sessions": 61,
+  "live": {
+   "mean": 0.3609,
+   "t": 2.11,
+   "calls": 122,
+   "sessions": 33
+  }
+ },
+ "population": {
+  "s1_events_kept": 412,
+  "s1_events_after_0920": 3,
+  "s1_flagged_rows": 569,
+  "s1_rows_with_d": 569,
+  "s2_flagged": 122,
+  "s2_with_d": 122,
+  "s3_flagged": 150,
+  "bars_failed": {},
+  "pairs_without_bars": 0
+ },
+ "data_check": {
+  "oos_09:45_one_minute_vs_five_minute_median_abs": 0.0,
+  "oos_compared": 398,
+  "live_09:45_one_minute_vs_ledger_median_abs": 0.0,
+  "live_compared": 150
+ },
+ "descriptive": {
+  "s1_pooled": {
+   "e0931": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.536,
+    "mean": 0.2749,
+    "t": 1.73,
+    "sessions": 61
+   },
+   "e0932": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.531,
+    "mean": 0.229,
+    "t": 1.52,
+    "sessions": 61
+   },
+   "eopen": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.52,
+    "mean": 0.3067,
+    "t": 1.84,
+    "sessions": 61
+   },
+   "e0935": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.51,
+    "mean": 0.1899,
+    "t": 1.3,
+    "sessions": 61
+   },
+   "e0945": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.492,
+    "mean": 0.0835,
+    "t": 0.59,
+    "sessions": 61
+   },
+   "e0950": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.483,
+    "mean": 0.0268,
+    "t": 0.18,
+    "sessions": 61
+   },
+   "first_minute": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.497,
+    "mean": 0.0298,
+    "t": 0.57,
+    "sessions": 61
+   },
+   "d": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.564,
+    "mean": 0.2481,
+    "t": 2.44,
+    "sessions": 61
+   },
+   "e0931_raw": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.538,
+    "mean": 0.2278,
+    "t": 1.42,
+    "sessions": 61
+   },
+   "e0950_raw": {
+    "n": 569,
+    "weight": 189.67,
+    "hit": 0.471,
+    "mean": 0.0124,
+    "t": 0.08,
+    "sessions": 61
+   }
+  },
+  "s1_each_read": {
+   "A1": {
+    "e0931": {
+     "n": 192,
+     "weight": 192.0,
+     "hit": 0.547,
+     "mean": 0.4284,
+     "t": 2.59,
+     "sessions": 57
+    },
+    "e0950": {
+     "n": 192,
+     "weight": 192.0,
+     "hit": 0.505,
+     "mean": 0.0683,
+     "t": 0.47,
+     "sessions": 57
+    },
+    "d": {
+     "n": 192,
+     "weight": 192.0,
+     "hit": 0.562,
+     "mean": 0.3601,
+     "t": 3.38,
+     "sessions": 57
+    },
+    "first_minute": {
+     "n": 192,
+     "weight": 192.0,
+     "hit": 0.521,
+     "mean": 0.0825,
+     "t": 1.22,
+     "sessions": 57
+    }
+   },
+   "A2": {
+    "e0931": {
+     "n": 189,
+     "weight": 189.0,
+     "hit": 0.529,
+     "mean": 0.1631,
+     "t": 0.83,
+     "sessions": 57
+    },
+    "e0950": {
+     "n": 189,
+     "weight": 189.0,
+     "hit": 0.471,
+     "mean": -0.0191,
+     "t": -0.11,
+     "sessions": 57
+    },
+    "d": {
+     "n": 189,
+     "weight": 189.0,
+     "hit": 0.571,
+     "mean": 0.1822,
+     "t": 1.3,
+     "sessions": 57
+    },
+    "first_minute": {
+     "n": 189,
+     "weight": 189.0,
+     "hit": 0.487,
+     "mean": 0.0342,
+     "t": 0.47,
+     "sessions": 57
+    }
+   },
+   "A3": {
+    "e0931": {
+     "n": 188,
+     "weight": 188.0,
+     "hit": 0.532,
+     "mean": 0.2305,
+     "t": 1.28,
+     "sessions": 59
+    },
+    "e0950": {
+     "n": 188,
+     "weight": 188.0,
+     "hit": 0.473,
+     "mean": 0.0307,
+     "t": 0.18,
+     "sessions": 59
+    },
+    "d": {
+     "n": 188,
+     "weight": 188.0,
+     "hit": 0.559,
+     "mean": 0.1998,
+     "t": 1.47,
+     "sessions": 59
+    },
+    "first_minute": {
+     "n": 188,
+     "weight": 188.0,
+     "hit": 0.484,
+     "mean": -0.0284,
+     "t": -0.48,
+     "sessions": 59
+    }
+   }
+  },
+  "s1_all_calls_A1": {
+   "e0931": {
+    "n": 412,
+    "weight": 412.0,
+    "hit": 0.534,
+    "mean": 0.2116,
+    "t": 1.72,
+    "sessions": 62
+   },
+   "e0950": {
+    "n": 412,
+    "weight": 412.0,
+    "hit": 0.498,
+    "mean": -0.0296,
+    "t": -0.3,
+    "sessions": 62
+   },
+   "d": {
+    "n": 412,
+    "weight": 412.0,
+    "hit": 0.544,
+    "mean": 0.2412,
+    "t": 3.29,
+    "sessions": 62
+   },
+   "first_minute": {
+    "n": 412,
+    "weight": 412.0,
+    "hit": 0.519,
+    "mean": 0.0568,
+    "t": 1.63,
+    "sessions": 62
+   }
+  },
+  "s1_long": {
+   "n": 434,
+   "weight": 144.67,
+   "hit": 0.571,
+   "mean": 0.1939,
+   "t": 1.55,
+   "sessions": 59
+  },
+  "s1_short": {
+   "n": 135,
+   "weight": 45.0,
+   "hit": 0.541,
+   "mean": 0.4222,
+   "t": 1.76,
+   "sessions": 41
+  },
+  "s2_live_preopen": {
+   "e0931": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.566,
+    "mean": 0.6031,
+    "t": 2.15,
+    "sessions": 33
+   },
+   "e0932": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.549,
+    "mean": 0.5662,
+    "t": 1.98,
+    "sessions": 33
+   },
+   "eopen": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.574,
+    "mean": 0.4883,
+    "t": 1.77,
+    "sessions": 33
+   },
+   "e0935": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.582,
+    "mean": 0.3892,
+    "t": 1.4,
+    "sessions": 33
+   },
+   "e0945": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.525,
+    "mean": 0.2133,
+    "t": 0.93,
+    "sessions": 33
+   },
+   "e0950": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.566,
+    "mean": 0.2422,
+    "t": 1.22,
+    "sessions": 33
+   },
+   "first_minute": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.418,
+    "mean": -0.1148,
+    "t": -1.71,
+    "sessions": 33
+   },
+   "d": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.475,
+    "mean": 0.3609,
+    "t": 2.11,
+    "sessions": 33
+   },
+   "e0931_raw": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.566,
+    "mean": 0.6033,
+    "t": 1.83,
+    "sessions": 33
+   },
+   "e0950_raw": {
+    "n": 122,
+    "weight": 122.0,
+    "hit": 0.566,
+    "mean": 0.191,
+    "t": 0.78,
+    "sessions": 33
+   }
+  },
+  "s3_live_full_in_sample": {
+   "e0931": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.647,
+    "mean": 0.9863,
+    "t": 4.37,
+    "sessions": 47
+   },
+   "e0932": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.627,
+    "mean": 0.9781,
+    "t": 4.23,
+    "sessions": 47
+   },
+   "eopen": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.667,
+    "mean": 0.9973,
+    "t": 4.47,
+    "sessions": 47
+   },
+   "e0935": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.627,
+    "mean": 0.8617,
+    "t": 4.06,
+    "sessions": 47
+   },
+   "e0945": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.6,
+    "mean": 0.6516,
+    "t": 3.7,
+    "sessions": 47
+   },
+   "e0950": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.62,
+    "mean": 0.6448,
+    "t": 3.99,
+    "sessions": 47
+   },
+   "first_minute": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.487,
+    "mean": 0.0109,
+    "t": 0.15,
+    "sessions": 47
+   },
+   "d": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.573,
+    "mean": 0.3415,
+    "t": 2.04,
+    "sessions": 47
+   },
+   "e0931_raw": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.673,
+    "mean": 1.0464,
+    "t": 4.2,
+    "sessions": 47
+   },
+   "e0950_raw": {
+    "n": 150,
+    "weight": 150.0,
+    "hit": 0.627,
+    "mean": 0.6188,
+    "t": 3.4,
+    "sessions": 47
+   }
+  }
+ }
+}

@@ -45,6 +45,46 @@
   +0.80% live, and nothing out of sample.
 * **Nothing live changes.** The trade list, its email and the day-160 forward
   test (16 of 23 since 12-09) run on unchanged.
+* **Then the owner: "Buy at the open instead of ~09:50 test this one … update
+  early to enter at 9:31".**
+  * **The test.** Amendment 2 (eeee77a), run once by `tradelist_replay.py
+    --entry` on FMP one-minute bars; `data/tradelist_day163c_entry.json`.
+  * **UNDERPOWERED, rejection #81.** Entering the 09:20 read's flagged calls at
+    09:31 instead of 09:50 added:
+    * July–Sept: +0.25% a call (t = 2.44, placebo p 0.0086, both halves);
+    * live since 10-27: +0.36% (t = 2.11).
+
+    A planted 0.25% shows only at t = 2.46.
+  * **The hit rate** from 09:31 against 09:50: 54% against 48% (July–Sept),
+    57% against 57% live. The first minute after the open is about nothing
+    (+0.03%, −0.11%).
+* **Shipped at the owner's request** (display only; `council_flash.EARLY_TRADE`,
+  `news_desk.EARLY_TRADE`, `EARLY = 'day163c'`).
+  * **The 09:31 email** leads with "★ Trade list for an entry now": the news
+    desk's 09:20 read's flagged calls (`news_desk.early_list`), each with where
+    it opened and stands.
+    * A name on it is not repeated among the release reads.
+    * It sends even when that list is all there is.
+    * A read that did not run, or flagged nothing, is said.
+  * **The 09:48 email's Part 6** adds one line (`early_line`, frozen as
+    `trade['early']`): which of the 09:31 names the 09:32 read flags again,
+    turns, drops or adds.
+    * It names tickers without confidences, so `verify_render` still reads the
+      table alone.
+    * It passed on 12-16's real state, as text, HTML and Gmail-linked HTML.
+  * **Unchanged:** the 08:50 Routine's text (the session already sends the
+    09:31 email verbatim), the trade list, the website export (it still comes
+    at 09:46), the ledger and every test.
+  * `tests/test_early_trade_list.py`: 8 tests, all failing with the change
+    reverted. `tests/conftest.py` pins both switches off unless a test is
+    marked `day163c`.
+  * **The 09:20 read** ran on 33 of 34 sessions since 10-27 (not 11-13). It
+    asks at 09:20–09:21, and misses releases from 09:20 to 09:30 (6 of 231
+    live events).
+* **The owner, the same evening:** "we dont have to skip anything i can trade
+  canadian and us and global stocks by ticker". Nothing is skipped: H3 asked
+  only whether dropping New York-listed names would help, and it would not. A
+  New York listing's own pre-market was tested on day-151: null (#66).
 
 ## Day163b — Part 6 opens with the trade list, the flagged calls alone (owner); lab item 24: NULL, rejection #79; 12-16's morning (2026-12-16)
 
@@ -5952,7 +5992,7 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **80 rejections through
+It is the running record of every change tested — **81 rejections through
 day-163c (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
@@ -5962,7 +6002,8 @@ record, day-156h; #74 a heavy-volume move against the sector, day-157; #75 a
 close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
 day-159; #77 an RSI extreme at the prior close, day-161; #78 the close at
 the session's high or low, day-162; #79 a pick on the trend's own side,
-day-163; #80 the trade list out of sample and four refinements, day-163c);
+day-163; #80 the trade list out of sample and four refinements, #81 the 09:31
+entry, day-163c);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On

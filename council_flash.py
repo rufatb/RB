@@ -713,6 +713,82 @@ def open_decision(r):
     return 'KEEP', 'nothing at the open contradicts it'
 
 
+# Day-163c (owner, 2026-12-16): "update early to enter at 9:31". The news desk's
+# 09:20 read is the only read out before the open, so its flagged calls (the trade
+# list's rule) go first in this email, each with where it opened. Display only: no
+# pick, record or rule changes; False restores the email as it was. On history the
+# 09:31 entry beat the 09:50 one by +0.25% a call (July-September, t = 2.44) and
+# +0.36% since Oct 27 (t = 2.11): short of its registered bar.
+EARLY_TRADE = True
+EARLY_NOTE = ('On history, entering the 09:20 read\'s flagged calls at 09:31 instead of 09:50 added '
+              '+0.25% a call in July–September and +0.36% since Oct 27 (against the market, to the '
+              'close): the right way in both periods, not proven yet. The 09:48 email\'s list is a '
+              'second read at 09:32; it can differ on about one call in five, and it says how.')
+MAX_EARLY = 10
+
+
+def early_today(now, path=None):
+    """The news desk's 09:20 read's flagged calls today (`news_desk.early_list`):
+    a list, or None when that read left no row today. Never raises."""
+    try:
+        import news_desk as N
+        return N.early_list(_now(now).date().isoformat(), path or N.LEDGER)
+    except Exception:
+        return None
+
+
+def early_at_open(calls, now, *, quote, atr=None):
+    """Each early call with where its Toronto listing opened and stands, signed to the call."""
+    rows = []
+    for c in (calls or [])[:MAX_EARLY]:
+        sign = 1 if c['side'] == 'LONG' else -1
+        try:
+            q = quote(c['ticker'])
+        except Exception:
+            q = None
+        at = _live(q, now)
+        row = dict(c)
+        if at is not None:
+            gap, moved = _pct(q.get('open'), q.get('previousClose')), _pct(q['price'], q.get('previousClose'))
+            a = (atr or {}).get(c['ticker'])
+            row.update(price=q['price'], at=at.strftime('%H:%M'),
+                       open_for_read=sign * gap if gap is not None else None,
+                       now_for_read=sign * moved if moved is not None else None,
+                       now_days=sign * moved / a if moved is not None and a else None)
+        rows.append(row)
+    return rows
+
+
+def _early_names(early, limit=4):
+    names = ['%s %s' % (c['side'], c['ticker']) for c in early]
+    return ', '.join(names[:limit]) + (' +%d more' % (len(names) - limit) if len(names) > limit else '')
+
+
+def early_lines(early):
+    """The 09:31 email's trade list, first: None (the read did not run) says so."""
+    if early is None:
+        return ['', '## ★ Trade list for an entry now',
+                "The news desk's 09:20 read did not run today, so there is no list for the open: the "
+                'trade list comes in the 09:48 email.']
+    if not early:
+        return ['', '## ★ Trade list for an entry now',
+                "No call cleared the flag in the news desk's 09:20 read: nothing to enter at the open."]
+    import news_desk as N
+    out = ['', "## ★ Trade list for an entry now · the news desk's 09:20 read",
+           '| Call | Own conf. | Release | Price now | Open vs prior close, for the call | Now vs prior close, for the call |',
+           '|---|---:|---|---|---|---|']
+    for c in early:
+        when = N._when(c.get('first_at'))
+        price = ('%g at %s' % (c['price'], c['at'])) if c.get('price') is not None else 'no live quote'
+        now_cell = _fmt(c.get('now_for_read')) + (
+            ' (%s)' % _days(c['now_days']) if c.get('now_days') is not None else '')
+        out.append('| %s %s | %.2f | %s%s | %s | %s | %s |' % (
+            c['side'], c['ticker'], float(c['confidence']), (when + ' · ') if when else '',
+            N._clip(c.get('title'), 80), price, _fmt(c.get('open_for_read')), now_cell))
+    out.append('Flagged = marked material with the model\'s own confidence 0.60 or more. ' + EARLY_NOTE)
+    return out
+
+
 def reads_at_open(reads, now, *, quote, atr=None):
     """Where the Toronto listing of each release read opened, signed to the read."""
     rows = []
@@ -796,14 +872,21 @@ def record_open_checks(rows, now, path=None):
     return len(new)
 
 
-def compose_open_decision(council, rows, now, section=None, reads=None):
+def compose_open_decision(council, rows, now, section=None, reads=None, early=False):
     """Day-150: the 09:31 email — one verdict per pick, and where each release
-    read opened. None when there is neither a pick nor a read to check."""
+    read opened. None when there is neither a pick nor a read to check. Day-163c:
+    `early` (the news desk's 09:20 read's flagged calls, priced) goes first; False
+    leaves the email as it was, None says the read did not run."""
     import council as K
     import email_render
     import top_picks
     reads = reads or []
-    if not rows and not reads:
+    repeated = 0
+    if early:                                 # day-163c: a name on the trade list is not shown twice
+        on = {c['ticker'] for c in early}
+        repeated = sum(1 for x in reads if x['ticker'] in on)
+        reads = [x for x in reads if x['ticker'] not in on]
+    if not rows and not reads and not early:
         return None
     now = _now(now)
     session = (council or {}).get('session') or now.date().isoformat()
@@ -812,13 +895,18 @@ def compose_open_decision(council, rows, now, section=None, reads=None):
     verdicts = ' · '.join('%s%s %s %s' % ('runner-up ' if r.get('runner_up') else '', r['decision'],
                                            r['side'], r['ticker']) for r in rows)
     if not rows:
-        verdicts = 'no pick today · %d release read%s at the open' % (len(reads), '' if len(reads) == 1 else 's')
+        verdicts = 'no pick today' + (' · %d release read%s at the open' % (len(reads), '' if len(reads) == 1 else 's')
+                                      if reads or not early else '')
     elif all(r.get('runner_up') for r in rows):
         verdicts = 'no council pick · ' + verdicts
+    if early:
+        verdicts = '★ ' + _early_names(early) + ' · ' + verdicts
     subj = 'RB Open Check — %s — %s' % (session, verdicts)
     lines = ['# RB Open Check — %s' % session,
              'Checked at %s ET against the live quote (FMP last trade). The full report follows at ~09:46.'
              % now.strftime('%H:%M')]
+    if early is not False:
+        lines += early_lines(early)
     if rows:
         lines += ['', '## The 09:00 picks at the open',
                   '| Pick | Verdict | Why | Price now | Open vs prior close, for the pick | Now vs prior close, for the pick | Against its sector fund | Wrong if | Wrong if, from here |',
@@ -854,7 +942,8 @@ def compose_open_decision(council, rows, now, section=None, reads=None):
                                                           _fmt(x.get('open_for_read')), now_cell, read_words(x)))
         lines.append('No verdict is given on a release read: its own window ended at the open. Asked the '
                      'same way on 419 past releases, the read made +0.09% from the open to the close, '
-                     'which is noise.')
+                     'which is noise.' + (' Names on the trade list above are not repeated here.'
+                                          if repeated else ''))
     lines += ['',
               '## How to read it',
               'KEEP, DROP and CAUTION are fixed rules on where the price is, not a forecast. DROP: the '
@@ -985,23 +1074,27 @@ def prepare_open(state_dir, now=None, *, quote=None):
         return 'TOO_LATE', {'reason': 'the full report is minutes away'}
     council = K.load(root, now)
     reads = reads_today(now)[0] if COMBINED else []        # day-150: the release reads are checked too
+    early = early_today(now) if COMBINED and EARLY_TRADE else False   # day-163c: the 09:20 read's list
     sat = council.get('status') in SAT
-    if not sat and not reads:
+    if not sat and not reads and not early:
         return 'NOTHING', {'reason': 'no council today, so nothing to check'}
     sec = K.top_two(council) if sat and council.get('status') != 'NO_POSITIONS' else {}
-    if not sec.get('picks') and not sec.get('runner_up') and not reads:
+    if not sec.get('picks') and not sec.get('runner_up') and not reads and not early:
         return 'NOTHING', {'reason': 'the council chose no position, so nothing to check'}
     if now.time() < OPEN_AT:
         return 'WAITING', {}
     items = (sec.get('picks') or []) + ([sec['runner_up']] if sec.get('runner_up') else [])
     quote = quote or (lambda sym: fmp_quote(sym, root))
-    atr = atr_map(root, now, {p['ticker'] for p in items} | {r['ticker'] for r in reads})
+    atr = atr_map(root, now, {p['ticker'] for p in items} | {r['ticker'] for r in reads}
+                  | {c['ticker'] for c in early or []})
     rows = check_open(council, now, quote=quote, atr=atr) if items else []
     made = None
     if COMBINED:
         try:
+            priced = early_at_open(early, now, quote=quote, atr=atr) if early else early
             made = compose_open_decision(council if sat else None, rows, now, section=sec,
-                                         reads=reads_at_open(reads, now, quote=quote, atr=atr))
+                                         reads=reads_at_open(reads, now, quote=quote, atr=atr),
+                                         early=priced)
         except Exception:                     # the new email must never cost the one it replaced
             made = None
         try:                                  # the record never costs the email

@@ -6694,3 +6694,30 @@ Read `AUDIT_day163c_tradelist.md`; summary `data/tradelist_day163c.json`.
   * The one lead, an entry at the open, is judged forward from the 09:20 read
     (amendment 1, decision at 60 sessions).
 * **Counts:** 80 rejections through day-163c; 5 adoptions.
+
+## Day-163c, amendment 2: REJECTION #81 — the 09:31 entry, on history: UNDERPOWERED; shown at the owner's request
+
+The owner asked to test buying the trade list at the open instead of after the
+09:48 email, and for an update early enough to enter at 09:31. Registered as
+amendment 2 of `PREREGISTER_day163c_tradelist.md` (eeee77a) before any 09:31
+price; run once by `tradelist_replay.py --entry` on FMP one-minute bars. Read
+`AUDIT_day163c_tradelist.md`; output `data/tradelist_day163c_entry.json`.
+* **The test.** The 09:20 read's flagged calls, entered at 09:31 against the
+  same calls entered at 09:50, against XIU, to the close.
+* **UNDERPOWERED.**
+  * July–Sept (three reads pooled, 569 rows, 61 sessions): +0.25% a call,
+    t = 2.44, placebo p 0.0086, halves +0.08% and +0.44%.
+  * Live 09:20 read since 10-27: +0.36% (t = 2.11).
+  * A planted 0.25% shows only at t = 2.46.
+* **Beside it:**
+  * the hit rate from 09:31 against 09:50: 54% against 48% (July–Sept), and
+    57% for both live, where the mean rose from +0.24% to +0.60%;
+  * the first minute after the open: +0.03% and −0.11%;
+  * the re-reads: +0.36%, +0.18% and +0.20%;
+  * all calls: +0.24%.
+* **So:** the bar does not move, and amendment 1 judges the same stretch
+  forward.
+* **Shown anyway, at the owner's request** (display only): the 09:20 read's
+  flagged calls first in the 09:31 email, and one line in the 09:48 email on
+  how the later list compares. No call, record or rule changes.
+* **Counts:** 81 rejections through day-163c; 5 adoptions.

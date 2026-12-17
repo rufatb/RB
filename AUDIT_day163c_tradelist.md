@@ -168,3 +168,85 @@ York. Flagged calls on the rest made 55 of 86 right (64%) live, against 34 of 64
   (23 of 46) against +0.88% (65 of 100). That used the 81-name map of the
   150-name list. With every name's listing read, the live split is +0.41% (34
   of 64) against +0.80% (55 of 86). Out of sample it did not hold.
+
+## Amendment 2: the 09:31 entry, on history: UNDERPOWERED (owner, 2026-12-16, about 22:50 ET)
+
+The owner, after reading the above: "Buy at the open instead of ~09:50 test
+this one … will we have enough data and everything prepared beforehand to send
+the 9:48 complete email and update early to enter at 9:31".
+
+* **How it was run.** Registered as amendment 2 (eeee77a) before any 09:31
+  price was read, then run once by `tradelist_replay.py --entry`. The output is
+  `data/tradelist_day163c_entry.json`. It read FMP one-minute bars for 864
+  stock-days, with none failed, and made no model call.
+* **Data check.** The 09:45 → close leg rebuilt from the one-minute bars
+  matched the five-minute bars (median difference 0.00%, 398 calls) and the
+  ledger (0.00%, 150 calls).
+
+### The verdict
+
+* **S1, July–Sept.** The three reads were pooled, each weighted one third.
+  Events whose first release came after 09:20 were dropped (3 of 415), leaving
+  569 flagged rows over 61 sessions.
+* **The result.** Entering at 09:31 instead of 09:50 added +0.25% a call,
+  t = 2.44.
+  * The placebo p is 0.0086.
+  * The halves were +0.08% and +0.44%.
+  * A planted 0.25% shows only at t = 2.46, so the verdict is UNDERPOWERED,
+    read first.
+* **S2, the live 09:20 read** (10-27 → 12-16, 122 flagged calls, 33 sessions):
+  +0.36% a call (t = 2.11).
+* Every other condition held. **The bar does not move:** no change is proposed
+  on this result.
+
+### The hit rate by entry time (against XIU, to the close)
+
+| Entry | Jul–Sept, one read | Live 09:20 read, Oct 27 → Dec 16 | Live 09:32 read (in sample) |
+|---|---|---|---|
+| The open | 52% right, +0.31% | 57%, +0.49% | 67%, +1.00% |
+| 09:31 | **54%, +0.27%** | **57%, +0.60%** | 65%, +0.99% |
+| 09:32 (an email read at 09:31:30) | 53%, +0.23% | 55%, +0.57% | 63%, +0.98% |
+| 09:45 (the ledger) | 49%, +0.08% | 52%, +0.21% | 60%, +0.65% |
+| 09:50 (today's practice) | 48%, +0.03% | 57%, +0.24% | 62%, +0.64% |
+
+* **The first minute after the open** moved little: +0.03% in July–Sept and
+  −0.11% live. Entering at 09:31 or 09:32 gives up almost nothing to the open
+  itself.
+* **Each read alone,** 09:31 minus 09:50:
+  * +0.36% (t = 3.38);
+  * +0.18% (t = 1.30);
+  * +0.20% (t = 1.47).
+* **All calls,** not only the flagged (the first read): +0.24% (t = 3.29). The
+  early stretch goes the way of the desk's reads in general, not of the flag
+  alone.
+* **LONG against SHORT:** +0.19% (t = 1.55), against +0.42% (t = 1.76).
+* **Raw, July–Sept:** 54% right from 09:31 against 47% from 09:50.
+
+### So
+
+* **The pattern.** In both periods the desk's calls kept moving their way
+  between the open and 09:50. An entry after the 09:48 email misses most of
+  that move, about a quarter to a third of a percent a call.
+* **Not proven at the registered bar.** It is the same stretch amendment 1
+  judges forward from 12-17, at no cost.
+* **Not measured:** the wider spreads of the first minutes. FMP keeps no
+  historical quotes.
+
+### What ships, at the owner's request (display only)
+
+* **The 09:31 email.**
+  * The news desk's 09:20 read's flagged calls go first, as "★ Trade list for
+    an entry now", each with where it opened and stands
+    (`council_flash.EARLY_TRADE`).
+  * A name on that list is not repeated among the release reads.
+  * The email now sends when that list is the only thing in it.
+* **The 09:48 email.** Part 6 adds one line saying how its 09:32 list compares
+  (`news_desk.early_line`, frozen as `trade['early']`).
+* **Unchanged:** every call, the ledger, the flag, the trade list, the website
+  export and every registered test.
+* **Can it be ready every morning?**
+  * The 09:20 read ran on 33 of the 34 sessions since 10-27; the missing one
+    was 11-13, the connector outage.
+  * It asked at 09:20–09:21 on most mornings and at 09:24–09:25 on a few.
+  * The 09:31 email is already sent from the same session at about 09:31.
+  * The 09:48 email does not wait on any of it.
