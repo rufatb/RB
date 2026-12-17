@@ -1,0 +1,213 @@
+{
+ "exported_at": "2026-12-17T09:46:29.711580-05:00",
+ "report": {
+  "generated_at": "2026-12-17T09:46:19.769963-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 4,
+    "calls": [],
+    "candidates": 27,
+    "edition": "morning",
+    "edition_id": "3205c33eb82ab13984c7afc442daf237bee6617d9759149115bd8b2ccc3999d7",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable, incomplete DeepSeek responses",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.65,
+      "first_at": "2026-12-17T08:15:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "New international multi-year contract for MDA CHORUS data from India is a positive revenue catalyst, though contract value is undisclosed.",
+      "session": "2026-12-17",
+      "side": "LONG",
+      "ticker": "MDA.TO",
+      "title": "MDA SPACE SECURES INTERNATIONAL MULTI-YEAR CONTRACT FOR MDA CHORUS™ DATA",
+      "url": "https://www.newswire.ca/news-releases/mda-space-secures-international-multi-year-contract-for-mda-chorus-tm-data-840348691.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-17T09:19:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Closing of $862.5 million trust unit offering is dilutive and likely creates near-term selling pressure on the units.",
+      "session": "2026-12-17",
+      "side": "SHORT",
+      "ticker": "CSH-UN.TO",
+      "title": "CHARTWELL ANNOUNCES CLOSING OF $862.5 MILLION TRUST UNIT OFFERING",
+      "url": "https://www.newswire.ca/news-releases/chartwell-announces-closing-of-862-5-million-trust-unit-offering-801087365.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-16T18:10:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Tender offer for Aubay is a strategic acquisition that expands CGI's presence and is likely viewed positively, though the deal is all-cash and may be partially priced in.",
+      "session": "2026-12-17",
+      "side": "LONG",
+      "ticker": "GIB-A.TO",
+      "title": "Aubay and CGI announce a proposal to combine Aubay operations with CGI",
+      "url": "https://www.newswire.ca/news-releases/aubay-and-cgi-announce-a-proposal-to-combine-aubay-operations-with-cgi-820611055.html"
+     },
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-17T08:45:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "Upsized credit facility at improved terms reflects stronger financial position and provides additional liquidity, a positive signal.",
+      "session": "2026-12-17",
+      "side": "LONG",
+      "ticker": "OGC.TO",
+      "title": "OceanaGold Refinances and Upsizes Credit Facility to $300 Million at Improved Terms",
+      "url": "https://www.newswire.ca/news-releases/oceanagold-refinances-and-upsizes-credit-facility-to-300-million-at-improved-terms-889972332.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 169,
+       "mean": -0.284,
+       "right": 77
+      },
+      "clear": {
+       "calls": 150,
+       "mean": 0.637,
+       "right": 89
+      },
+      "first": {
+       "calls": 44,
+       "mean": 0.307,
+       "right": 25
+      },
+      "forward": {
+       "below": {
+        "calls": 30,
+        "mean": -0.291,
+        "right": 14
+       },
+       "clear": {
+        "calls": 23,
+        "mean": 0.762,
+        "right": 16
+       },
+       "first": {
+        "calls": 6,
+        "mean": 1.423,
+        "right": 5
+       },
+       "others": {
+        "calls": 17,
+        "mean": 0.529,
+        "right": 11
+       },
+       "sessions": 6,
+       "t": 1.56
+      },
+      "others": {
+       "calls": 106,
+       "mean": 0.774,
+       "right": 64
+      },
+      "sessions": 46,
+      "since": "2026-10-02",
+      "t": 3.19
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-17T09:32:16.834643-05:00",
+    "status": "PARTIAL",
+    "trade_list": {
+     "calls": [
+      "LONG MDA.TO",
+      "SHORT CSH-UN.TO",
+      "LONG GIB-A.TO",
+      "LONG OGC.TO"
+     ],
+     "error": null,
+     "note": "The flagged calls alone: research_calls carries exactly these, and calls is empty.",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day163"
+    },
+    "verified_reads": [
+     {
+      "answered_at": "2026-12-17T09:32:13.105174-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-17T09:32:01.838820-05:00",
+      "confidence": 0.7,
+      "evidence_quote": "signed a multi-year contract to provide synthetic aperture radar (SAR) data from its MDA CHORUS™ constellation, including RADARSAT-2, for an undisclosed new customer in India",
+      "first_at": "2026-12-17T08:15:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the contract size is small relative to MDA's valuation or the customer is not creditworthy, the positive impact may be limited.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Securing a multi-year international contract for its SAR data demonstrates demand for MDA's satellite data services and adds to revenue backlog, which is positive for the stock.",
+      "session": "2026-12-17",
+      "side": "LONG",
+      "ticker": "MDA.TO",
+      "title": "MDA SPACE SECURES INTERNATIONAL MULTI-YEAR CONTRACT FOR MDA CHORUS™ DATA",
+      "url": "https://www.newswire.ca/news-releases/mda-space-secures-international-multi-year-contract-for-mda-chorus-tm-data-840348691.html"
+     },
+     {
+      "answered_at": "2026-12-17T09:32:13.105174-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-17T09:32:01.838820-05:00",
+      "confidence": 0.65,
+      "evidence_quote": "CGI would file an all-cash voluntary tender offer, under the normal procedure, for all outstanding shares of Aubay",
+      "first_at": "2026-12-17T01:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the acquisition is seen as overpaying or dilutive to CGI's earnings in the near term, the stock could decline, but the market often rewards strategic M&A.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "The proposed all-cash tender offer for Aubay indicates CGI is making an acquisition that could expand its European footprint and drive synergies, which is positive for CGI's growth prospects.",
+      "session": "2026-12-17",
+      "side": "LONG",
+      "ticker": "GIB-A.TO",
+      "title": "Aubay and CGI announce a proposal to combine Aubay operations with CGI",
+      "url": "https://www.newswire.ca/news-releases/aubay-and-cgi-announce-a-proposal-to-combine-aubay-operations-with-cgi-811864809.html"
+     }
+    ],
+    "window_end": "2026-12-17T09:30:00-05:00",
+    "window_start": "2026-12-16T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.53; council 4 of 4 endorse",
+      "confidence": 0.53,
+      "invalid_at": null,
+      "reason": "CA: rel_sector +11.7%, move_atr 1.74 and a close of 332.94 near the 333.66 high, above VWAP 323.56. Late-day strength may extend; no intraday follow-through is known, so it is not priced in.",
+      "side": "LONG",
+      "ticker": "CLS.TO"
+     },
+     {
+      "agreement": "Claude 0.51; council 0 of 4 endorse",
+      "confidence": 0.51,
+      "invalid_at": null,
+      "reason": "CA: move_atr -1.17 and rel_sector -2.1% after rejecting the 85.96 high. Closed 83.80, below VWAP 84.06. A weak close with no new catalyst may see continued distribution.",
+      "side": "SHORT",
+      "ticker": "ATD.TO"
+     }
+    ],
+    "reason": "",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-17"
+ },
+ "schema_version": 1,
+ "session": "2026-12-17"
+}
