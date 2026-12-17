@@ -1,7 +1,8 @@
 # PREREGISTER day-163d: two FMP checks on the news desk's calls (owner, 2026-12-16)
 
-Registered on 2026-12-16 at about 23:20 ET, in the commit that adds this file,
-before any outcome of the calls below is read under these splits.
+Registered on 2026-12-16 at 23:05 ET (bb84e3e; this line first said "about 23:20 ET",
+corrected before the look), before any outcome of the calls below is read under
+these splits.
 `fmp_checks.py` and `tests/test_fmp_checks.py` (32 tests) are committed with it.
 `--count` reads FMP's earnings rows and pre-market bars only (inputs: no return
 after the open). `--run` takes the one look, writes `data/fmp_checks_day163d.json`
