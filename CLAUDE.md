@@ -41,6 +41,24 @@
     panel only. `vwap_side.py --run` takes the one look next weekday (12-18)
     and refuses a second.
 * **Next lab step:** item 25's one look on 12-18.
+* **12-17's later emails and the evening.**
+  * The noon check went at 12:00 ET (Gmail `1a284f2cbc981440`, HTML OK,
+    recorded): LONG CLS.TO +1.13%, SHORT ATD.TO −1.02% since 09:45.
+  * The event desk had nothing to send: no listed name reports on 12-18.
+  * **The evening job ran whole:** record 4bc96b6. 30 picks scored; every
+    scorer filled blanks only, checked cell by cell against HEAD. The wire's
+    75 releases were read whole by the clock; no LESSON row.
+  * The evening note went at 16:23 ET (Gmail `1a285e3a9dcdc219`, HTML OK,
+    recorded): Canada's retail sales on 12-18; BB.TO reports tonight or
+    before the open.
+  * **The Top 2 went 1 of 2:** LONG CLS.TO +0.93%, SHORT ATD.TO −0.60%. Its
+    record reads 34/74 (46%), −0.26% a pick: still a coin flip. The council's
+    own choice: CLS.TO and SHORT AG.TO −1.58%.
+  * **The trade list went 1 of 4** (09:45 → close against XIU): LONG MDA.TO
+    +1.40%, SHORT CSH-UN.TO −2.28%, LONG GIB-A.TO −0.14%, LONG OGC.TO
+    −1.35%; −0.59% a call. Catalyst's pair (MDA, CSH-UN) −0.44% a call.
+  * The flag's forward record: 17 of 27 right (+0.56% a call); the rest 16 of
+    37 (−0.16%), t = 1.17 over 7 sessions.
 
 ## Day163e — the trade list marks Catalyst's Top 2 by confidence (owner); 12-17's morning, the first live 09:31 list (2026-12-17)
 
