@@ -6721,3 +6721,38 @@ price; run once by `tradelist_replay.py --entry` on FMP one-minute bars. Read
   flagged calls first in the 09:31 email, and one line in the 09:48 email on
   how the later list compares. No call, record or rule changes.
 * **Counts:** 81 rejections through day-163c; 5 adoptions.
+
+## Day-163d: REJECTION #82 — two FMP checks on the news desk's calls: UNDERPOWERED (owner)
+
+The owner asked what else FMP's feed could test to raise the trade list's
+accuracy, and said yes to two checks. Registered first
+(`PREREGISTER_day163d_fmp_checks.md`, bb84e3e, 23:05 ET on 12-16) and run once
+by `fmp_checks.py --run`. Read `AUDIT_day163d_fmp_checks.md`; output
+`data/fmp_checks_day163d.json`.
+* **The tests** (09:45 → close against XIU; the live 09:32 read, 10-02 → 12-16,
+  and day-163c's July–September replay, three reads at a third each):
+  * H1a: on results releases, the calls that agree with FMP's EPS surprise
+    against those that do not;
+  * H1b: the surprise's own side;
+  * H2: on names that also trade in New York, the calls the New York
+    pre-market (net of SPY) moved their way against those it moved against.
+* **All three UNDERPOWERED,** and none leans the hoped-for way:
+
+  | Test | Estimate | t | Live | July–Sept | Planted shows at |
+  |---|---:|---:|---:|---:|---:|
+  | H1a, agree minus not | −0.68% | −0.87 | −1.64% | +0.02% | t = 0.64 (0.50%) |
+  | H1b, the surprise's side | −0.25% | −0.62 | −0.81% | +0.11% | t = 0.61 (0.25%) |
+  | H2, pre-market with minus against | −0.13% | −0.46 | −0.45% | +0.07% | t = 1.84 (0.50%) |
+
+* **The data held up.** FMP's Toronto and New York rows agreed on the
+  surprise's sign on 24 of 27 events.
+* **Beside it:**
+  * results calls +0.11% a call, the others +0.12%;
+  * New York pre-market moves of 1% or more, net of SPY: −0.07% with the call,
+    −0.05% against;
+  * from 09:31: siding with the surprise +0.27%.
+* **So:** nothing live changes. Neither check sorts the desk's calls after
+  09:45; the open prices both, as day-122 and day-151 found.
+  * H1 could not be settled in under about ten years of results days.
+  * H2 would need about 150 more sessions with a cross-listed call.
+* **Counts:** 82 rejections through day-163d; 5 adoptions.

@@ -1,5 +1,36 @@
 # Working notes for this repo
 
+## Day163d — two FMP checks on the news desk's calls: UNDERPOWERED, rejection #82 (owner, 2026-12-16 night)
+
+* **The owner:** "what else can we leverage FMP feed for to test improving the
+  accuracy of top two picks?" To the two checks proposed, they answered "yes".
+  Read `AUDIT_day163d_fmp_checks.md`.
+* **Registered first** (`PREREGISTER_day163d_fmp_checks.md`, bb84e3e, 23:05 ET),
+  then run once by `fmp_checks.py --run`; output `data/fmp_checks_day163d.json`.
+  * The populations are day-163c's: the live 09:32 read (10-02 → 12-16, 319
+    calls) and the July–September replay's three reads, a third each.
+  * Outcome: 09:45 → close against XIU.
+  * FMP only: earnings rows, one-minute extended-hours bars, daily bars.
+* **H1a:** on results releases, the calls that agree with FMP's EPS surprise
+  minus those that do not. −0.68%, t = −0.87; live −1.64% on 36 calls,
+  July–Sept +0.02%.
+* **H1b:** the surprise's own side. −0.25% an event (t = −0.62) over 92 events.
+* **H2:** on names that also trade in New York, the calls the New York
+  pre-market (net of SPY) moved their way minus those it moved against. −0.13%,
+  t = −0.46; live −0.45%, July–Sept +0.07%.
+* **UNDERPOWERED, all three.** The planted effects show only at t = 0.64,
+  0.61 and 1.84.
+  * H1 would need some ten years of results days.
+  * H2 would need about 150 more sessions with a cross-listed call.
+* **The data held:** FMP's Toronto and New York rows agree on the surprise's
+  sign on 24 of 27 events.
+* **The results-title rule** leaves out date notices, AGM results and dividend
+  notices. FMP's report must be dated inside the release's own window.
+* **So:** nothing live changes. Neither check sorts the desk's calls after
+  09:45; the open prices both (day-122, day-151). Told the owner not to filter
+  the trade list by either.
+* `tests/test_fmp_checks.py`: 32 tests.
+
 ## Day163c — the trade list out of sample: not confirmed; four refinements, none proposed (owner, rejection #80, 2026-12-16 night)
 
 * **The owner, after the one-table fix:** "what other improvements would you do
@@ -109,9 +140,11 @@
   * **Told the owner:** the email's "Top 2" is Claude's council pick, not the
     news desk. The ★ trade list is unranked; its first two rows are the
     highest confidence, which sorts nothing.
-  * **FMP ideas proposed next** (not registered):
+  * **FMP ideas proposed next:**
     * the earnings consensus on results releases;
     * the New York pre-market tape as a check on cross-listed calls.
+
+    Both were registered and run the same night (day-163d): UNDERPOWERED.
 * **The owner, the same evening:** "we dont have to skip anything i can trade
   canadian and us and global stocks by ticker". Nothing is skipped: H3 asked
   only whether dropping New York-listed names would help, and it would not. A
@@ -6023,8 +6056,8 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **81 rejections through
-day-163c (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **82 rejections through
+day-163d (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
@@ -6034,7 +6067,7 @@ close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
 day-159; #77 an RSI extreme at the prior close, day-161; #78 the close at
 the session's high or low, day-162; #79 a pick on the trend's own side,
 day-163; #80 the trade list out of sample and four refinements, #81 the 09:31
-entry, day-163c);
+entry, day-163c; #82 two FMP checks on the news desk's calls, day-163d);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On
