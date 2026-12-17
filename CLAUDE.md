@@ -84,6 +84,18 @@
   * **The 09:20 read** ran on 33 of 34 sessions since 10-27 (not 11-13). It
     asks at 09:20–09:21, and misses releases from 09:20 to 09:30 (6 of 231
     live events).
+* **Asked whether higher confidence performed more accurately** (descriptive,
+  `confidence_check.py`; table in `AUDIT_day163c_tradelist.md`): not reliably.
+  * **Live news desk, Oct–Dec.** A step between 0.55 and 0.60: 46% right below
+    against 59% at 0.60, and +0.46% a call per +0.10 (t = 2.43) on the read the
+    flag was chosen on.
+    * Above 0.60 the hit rate does not keep rising.
+    * Material calls alone show +0.35% (t = 1.17).
+  * **Jul–Sep replay, out of sample:** −0.05% per +0.10, and the 0.70+ calls
+    were the worst (46% right).
+  * **The desks' picks:** nothing (Claude −0.38% per +0.10, t = −1.70; DeepSeek
+    +0.04%; Gemini 0.00%).
+  * **Told the owner:** do not size or rank calls by confidence.
 * **The owner, the same evening:** "we dont have to skip anything i can trade
   canadian and us and global stocks by ticker". Nothing is skipped: H3 asked
   only whether dropping New York-listed names would help, and it would not. A

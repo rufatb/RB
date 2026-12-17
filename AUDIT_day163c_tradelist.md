@@ -253,3 +253,46 @@ the 9:48 complete email and update early to enter at 9:31".
   * It asked at 09:20–09:21 on most mornings and at 09:24–09:25 on a few.
   * The 09:31 email is already sent from the same session at about 09:31.
   * The 09:48 email does not wait on any of it.
+
+## Descriptive: does a call's own confidence go with being right? (owner, 2026-12-16, about 23:00 ET)
+
+The owner asked whether higher confidence scores performed more accurately.
+
+* **How it was run.** `confidence_check.py`: every record on disk, no model call, not a
+  registered test, nothing changes from it. The tables below are its output.
+* **The measure.** Each pick's own confidence against its signed return, 09:45
+  → close:
+  * against XIU for the news desk;
+  * raw for the desks, as their scoreboard scores them.
+
+  Beside it: a slope per +0.10 of confidence, with t clustered by session, and
+  the rank correlation.
+
+| Record | 0.50–0.55 | 0.60 | 0.65 | 0.70+ | Per +0.10 confidence |
+|---|---|---|---|---|---|
+| News desk, 09:32 read (the trade list's source), Oct–Dec, in sample | 46% right, −0.28% | 59%, +0.46% | 52%, +1.29% | 62%, +0.47% | +0.46% (t = 2.43); hit +6.8 points (t = 1.32) |
+| The same, material calls only | 50%, −0.40% | 59%, +0.49% | 54%, +1.40% | 63%, +0.50% | +0.35% (t = 1.17) |
+| News desk, 09:20 read, from 10-27 | 50%, −0.19% | 54%, +0.20% | 43%, −0.07% | 56%, +0.34% | +0.27% (t = 1.72) |
+| News desk, titles-only read, Oct–Dec | 49%, −0.10% | 60%, +0.31% | 43%, +0.22% | 57%, +0.53% | +0.38% (t = 2.48) |
+| **News desk replay, Jul–Sep, three reads (out of sample)** | 51%, +0.10% | 51%, +0.06% | 53%, +0.48% | **46%, −0.08%** | **−0.05% (t = −0.29)** |
+
+**The desks' own picks and nominations** (09:45 → close, raw), per +0.10 of
+confidence:
+
+* Claude: −0.38% (t = −1.70). Its numbers sit at 0.35–0.55; under 0.50 it was
+  54% right, at 0.50 56%.
+* DeepSeek: +0.04% (t = 0.11).
+* Gemini: 0.00%.
+
+**So:**
+
+* Higher confidence did not reliably mean more accurate.
+* In October–December the news desk's calls show a step between 0.55 and
+  0.60. That step is partly material against routine, and it is the record the
+  0.60 flag was chosen on. Above 0.60 the hit rate does not keep rising (0.65
+  was the worst bucket on two of the three reads).
+* On July–September the confidence sorted nothing, and the 0.70-and-over calls
+  did worst.
+* For the desks' picks it sorts nothing, as on day-132b (rank correlation
+  −0.02 on 479 replay picks) and day-145c.
+* No size or order should be put on a call by its confidence.
