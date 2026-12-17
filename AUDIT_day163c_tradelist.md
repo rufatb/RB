@@ -1,0 +1,170 @@
+# AUDIT day-163c: the trade list out of sample, and four ways to raise its hit rate (owner, 2026-12-16)
+
+Registered in `PREREGISTER_day163c_tradelist.md` (92dce47, 21:41 ET). The
+three asks were pinned in `data/tradelist_day163c_calls.json` (331b36c, 21:47
+ET) before any price was read. The one look is `tradelist_replay.py --run`;
+its output is `data/tradelist_day163c.json`. The run took about four minutes
+and made no model call.
+
+## The answer, in one paragraph
+
+**The flag did not hold on sessions it was not chosen on.** On July–September,
+the flagged calls were right 52% of the time on the first read, against 49% for
+the rest, and 47% and 49% on two re-reads of the same releases. On
+October–December, the record the flag was chosen on, they were right 59%.
+
+**None of the four refinements can be proposed.** As registered, every verdict
+is UNDERPOWERED: the replay cannot see an effect of 0.50% a session.
+
+**One lead showed up in both periods.** The first fifteen minutes after the
+open went the calls' way. Re-reads of the same releases show that number is
+partly luck too. Nothing live changes.
+
+## The population and the asks
+
+* **The population.** 415 overnight releases on liquid TSX names, 2026-07-02 →
+  10-01, on 63 sessions (day-122's rule). Six events were lost to names Yahoo no
+  longer serves, and none was deal-closed.
+* **The text.** FMP held the issuer's copy for 87 events; the other 328 went
+  with the title alone. That is how the live research arm has read since 11-04.
+* **The asks.** Day-122's question was asked three times, independently,
+  through `news_desk.answer` (deepseek-v4-pro). All 415 were answered each time.
+  * Two lost items were re-asked on A1, one on A2 and nine on A3, as live.
+  * Flagged: 194, 192 and 191.
+* **The asks disagree.** The first two took the same side on 326 of 415 (79%)
+  and agreed on the flag on 333 (80%). The live record's two asks agreed on 77%
+  and 80%.
+* **Not remembered.** The contamination probe missed 12 closing prices by a
+  median of 42%: the model does not know these sessions' prices.
+* **Bars.** 14 calls had no FMP bar for a measure they needed and were dropped
+  from it.
+
+## H0: does the flag hold out of sample? UNDERPOWERED
+
+On A1, per session with a flagged and an unflagged call (54 sessions), the
+flagged calls' mean `w945` minus the rest's:
+
+* **The estimate:** +0.10%, t = 0.36, placebo p = 0.37. The halves were
+  −0.06% and +0.27%.
+* **The flagged calls' own mean:** +0.15% (t = 1.14).
+* **The control:** a planted 0.50% a session shows only at t = 1.74
+  (se 0.29%), so the verdict is UNDERPOWERED.
+
+| 09:45 → close against XIU | Flagged | Rest | Flagged minus rest, a session |
+|---|---|---|---:|
+| A1 (the registered ask) | 99 of 189 right (52%), +0.15% | 103 of 212 (49%), −0.10% | +0.10% (t = 0.36) |
+| A2 | 88 of 186 (47%), +0.02% | 113 of 215 (53%), +0.24% | −0.37% (t = −1.23) |
+| A3 | 93 of 188 (49%), +0.13% | 111 of 213 (52%), +0.15% | +0.02% (t = 0.06) |
+| Majority of three | 83 of 176 (47%), +0.11% | 117 of 225 (52%), +0.03% | −0.18% (t = −0.60) |
+| **Live, Oct–Dec (chosen on it)** | 89 of 150 (59%), +0.64% | 77 of 169 (46%), −0.28% | +0.65% (day-160, t = 2.67) |
+
+* **What the replay cannot do:** rule out an edge smaller than about 0.8% a
+  session. What it can say: across three reads its estimate sits near zero, not
+  near the +0.65% the flag was chosen on.
+* **The live record's own re-asks agree** (descriptive, seen before
+  registering):
+  * the 09:20 pre-open ask's flagged calls made +0.18% from 09:45;
+  * the titles-only HEADLINE ask's made +0.34%;
+  * the FULL arm's, which the flag was chosen on, made +0.64%.
+
+  A single read carries a lot of luck: the same question asked again moves about
+  one side in four.
+
+## H1–H4: none proposed
+
+Holm rejected only H2. Every verdict is UNDERPOWERED as registered.
+
+| | The change | July–Sept (A1-flagged) | Live check, Oct–Dec | Verdict |
+|---|---|---|---|---|
+| **H1** | Trade only when a second read agrees | Agreed 66 of 135 right (49%), −0.01%. Disagreed 33 of 54 (61%), +0.55%. Difference −0.56% (t = −1.77) | −0.37% (t = −0.75) | UNDERPOWERED (planted t = 1.58). Both samples lean the wrong way |
+| **H2** | Enter at the open, not after 09:45 | Open → 09:45: +0.45% a call, 107 of 186 right (57%), t = 3.35, placebo p = 0.0009, halves +0.50% and +0.38% | +0.44% (t = 2.95), 84 of 147 right | UNDERPOWERED: a planted 0.25% shows only at t = 1.88 |
+| **H3** | Trade only names with no US listing | 49 of 95 right (52%), +0.13%, against 50 of 94 (53%), +0.18%. Difference −0.06% (t = −0.20) | +0.39% (t = 1.31) | UNDERPOWERED (planted t = 1.78). Did not hold out of sample |
+| **H4** | Leave at 12:00 | The afternoon added +0.01% (t = 0.06) | The afternoon added +0.34% (t = 2.93) | UNDERPOWERED (planted t = 2.57). Leaving at noon would not have helped in either period |
+
+### H2, read closely (descriptive, after the one look)
+
+* **H2 met every registered condition but one.** It cleared Holm, the placebo,
+  both halves and the live record's sign. Its verdict is UNDERPOWERED only
+  because the planted 0.25% I registered was too small for this population's
+  noise. **The bar does not move.**
+* **The same stretch on the two re-reads was smaller:**
+
+  | Read | Open → 09:45, flagged calls | Right | t |
+  |---|---:|---|---:|
+  | A1 | +0.45% | 107 of 186 (57%) | 3.35 |
+  | A2 | +0.23% | 109 of 183 (60%) | 1.05 |
+  | A3 | +0.10% | 95 of 185 (51%) | 0.72 |
+
+  On all calls it was +0.28%, +0.13% and −0.01%. A1's figure is partly the luck
+  of that read.
+* **Not a data artifact.** On Yahoo's daily bars, the source day-122 used, the
+  same A1 answers read open → close +0.53% for the flagged calls and +0.26% for
+  all. FMP's bars read +0.54% and +0.29%. The difference from day-122's +0.09%
+  is in the answers (full bodies then, titles and FMP copies now), not the bars.
+* **Hit rate from the open.**
+  * July–Sept: flagged calls held from the open to the close were right 101 of
+    191 (53%), +0.54%, against 52% and +0.15% from 09:45. The mean moves more
+    than the hit rate.
+  * Oct–Dec: 66% from the open, against 59% from 09:45.
+* **To trade it** the list must exist before 09:30. The 09:20 pre-open read
+  already runs every morning. Its flagged calls made +0.43% from the open
+  against +0.18% from 09:45 (10-27 → 12-16, in sample).
+
+## Beside the verdicts (descriptive)
+
+**July–September, A1-flagged calls:**
+
+* **Raw, without XIU:** 95 of 189 right (50%), +0.10%.
+* **To noon:** 92 of 185 right (50%), +0.12%.
+* **LONG against SHORT:** 77 of 150 (51%), +0.12%, against 22 of 39 (56%),
+  +0.27%.
+* **By text:** FMP text 28 of 53 (53%), +0.03%; title only 71 of 136 (52%),
+  +0.20%.
+
+**All July–September calls:**
+
+* 09:45 → close: 202 of 401 right (50%), +0.02%;
+* open → close: +0.29% (t = 2.2).
+
+**Live, October–December, flagged calls on FMP's bars** (`w945` matches the
+ledger's to 0.001%):
+
+| Window | Right | Mean |
+|---|---|---:|
+| 09:45 → close | 89 of 150 (59%) | +0.64% |
+| Raw | 92 of 150 (61%) | +0.63% |
+| Open → close | 97 of 147 (66%) | +1.03% |
+| To noon | 86 of 148 (58%) | +0.31% |
+| The afternoon | 95 of 148 (64%) | +0.34% |
+
+**The listing.** Read on 12-16 over all 119 names: 41 have the same ISIN in New
+York. Flagged calls on the rest made 55 of 86 right (64%) live, against 34 of 64
+(53%) for New York-listed names. Out of sample the split vanished.
+
+## So
+
+* **Nothing live changes.**
+  * The ★ trade list, its email and the day-160 forward test run on unchanged.
+  * The forward record is 16 of 23 right since 12-09; harm check at 20
+    sessions, decision at 40.
+* **The flag is not shown to sort calls on sessions it was not chosen on.** The
+  owner is told so plainly. The trade list's in-sample record (59% right, +0.64%
+  a call) is not a fair expectation.
+* **None of the four refinements is proposed.**
+  * Requiring a second read's agreement leaned the wrong way in both periods.
+  * Names with no US listing and an exit at noon showed nothing out of sample.
+* **The one lead is the entry.**
+  * The first fifteen minutes after the open went the calls' way in both
+    periods, by a size that differs from read to read (+0.10% to +0.45%).
+  * After 09:45, little is left.
+  * The pre-open read records both windows every morning, so the lead can be
+    judged forward at no cost (amendment 1 of the registration).
+
+## Corrections
+
+* The registration said it was written "at about 22:30 ET". It was committed at
+  21:41 ET (92dce47).
+* On 12-16 I told the owner that flagged calls on US-listed names made +0.24%
+  (23 of 46) against +0.88% (65 of 100). That used the 81-name map of the
+  150-name list. With every name's listing read, the live split is +0.41% (34
+  of 64) against +0.80% (55 of 86). Out of sample it did not hold.

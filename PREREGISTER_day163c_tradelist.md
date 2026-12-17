@@ -1,6 +1,7 @@
 # PREREGISTER day-163c: the trade list out of sample, and four ways to raise its hit rate (owner, 2026-12-16)
 
-Registered on 2026-12-16 at about 22:30 ET, before any answer below exists and
+Registered on 2026-12-16 at 21:41 ET (92dce47; this time corrected after the one
+look, the line first said "about 22:30 ET"), before any answer below exists and
 before any return of the July–September population is read under the flag.
 `tradelist_replay.py` is committed with this file. Its `--ask` step pins the
 answers in `data/tradelist_day163c_calls.json`, which is committed before
@@ -257,3 +258,49 @@ All four are computed on the A1-flagged calls.
   $9.32 on 12-16).
 * **FMP:** about 1,100 calls on the Premium plan.
 * **No OpenRouter.** `--run` makes no model call.
+
+## Amendment 1: the open entry, judged forward (registered 2026-12-16 after the one look, before 2026-12-17)
+
+**Why.** The one look (`AUDIT_day163c_tradelist.md`) left H2 UNDERPOWERED as
+registered:
+
+* the flagged calls' open → 09:45 stretch was +0.45% a call (t = 3.35) on the
+  registered read;
+* it was +0.23% and +0.10% on the two re-reads;
+* it was +0.44% (t = 2.95) on the live record.
+
+It is the one lead in either period. The 09:20 pre-open read already records
+both windows every morning, so it is judged forward at no cost.
+
+**The population.** `data/news_calls.csv`, arm `preopen` (the 09:20 read):
+
+* sessions from 2026-12-17;
+* flagged (`news_desk.clears_bar`) and not deal-closed;
+* both `w_day` and `w945` scored by the evening scorer.
+
+One call per name and session.
+
+**The statistic.**
+
+* For each call, `w_day − w945`: the open → 09:45 stretch, against XIU and
+  signed by the call's side.
+* It is approximate. `w_day` ends at the daily close, `w945` at the 15:55
+  bar's close, and the two returns are subtracted, not compounded.
+* The calls' mean is clustered by session.
+
+**The bar** (`tradelist_replay.py --forward`). The decision comes at the 60th
+session with such a call, on the first 60.
+
+* **OPEN_BETTER** needs all of:
+  * t ≥ 3;
+  * a sign-flip placebo p < 0.01, one-sided (10,000 draws at seed 163);
+  * both halves positive;
+  * the same calls' own `w_day` mean above the 0.13% round trip.
+* **OPEN_WORSE:** the mirror, at t ≤ −3. The owner is told an entry at the
+  open would have cost.
+* **The control.** A planted 0.40% must show at t ≥ 3; otherwise UNDERPOWERED.
+* **Short of the bar** at 60: one final look at the 120th session, on the same
+  bar (NOT_SHOWN there).
+
+**What it changes:** nothing until then. Moving the entry to the open needs the
+list before 09:30 and is the owner's decision.

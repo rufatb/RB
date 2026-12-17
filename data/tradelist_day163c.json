@@ -1,0 +1,492 @@
+{
+ "registered": "PREREGISTER_day163c_tradelist.md",
+ "run_at": "2026-12-16T21:49:58-05:00",
+ "population": {
+  "sessions": 63,
+  "events": 415,
+  "rows": 415,
+  "flagged": 194,
+  "no_bars": 14,
+  "no_first_answer": 0,
+  "bars_failed": {},
+  "deal_closed": 0,
+  "contamination": {
+   "asked": 12,
+   "answered": 12,
+   "median_abs_error_pct": 42.16,
+   "void": false
+  },
+  "twins": {
+   "asked": 119,
+   "us_listed": 41,
+   "not_listed": {
+    "no US listing": 78
+   }
+  },
+  "live_rows": 319,
+  "live_flagged": 150,
+  "live_no_bars": 0
+ },
+ "H0": {
+  "ask": "A1",
+  "sessions": 54,
+  "status": "UNDERPOWERED",
+  "mean": 0.1045,
+  "t": 0.36,
+  "placebo_p": 0.3684,
+  "halves": [
+   -0.0596,
+   0.2686
+  ],
+  "flagged_mean": 0.1545,
+  "flagged_t": 1.14,
+  "t_planted": 1.74,
+  "flagged": {
+   "n": 189,
+   "right": 99,
+   "hit": 0.524,
+   "mean": 0.1545,
+   "t": 1.14,
+   "sessions": 58
+  },
+  "rest": {
+   "n": 212,
+   "right": 103,
+   "hit": 0.486,
+   "mean": -0.0966,
+   "t": -0.67,
+   "sessions": 59
+  },
+  "replicates": {
+   "A2": {
+    "ask": "A2",
+    "sessions": 52,
+    "status": "UNDERPOWERED",
+    "mean": -0.3707,
+    "t": -1.23,
+    "placebo_p": 0.8807,
+    "halves": [
+     -0.7441,
+     0.0028
+    ],
+    "flagged_mean": 0.0222,
+    "flagged_t": 0.14,
+    "t_planted": 1.66,
+    "flagged": {
+     "n": 186,
+     "right": 88,
+     "hit": 0.473,
+     "mean": 0.0222,
+     "t": 0.14,
+     "sessions": 58
+    },
+    "rest": {
+     "n": 215,
+     "right": 113,
+     "hit": 0.526,
+     "mean": 0.2408,
+     "t": 2.1,
+     "sessions": 57
+    }
+   },
+   "A3": {
+    "ask": "A3",
+    "sessions": 56,
+    "status": "UNDERPOWERED",
+    "mean": 0.015,
+    "t": 0.06,
+    "placebo_p": 0.4653,
+    "halves": [
+     -0.4103,
+     0.4403
+    ],
+    "flagged_mean": 0.128,
+    "flagged_t": 0.77,
+    "t_planted": 2.03,
+    "flagged": {
+     "n": 188,
+     "right": 93,
+     "hit": 0.495,
+     "mean": 0.128,
+     "t": 0.77,
+     "sessions": 60
+    },
+    "rest": {
+     "n": 213,
+     "right": 111,
+     "hit": 0.521,
+     "mean": 0.1472,
+     "t": 1.26,
+     "sessions": 59
+    }
+   }
+  },
+  "majority_of_three": {
+   "ask": "majority",
+   "sessions": 55,
+   "status": "UNDERPOWERED",
+   "mean": -0.1755,
+   "t": -0.6,
+   "placebo_p": 0.712,
+   "halves": [
+    -0.4233,
+    0.0634
+   ],
+   "flagged_mean": 0.1074,
+   "flagged_t": 0.66,
+   "t_planted": 1.72,
+   "flagged": {
+    "n": 176,
+    "right": 83,
+    "hit": 0.472,
+    "mean": 0.1074,
+    "t": 0.66,
+    "sessions": 59
+   },
+   "rest": {
+    "n": 225,
+    "right": 117,
+    "hit": 0.52,
+    "mean": 0.0307,
+    "t": 0.24,
+    "sessions": 59
+   }
+  }
+ },
+ "tests": {
+  "H1_confirmed": {
+   "n": 189,
+   "n_group1": 135,
+   "sessions": 58,
+   "estimate": -0.5606,
+   "se": 0.3161,
+   "t": -1.77,
+   "placebo_p": 0.0683,
+   "halves": [
+    -0.9012,
+    -0.1531
+   ],
+   "t_planted": 1.58
+  },
+  "H2_open_entry": {
+   "n": 186,
+   "sessions": 58,
+   "estimate": 0.4454,
+   "se": 0.1328,
+   "t": 3.35,
+   "placebo_p": 0.0009,
+   "halves": [
+    0.5011,
+    0.3777
+   ],
+   "t_planted": 1.88
+  },
+  "H3_tsx_only": {
+   "n": 189,
+   "n_group1": 95,
+   "sessions": 58,
+   "estimate": -0.0551,
+   "se": 0.2802,
+   "t": -0.2,
+   "placebo_p": 0.5448,
+   "halves": [
+    -0.1801,
+    0.1933
+   ],
+   "t_planted": 1.78
+  },
+  "H4_afternoon": {
+   "n": 189,
+   "sessions": 57,
+   "estimate": 0.0062,
+   "se": 0.0972,
+   "t": 0.06,
+   "placebo_p": 0.4733,
+   "halves": [
+    -0.091,
+    0.1276
+   ],
+   "t_planted": 2.57
+  }
+ },
+ "holm_rejected": [
+  "H2_open_entry"
+ ],
+ "live_checks": {
+  "H1_confirmed": {
+   "estimate": -0.3673,
+   "t": -0.75
+  },
+  "H2_open_entry": {
+   "estimate": 0.4353,
+   "t": 2.95
+  },
+  "H3_tsx_only": {
+   "estimate": 0.3906,
+   "t": 1.31
+  },
+  "H4_afternoon": {
+   "estimate": 0.3382,
+   "t": 2.93
+  }
+ },
+ "verdicts": {
+  "H1_confirmed": "UNDERPOWERED",
+  "H2_open_entry": "UNDERPOWERED",
+  "H3_tsx_only": "UNDERPOWERED",
+  "H4_afternoon": "UNDERPOWERED"
+ },
+ "descriptive": {
+  "oos_all": {
+   "w945": {
+    "n": 401,
+    "right": 202,
+    "hit": 0.504,
+    "mean": 0.0218,
+    "t": 0.22,
+    "sessions": 63
+   },
+   "w945_raw": {
+    "n": 401,
+    "right": 204,
+    "hit": 0.509,
+    "mean": 0.0315,
+    "t": 0.29,
+    "sessions": 63
+   },
+   "w_day": {
+    "n": 410,
+    "right": 211,
+    "hit": 0.515,
+    "mean": 0.2893,
+    "t": 2.2,
+    "sessions": 63
+   },
+   "w_open": {
+    "n": 396,
+    "right": 218,
+    "hit": 0.551,
+    "mean": 0.2817,
+    "t": 3.26,
+    "sessions": 63
+   },
+   "w_noon": {
+    "n": 390,
+    "right": 185,
+    "hit": 0.474,
+    "mean": -0.0169,
+    "t": -0.19,
+    "sessions": 63
+   },
+   "w_pm": {
+    "n": 401,
+    "right": 214,
+    "hit": 0.534,
+    "mean": 0.0096,
+    "t": 0.14,
+    "sessions": 63
+   }
+  },
+  "oos_flagged": {
+   "w945": {
+    "n": 189,
+    "right": 99,
+    "hit": 0.524,
+    "mean": 0.1545,
+    "t": 1.14,
+    "sessions": 58
+   },
+   "w945_raw": {
+    "n": 189,
+    "right": 95,
+    "hit": 0.503,
+    "mean": 0.1034,
+    "t": 0.73,
+    "sessions": 58
+   },
+   "w_day": {
+    "n": 191,
+    "right": 101,
+    "hit": 0.529,
+    "mean": 0.542,
+    "t": 2.85,
+    "sessions": 58
+   },
+   "w_open": {
+    "n": 186,
+    "right": 107,
+    "hit": 0.575,
+    "mean": 0.4454,
+    "t": 3.35,
+    "sessions": 58
+   },
+   "w_noon": {
+    "n": 185,
+    "right": 92,
+    "hit": 0.497,
+    "mean": 0.1198,
+    "t": 0.88,
+    "sessions": 57
+   },
+   "w_pm": {
+    "n": 189,
+    "right": 98,
+    "hit": 0.519,
+    "mean": 0.0062,
+    "t": 0.06,
+    "sessions": 57
+   }
+  },
+  "oos_flagged_confirmed": {
+   "n": 135,
+   "right": 66,
+   "hit": 0.489,
+   "mean": -0.0057,
+   "t": -0.03,
+   "sessions": 52
+  },
+  "oos_flagged_unconfirmed": {
+   "n": 54,
+   "right": 33,
+   "hit": 0.611,
+   "mean": 0.5549,
+   "t": 2.3,
+   "sessions": 32
+  },
+  "oos_flagged_tsx_only": {
+   "n": 95,
+   "right": 49,
+   "hit": 0.516,
+   "mean": 0.1271,
+   "t": 0.68,
+   "sessions": 44
+  },
+  "oos_flagged_us_listed": {
+   "n": 94,
+   "right": 50,
+   "hit": 0.532,
+   "mean": 0.1822,
+   "t": 0.89,
+   "sessions": 49
+  },
+  "oos_flagged_fmp_text": {
+   "n": 53,
+   "right": 28,
+   "hit": 0.528,
+   "mean": 0.0255,
+   "t": 0.08,
+   "sessions": 33
+  },
+  "oos_flagged_title_only": {
+   "n": 136,
+   "right": 71,
+   "hit": 0.522,
+   "mean": 0.2048,
+   "t": 1.22,
+   "sessions": 51
+  },
+  "oos_flagged_long": {
+   "n": 150,
+   "right": 77,
+   "hit": 0.513,
+   "mean": 0.1247,
+   "t": 0.78,
+   "sessions": 55
+  },
+  "oos_flagged_short": {
+   "n": 39,
+   "right": 22,
+   "hit": 0.564,
+   "mean": 0.2689,
+   "t": 1.13,
+   "sessions": 27
+  },
+  "oos_side_agreement": {
+   "A1_A2_same_side": 326,
+   "A1_A2_both_answered": 415,
+   "A1_A2_same_flag": 333
+  },
+  "live_flagged": {
+   "ledger_w945": {
+    "n": 150,
+    "right": 89,
+    "hit": 0.593,
+    "mean": 0.6371,
+    "t": 3.66,
+    "sessions": 47
+   },
+   "w945": {
+    "n": 150,
+    "right": 89,
+    "hit": 0.593,
+    "mean": 0.6376,
+    "t": 3.68,
+    "sessions": 47
+   },
+   "w945_raw": {
+    "n": 150,
+    "right": 92,
+    "hit": 0.613,
+    "mean": 0.6321,
+    "t": 3.22,
+    "sessions": 47
+   },
+   "w_day": {
+    "n": 147,
+    "right": 97,
+    "hit": 0.66,
+    "mean": 1.0255,
+    "t": 4.19,
+    "sessions": 47
+   },
+   "w_open": {
+    "n": 147,
+    "right": 84,
+    "hit": 0.571,
+    "mean": 0.4353,
+    "t": 2.95,
+    "sessions": 47
+   },
+   "w_noon": {
+    "n": 148,
+    "right": 86,
+    "hit": 0.581,
+    "mean": 0.3123,
+    "t": 2.08,
+    "sessions": 47
+   },
+   "w_pm": {
+    "n": 148,
+    "right": 95,
+    "hit": 0.642,
+    "mean": 0.3382,
+    "t": 2.93,
+    "sessions": 47
+   }
+  },
+  "live_rest": {
+   "n": 169,
+   "right": 77,
+   "hit": 0.456,
+   "mean": -0.2825,
+   "t": -2.24,
+   "sessions": 49
+  },
+  "live_flagged_tsx_only": {
+   "n": 86,
+   "right": 55,
+   "hit": 0.64,
+   "mean": 0.8043,
+   "t": 4.07,
+   "sessions": 38
+  },
+  "live_flagged_us_listed": {
+   "n": 64,
+   "right": 34,
+   "hit": 0.531,
+   "mean": 0.4136,
+   "t": 1.59,
+   "sessions": 36
+  }
+ }
+}

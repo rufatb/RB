@@ -6663,3 +6663,34 @@ Cached bars only, plus FMP daily bars for the live count.
   trend at the prior close is a reason in neither direction after 09:45; the
   members' prompts are not re-worded against this result.
 * **Counts:** 79 rejections through day-163; 5 adoptions.
+
+## Day-163c: REJECTION #80 — the trade list out of sample, and four ways to raise its hit rate: none proposed (owner)
+
+The owner asked what else would raise the morning picks' hit rate, with a
+backtest. Registered first (`PREREGISTER_day163c_tradelist.md`, 92dce47); three
+asks pinned before any price (331b36c); run once by `tradelist_replay.py --run`.
+Read `AUDIT_day163c_tradelist.md`; summary `data/tradelist_day163c.json`.
+* **The population:** day-122's July–September releases (415 events, 63
+  sessions), re-asked three times with the live research arm's question and
+  input (titles, FMP's copy where it holds one). Never used to choose the flag.
+* **H0, the day-160 flag out of sample: UNDERPOWERED.**
+  * Flagged minus the rest +0.10% a session (t = 0.36). Flagged 99 of 189
+    right (52%), the rest 103 of 212 (49%).
+  * On two re-reads flagged was right 47% and 49%, no better than the rest; in
+    sample (Oct–Dec) it was 59%.
+  * A planted 0.50% a session shows only at t = 1.74.
+* **H1–H4 (Holm), all UNDERPOWERED; none proposed.**
+  * H1, a second read must agree: −0.56% (t = −1.77); the live check leaned
+    the same wrong way.
+  * H2, enter at the open: the open → 09:45 stretch +0.45% (t = 3.35, placebo
+    p 0.0009, both halves; live +0.44%, t = 2.95). A planted 0.25% shows only
+    at t = 1.88, and two re-reads gave +0.23% and +0.10%.
+  * H3, names with no US listing: −0.06% (t = −0.20).
+  * H4, leave at noon: the afternoon +0.01% (t = 0.06); live it added +0.34%.
+* **So:**
+  * Nothing live changes, and the day-160 forward test runs on.
+  * A single read carries much luck: two asks of the same question differ on
+    one side in five.
+  * The one lead, an entry at the open, is judged forward from the 09:20 read
+    (amendment 1, decision at 60 sessions).
+* **Counts:** 80 rejections through day-163c; 5 adoptions.

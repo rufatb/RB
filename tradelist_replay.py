@@ -5,6 +5,7 @@ raise its hit rate. Runs PREREGISTER_day163c_tradelist.md exactly.
     python tradelist_replay.py --count   # the population and its text: no answer, no price
     python tradelist_replay.py --ask     # three asks of every session, pinned; no price read
     python tradelist_replay.py --run     # the one look: bars, outcomes, verdicts (refuses a second)
+    python tradelist_replay.py --forward # amendment 1: the open entry, judged forward from the ledger
 
 The population is day-122's (news_desk.events) on 2026-07-02 → 2026-10-01; the
 input is what the live FULL arm reads now (the title, and FMP's copy of the
@@ -701,17 +702,67 @@ def run():
                       'verdicts': verdict}, indent=1))
 
 
+# ── amendment 1: the open entry, judged forward ─────────────────────────────
+
+FORWARD_FROM = '2026-12-17'
+FORWARD_DECISION, FORWARD_FINAL = 60, 120
+FORWARD_PLANT = 0.40
+
+
+def forward(path=None, *, draws=DRAWS, seed=SEED):
+    """Amendment 1 of PREREGISTER_day163c_tradelist.md, from the ledger alone:
+    the 09:20 pre-open read's flagged calls from FORWARD_FROM, each call's
+    w_day minus w945 (the open -> 09:45 stretch, against XIU, signed), a mean
+    clustered by session. PENDING before the 60th session with such a call;
+    then OPEN_BETTER, OPEN_WORSE, SHORT (runs on to 120), NOT_SHOWN (at 120)
+    or UNDERPOWERED (a planted 0.40% shows below t = 3)."""
+    rows = {}
+    for r in N.read(path or N.LEDGER):
+        if (r.get('arm') != N.PREOPEN_ARM or r.get('session', '') < FORWARD_FROM
+                or N.deal_closed(r.get('title')) or not is_flag(r)):
+            continue
+        a, b = N._num(r.get('w_day')), N._num(r.get('w945'))
+        if a is not None and b is not None:
+            rows.setdefault((r['session'], r['ticker']), (r['session'], a - b, a))
+    days = sorted({s for s, _, _ in rows.values()})
+    out = {'from': FORWARD_FROM, 'sessions': len(days)}
+    if len(days) < FORWARD_DECISION:
+        return dict(out, status='PENDING')
+    final = len(days) >= FORWARD_FINAL
+    keep = set(days[:FORWARD_FINAL if final else FORWARD_DECISION])
+    xs = [(s, d) for s, d, _ in rows.values() if s in keep]
+    m, se, t = clustered_mean(xs)
+    p = flip_p(xs, m, random.Random(seed)) if m is not None else None
+    hv = halves(xs, clustered_mean)
+    own, _, _ = clustered_mean([(s, a) for s, _, a in rows.values() if s in keep])
+    planted = FORWARD_PLANT / se if se else None
+    if planted is None or planted < 3:
+        status = 'UNDERPOWERED'
+    elif t >= 3 and p < 0.01 and all(h is not None and h > 0 for h in hv) and own > COST:
+        status = 'OPEN_BETTER'
+    elif t <= -3 and p < 0.01 and all(h is not None and h < 0 for h in hv):
+        status = 'OPEN_WORSE'
+    else:
+        status = 'NOT_SHOWN' if final else 'SHORT'
+    return dict(out, status=status, look=len(keep), calls=len(xs), mean=round(m, 4), t=round(t, 2),
+                placebo_p=p, halves=[None if h is None else round(h, 4) for h in hv],
+                w_day_mean=None if own is None else round(own, 4), t_planted=round(planted, 2))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument('--count', action='store_true')
     g.add_argument('--ask', action='store_true')
     g.add_argument('--run', action='store_true')
+    g.add_argument('--forward', action='store_true', help='amendment 1: the open entry, from the ledger')
     a = p.parse_args(argv)
     if a.count:
         count()
     elif a.ask:
         ask()
+    elif a.forward:
+        print(json.dumps(forward(), indent=1))
     else:
         run()
 

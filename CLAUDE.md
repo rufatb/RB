@@ -1,5 +1,51 @@
 # Working notes for this repo
 
+## Day163c — the trade list out of sample: not confirmed; four refinements, none proposed (owner, rejection #80, 2026-12-16 night)
+
+* **The owner, after the one-table fix:** "what other improvements would you do
+  to better our picks every morning from a hit or miss perspective and
+  backtest it". Read `AUDIT_day163c_tradelist.md`.
+* **Registered first** (`PREREGISTER_day163c_tradelist.md`, 92dce47).
+  * **The population:** day-122's July–September releases (415 events, 63
+    sessions), never used to choose the flag.
+  * **The asks:** re-asked three times by `tradelist_replay.py` with the live
+    research arm's question and input (titles; FMP's copy where it holds one,
+    87 events).
+  * **Pinned before any price** (331b36c). The contamination probe missed by a
+    median of 42%: not void.
+* **H0, the ★ flag out of sample: UNDERPOWERED, best estimate near zero.**
+  * Flagged 99 of 189 right (52%, +0.15% a call), the rest 103 of 212 (49%);
+    flagged minus the rest +0.10% a session, t = 0.36.
+  * On two re-reads the flagged were right 47% and 49%, no better than the
+    rest.
+  * In sample (Oct–Dec) the flag reads 59%; its 09:20 and titles-only re-asks
+    read +0.18% and +0.34% against the FULL arm's +0.64%.
+  * **Do not quote 59% / +0.64% as what to expect.**
+* **H1–H4, Holm; all UNDERPOWERED, none proposed:**
+
+  | | The change | Result |
+  |---|---|---|
+  | H1 | A second read must agree | Leaned the wrong way, out of sample and live |
+  | H2 | Enter at the open | Open → 09:45 +0.45% a call (t = 3.35; live +0.44%), but +0.23% and +0.10% on the re-reads, and a planted 0.25% shows only at t = 1.88 |
+  | H3 | Names with no US listing | Nothing out of sample |
+  | H4 | Leave at noon | Nothing out of sample; live, the afternoon added +0.34% |
+
+* **The one lead, judged forward** (amendment 1; `tradelist_replay.py
+  --forward`).
+  * The 09:20 pre-open read's flagged calls from 12-17: `w_day − w945`.
+  * Decision at the 60th session: t ≥ 3, a placebo p < 0.01, both halves; a
+    planted 0.40% must show.
+  * Moving the entry to the open needs the list before 09:30, and is the
+    owner's decision.
+* **Seen on the way:** two asks of the same question on the same text change
+  the side about one time in five (79% the same side out of sample, 77% live).
+  A single read carries much luck.
+* **Corrected:** 12-16's US-listing split (+0.24% against +0.88%) used the
+  150-name map only. With every name's listing read it is +0.41% against
+  +0.80% live, and nothing out of sample.
+* **Nothing live changes.** The trade list, its email and the day-160 forward
+  test (16 of 23 since 12-09) run on unchanged.
+
 ## Day163b — Part 6 opens with the trade list, the flagged calls alone (owner); lab item 24: NULL, rejection #79; 12-16's morning (2026-12-16)
 
 * **The owner, after the 09:48 email:** "I trade based on the ones that are
@@ -5906,8 +5952,8 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **79 rejections through
-day-163 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **80 rejections through
+day-163c (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
@@ -5916,7 +5962,7 @@ record, day-156h; #74 a heavy-volume move against the sector, day-157; #75 a
 close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
 day-159; #77 an RSI extreme at the prior close, day-161; #78 the close at
 the session's high or low, day-162; #79 a pick on the trend's own side,
-day-163);
+day-163; #80 the trade list out of sample and four refinements, day-163c);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On

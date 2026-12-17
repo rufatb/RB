@@ -104,3 +104,37 @@ def test_asking_refuses_once_the_answers_are_pinned(tmp_path, monkeypatch):
     monkeypatch.setattr(T, 'CALLS', pinned)
     with pytest.raises(SystemExit, match='pinned already'):
         T.ask()
+
+
+def _ledger(tmp_path, sessions, stretch, seed=0):
+    """A pre-open ledger whose flagged calls gain `stretch` from the open to 09:45."""
+    import csv
+    import news_desk as N
+    rng = random.Random(seed)
+    path = tmp_path / 'news_calls.csv'
+    with path.open('w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=N.FIELDS)
+        w.writeheader()
+        for i in range(sessions):
+            day = (T.dt.date(2026, 12, 17) + T.dt.timedelta(days=i)).isoformat()
+            for k in range(4):
+                w945 = rng.gauss(0.2, 1.0)
+                w.writerow({'session': day, 'ticker': f'X{k}.TO', 'arm': 'preopen', 'side': 'LONG',
+                            'confidence': '0.65', 'material': 'True', 'title': 'Results',
+                            'w945': round(w945, 4), 'w_day': round(w945 + rng.gauss(stretch, 0.3), 4)})
+            w.writerow({'session': day, 'ticker': 'R.TO', 'arm': 'preopen', 'side': 'LONG',
+                        'confidence': '0.55', 'material': 'False', 'title': 'Dividend',
+                        'w945': 5.0, 'w_day': -5.0})          # not flagged: never counted
+    return path
+
+
+def test_the_forward_open_entry_waits_for_sixty_sessions(tmp_path):
+    assert T.forward(_ledger(tmp_path, 59, 0.5))['status'] == 'PENDING'
+
+
+def test_the_forward_open_entry_reads_a_planted_stretch(tmp_path):
+    got = T.forward(_ledger(tmp_path, 60, 0.5))
+    assert got['status'] == 'OPEN_BETTER' and got['look'] == 60 and got['calls'] == 240
+    assert got['mean'] == pytest.approx(0.5, abs=0.06)
+    gone = T.forward(_ledger(tmp_path, 60, 0.0, seed=1))
+    assert gone['status'] in ('SHORT', 'UNDERPOWERED')
