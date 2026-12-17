@@ -787,6 +787,12 @@ def audit(root, now=None):
            'received_html_verified': verified, 'email_delivery': (Store(root).delivery(session) or {}).get('state')}
     if trade is not None:
         out['trade_list'] = ['%s %s' % pair for pair in trade]
+        if desk.is_top2(section['trade']):
+            # day-163e: the pair the email marks, and whether the website export carries the same
+            pair = ['%s %s' % (c['side'], c['ticker']) for c in section['trade']['top2'].get('calls') or []]
+            sent = ((public.get('trade_list') or {}).get('top2_by_confidence') or {}).get('calls')
+            out['top2'] = pair
+            out['report_matches_export'] = bool(published and sent == pair)
     return out
 
 

@@ -118,6 +118,18 @@ def _pre_day163c_early_list(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _pre_day163e_top2(request, monkeypatch):
+    """Day-163e (owner, 2026-12-17): the trade list marks Catalyst's gold pair, the two
+    highest own confidences when three or more calls are flagged (`news_desk.TOP2_SHOW`),
+    and the website export carries it. The suite was written before it, so every test runs
+    with it off unless it is marked `day163e` (tests/test_news_desk_top2.py)."""
+    if request.node.get_closest_marker('day163e'):
+        return
+    import news_desk
+    monkeypatch.setattr(news_desk, 'TOP2_SHOW', False)
+
+
+@pytest.fixture(autouse=True)
 def _pre_day150_rules(request, monkeypatch):
     """Day-150 (owner, 2026-11-10) changed three switches for the morning of
     2026-11-11: a quality floor on Claude's Top 2 (`council.FLOOR`), one

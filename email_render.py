@@ -334,6 +334,8 @@ def text(d):
 INK, MUTED, RULE = '#17212b', '#5c6b7a', '#dde4ea'
 CARD, WASH, ACCENT = '#ffffff', '#f4f7f9', '#1f5c66'
 CAUTION = '#8a5f19'
+GOLD = '#a8780c'          # day-163e: the Top 2 by confidence label, as Catalyst marks it in gold
+TOP2_MARK = 'TOP 2 · '    # news_desk.TOP2_MARK (a test pins the two together)
 WARN_MARK = '⚠ '        # top_picks.DIRECTION_MARK and the shared-exposure lines
 # Day-155b: a section's paragraphs inherit this from their cell rather than
 # each carrying it (the same font, written once per section).
@@ -512,8 +514,13 @@ def _table(rows, first):
     for row in rows:
         cells = []
         for n, cell in enumerate(row):
-            body = (_badge(cell) if n == 0 and cell.strip().upper() in BADGES
-                    else full.escape(cell))
+            if n == 0 and cell.strip().upper() in BADGES:
+                body = _badge(cell)
+            elif cell.startswith(TOP2_MARK):         # day-163e: Catalyst's gold pair on the trade list
+                body = (f'<span style="color:{GOLD};font-weight:700">{full.escape(TOP2_MARK.rstrip(" ·"))}'
+                        f'</span> · <strong>{full.escape(cell[len(TOP2_MARK):])}</strong>')
+            else:
+                body = full.escape(cell)
             cells.append(f'<td>{body}</td>')
         out.append(f'<tr valign="top" style="border-bottom:1px solid {RULE}">' + ''.join(cells)
                    + '</tr>')

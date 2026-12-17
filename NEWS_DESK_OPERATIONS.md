@@ -99,6 +99,29 @@ the open, so from the 12-17 morning:
   and +0.36% live since 10-27 (t = 2.11): UNDERPOWERED as registered
   (`PREREGISTER_day163c_tradelist.md`, amendment 2); amendment 1 judges it forward.
 
+The Top 2 by confidence (day-163e, the owner's request of 2026-12-17: "make sure our
+system and email align with those top 2 clearly and will show downstream in banriq").
+The website (Catalyst) marks in gold the two highest own confidences on the trade list
+whenever three or more calls are flagged, equal confidences in alphabetical ticker
+order. The list was already in that order (`order_key`). From the 12-18 morning:
+- `trade['top2']` is frozen with the list (`news_desk.top_two`): the pair, how many were
+  flagged, and `tie` (every call at the second one's confidence) when a tie chose it.
+  Fewer than three flagged: no pair.
+- The 09:48 email's Part 6, the full report and the page: one line above the table names
+  the pair and the tie ("Top 2 by confidence (the gold pair on Catalyst): …"), and the two
+  rows read "TOP 2 · LONG …" with the label in gold. With one or two flagged calls the
+  line says there is no pair, as on Catalyst. The line names no confidence beside a side
+  and ticker, so `verify_render` still reads the table alone.
+- The DDA export adds `trade_list.top2_by_confidence` (calls, rule, flagged, tie); the
+  research calls are unchanged. `audit` prints `top2` and reads `report_matches_export`
+  false when the export lacks the email's pair.
+- The 09:31 email is unchanged: its list is the 09:20 read, which Catalyst does not use.
+- Display and export only: no call, ledger row, flag or order changes, and a section from
+  before renders and exports as it did (`news_desk.TOP2_SHOW = False` restores it).
+- Not proven: the top two by confidence did no better than all flagged calls on our
+  July–September replay (day-163c), and Catalyst's own 22-session backtest found no
+  reliable advantage either.
+
 Issuer text (day-157, 2026-12-02): newswire.ca refuses its release pages to
 this host, so a CNW release is verified from FMP's copy of the same release:
 FMP's press row at the same address or, since FMP's copies sit on PR Newswire,

@@ -1,5 +1,67 @@
 # Working notes for this repo
 
+## Day163e — the trade list marks Catalyst's Top 2 by confidence (owner); 12-17's morning, the first live 09:31 list (2026-12-17)
+
+* **The owner, mid-morning on 12-17** (with the website's guide, `Catalyst_Top_2_guide.pdf`):
+  "make sure our system and email align with those top 2 clearly and will show
+  downstream in banriq".
+  * **The website (Catalyst)** marks in gold the two highest own confidences on the trade
+    list whenever three or more calls are flagged, equal confidences in alphabetical
+    ticker order. Its backtest: 22 sessions (10-27 → 12-15), 10:00 → close against XIU
+    after 0.10%: the pair 70.5% right, +0.92% a session, against all flagged +0.83%. Its
+    guide says: "The replay found no reliable advantage over all flags."
+  * **The email's list was already in that order** (`news_desk.order_key`: material,
+    confidence, then ticker), so its first two rows were the pair, unmarked.
+* **What ships from the 12-18 morning** (`news_desk.TOP2_SHOW = True`, `TOP2 = 'day163e'`;
+  display and export only; `NEWS_DESK_OPERATIONS.md`).
+  * `trade['top2']` is frozen with the list (`news_desk.top_two`): the pair, how many were
+    flagged, and `tie` (every call at the second one's confidence) when a tie chose it.
+    Fewer than three flagged: no pair.
+  * **The 09:48 email's Part 6, the full report and the page:** one line above the table
+    names the pair and the tie, and the two rows read "TOP 2 · LONG …" with the label in
+    gold (`email_render.GOLD`). With one or two flagged calls the line says there is no
+    pair. The line names no confidence beside a side and ticker, so `verify_render` still
+    reads the table alone.
+  * **The DDA export** adds `trade_list.top2_by_confidence` (calls, rule, flagged, tie);
+    the research calls are unchanged. `audit` prints `top2` and reads
+    `report_matches_export` false when the export lacks the email's pair.
+  * **Unchanged:** the 09:31 email (its list is the 09:20 read, which Catalyst does not
+    use), every call, the ledger, the flag, the order. A section from before renders and
+    exports as it did.
+  * **Dry run on 12-17's real report:** the pair LONG MDA.TO and SHORT CSH-UN.TO (0.60
+    shared by CSH-UN.TO, GIB-A.TO and OGC.TO); text, HTML and Gmail-linked HTML verified;
+    two gold labels on the page.
+  * `tests/test_news_desk_top2.py`: 13 tests, all failing with the change reverted.
+    `tests/conftest.py` pins the switch off unless a test is marked `day163e`.
+* **Not claimed:** that the pair beats the list. On our July–September replay the top two
+  by confidence did no better than all flagged calls (day-163c; on the A1 read −0.38%,
+  t = −2.60), and confidence did not rank calls out of sample.
+* **The owner also asked** whether the 09:48 report now comes at 09:31 (no: the 09:31
+  email carries the 09:20 read's ★ list; the report needs the 09:45 bar), and whether
+  the 09:31 names appear in Part 6 (yes: the 09:32 read flagged all three again).
+* **12-17's morning was on time.** The machine restarted at 08:12 and again at 08:50 ET
+  with the disk intact; the four keys matched the 11-26 fingerprints. The pre-open desk
+  recorded 7 calls, 5 material (73a0579).
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a2844b72348fb6d` | LONG CLS.TO, SHORT ATD.TO; 7 release reads |
+  | Open check | 09:31 | `1a2846a8a9bbdc0c` | ★ LONG MDA.TO 0.70, GIB-A.TO 0.65, OGC.TO 0.60; KEEP both picks |
+  | Report | 09:49 | `1a2847b029367321` | NEWS DESK PARTIAL |
+
+  * **The Top 2:** LONG CLS.TO (Claude 0.53; 4 of 4 endorse) and SHORT ATD.TO (Claude
+    0.51; all four abstained, so it stands on the floor's confidence leg). The council's
+    own choice: LONG CLS.TO and SHORT AG.TO (3 of 4).
+  * Claude's desk (sealed 08:55:11; no selection) and ballot came through OpenRouter.
+  * **The first live 09:31 ★ list** (the 09:20 read): LONG MDA.TO, LONG GIB-A.TO, LONG
+    OGC.TO. The 09:32 read flagged all three again and added SHORT CSH-UN.TO (Chartwell
+    closes its $862.5M unit offering, 09:19).
+  * The received HTML VERIFIED (edition `3205c33eb82a…`, PARTIAL, 2 verified reads across
+    27 candidate issuers, featuring LONG MDA.TO and LONG GIB-A.TO); `report_matches_export`
+    true; the audit exited 6 for the status alone; one primary email in Sent.
+  * Records f181b14 (the job's own push), 23646ba (report run) and 68ac03e (open check).
+    Page v65.
+
 ## Day163d — two FMP checks on the news desk's calls: UNDERPOWERED, rejection #82 (owner, 2026-12-16 night)
 
 * **The owner:** "what else can we leverage FMP feed for to test improving the

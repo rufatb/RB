@@ -444,6 +444,18 @@ def public_news(news, session):
                 'calls': ['%s %s' % (row['side'], row['ticker']) for row in projection.get('research_calls', [])],
                 'error': trade.get('error'),
                 'note': 'The flagged calls alone: research_calls carries exactly these, and calls is empty.'}
+            # day-163e (owner, 2026-12-17): the pair the email marks, as Catalyst highlights it in
+            # gold, frozen with the report; a section from before exports as it did
+            if news_desk.is_top2(trade):
+                top2 = trade['top2']
+                projection['trade_list']['top2_by_confidence'] = {
+                    'version': top2['version'],
+                    'rule': ('with %d or more flagged calls, the two highest own confidences; equal '
+                             'confidences in alphabetical ticker order' % news_desk.TOP2_MIN),
+                    'calls': ['%s %s' % (c['side'], c['ticker']) for c in top2.get('calls') or []],
+                    'flagged': top2.get('flagged'),
+                    'tie': top2.get('tie'),
+                    'note': 'Display only and not proven: the pair has not beaten the whole list on any test.'}
     return projection
 
 

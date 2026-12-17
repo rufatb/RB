@@ -1165,13 +1165,79 @@ def trade_list(research):
         return dict(out, error=research['error'], calls=[])
     if not bar:
         return dict(out, error='NO_FLAG', calls=[])
-    return dict(out, calls=[c for c in sorted(research.get('calls') or [], key=order_key)
-                            if clears_bar(c, bar) and not deal_closed(c.get('title'))])
+    calls = [c for c in sorted(research.get('calls') or [], key=order_key)
+             if clears_bar(c, bar) and not deal_closed(c.get('title'))]
+    out = dict(out, calls=calls)
+    if TOP2_SHOW:                                # day-163e: Catalyst's pair, frozen beside the list
+        out['top2'] = top_two(calls)
+    return out
 
 
 def is_trade(sec):
     trade = (sec or {}).get('trade')
     return isinstance(trade, dict) and trade.get('version') == TRADE
+
+
+# Day-163e (owner, 2026-12-17): "make sure our system and email align with those top 2
+# clearly and will show downstream in banriq". The website (Catalyst) marks in gold the
+# two highest own confidences on the trade list whenever three or more calls are flagged,
+# equal confidences in alphabetical ticker order. The list is in that order already
+# (`order_key`); the email now marks the two rows, names the pair, and says when a tie
+# chose the second, and the website export carries the pair. Display and export only:
+# no call, ledger row, flag or order changes. Not proven: on our July-September replay
+# the top two did no better than all flagged calls (day-163c), and Catalyst's own
+# 22-session backtest says the same of its pair.
+TOP2 = 'day163e'
+TOP2_SHOW = True
+TOP2_MIN = 3
+TOP2_MARK = 'TOP 2 · '
+
+
+def _conf4(c):
+    return round(float(c['confidence']), 4)
+
+
+def top_two(calls):
+    """Catalyst's pair from the trade list's calls: with TOP2_MIN or more flagged, the two
+    highest own confidences, equal ones in alphabetical ticker order (the list's own order).
+    `tie` names every call at the second one's confidence when a tie chose between them.
+    Fewer than TOP2_MIN: no pair, as on Catalyst."""
+    ranked = sorted(calls or [], key=lambda c: (-_conf4(c), c['ticker']))
+    out = {'version': TOP2, 'flagged': len(ranked), 'calls': [], 'tie': None}
+    if len(ranked) < TOP2_MIN:
+        return out
+    pair = ranked[:2]
+    out['calls'] = [{'side': c['side'], 'ticker': c['ticker'], 'confidence': _conf4(c)} for c in pair]
+    edge = _conf4(pair[1])
+    tied = [c['ticker'] for c in ranked if _conf4(c) == edge]
+    if len(tied) > sum(1 for c in pair if _conf4(c) == edge):
+        out['tie'] = {'confidence': edge, 'tickers': tied}
+    return out
+
+
+def is_top2(trade):
+    top2 = (trade or {}).get('top2')
+    return isinstance(top2, dict) and top2.get('version') == TOP2
+
+
+def top2_line(top2):
+    """The line above the list: the pair, the tie that chose the second, and what is known.
+    It names no confidence beside a side and ticker, so `verify_render` reads the table alone."""
+    pair = top2.get('calls') or []
+    if not pair:
+        n = int(top2.get('flagged') or 0)
+        if not n:
+            return None
+        return (f"Fewer than {TOP2_MIN} flagged calls today ({n}), so no Top 2 pair, as on Catalyst.")
+    line = ('**Top 2 by confidence** (the gold pair on Catalyst): '
+            + ' and '.join(f"{c['side']} {c['ticker']}" for c in pair) + '.')
+    tie = top2.get('tie')
+    if tie:
+        names = tie['tickers']
+        listed = ', '.join(names[:-1]) + ' and ' + names[-1] if len(names) > 1 else names[0]
+        line += f" Own confidence {float(tie['confidence']):.2f} is shared by {listed}; the tie goes alphabetically."
+    return line + (' Not proven: neither our July–September replay nor Catalyst\'s 22-session backtest '
+                   'shows the pair beating the whole list.')
 
 
 def _clip(text, limit):
@@ -1183,9 +1249,9 @@ def _clip(text, limit):
     return (cut or text[:limit]) + '…'
 
 
-def _trade_row(c):
+def _trade_row(c, top=False):
     when = _when(c.get('first_at'))
-    return (f"| {c['side']} {c['ticker']} | {float(c['confidence']):.2f} | "
+    return (f"| {TOP2_MARK if top else ''}{c['side']} {c['ticker']} | {float(c['confidence']):.2f} | "
             f"{(when + ' · ') if when else ''}{_clip(c.get('title'), 90)} | {_clip(c.get('reason'), 180)} |")
 
 
@@ -1231,8 +1297,14 @@ def trade_lines(sec, concise=False):
     elif not calls:
         out.append('No call cleared the flag today: nothing on the trade list.')
     else:
+        # day-163e: Catalyst's pair, marked on its two rows and named above the table
+        top2 = trade['top2'] if is_top2(trade) else None
+        pair = {(c['side'], c['ticker']) for c in (top2 or {}).get('calls') or []}
+        line = top2_line(top2) if top2 else None
+        if line:
+            out.append(line)
         out += ['', '| Call | Own conf. | Release | Why |', '|---|---:|---|---|']
-        out += [_trade_row(c) for c in calls]
+        out += [_trade_row(c, top=(c['side'], c['ticker']) in pair) for c in calls]
     asked, answered = _num(research.get('events')), len(research.get('calls') or [])
     if asked and asked > answered and not trade.get('error'):
         out.append(f"⚠ The model left {_plural(int(asked - answered), 'release')} of {int(asked)} "

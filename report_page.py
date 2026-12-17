@@ -693,9 +693,16 @@ def _extra_sections(intra):
         if rows:
             head, body = rows[0], [r for r in rows[2:]]
             cells = lambda r: [c.strip() for c in r.strip('|').split('|')]
+
+            def cell(c):                        # day-163e: Catalyst's gold pair on the trade list
+                if c.startswith(news_desk.TOP2_MARK):
+                    return ('<span style="color:var(--caution);font-weight:600">'
+                            f'{escape(news_desk.TOP2_MARK.rstrip(" ·"))}</span> · '
+                            f'<strong>{escape(c[len(news_desk.TOP2_MARK):])}</strong>')
+                return escape(c)
             out += ('<div class="scroll"><table><thead><tr>'
                     + ''.join(f'<th>{escape(c)}</th>' for c in cells(head)) + '</tr></thead><tbody>'
-                    + ''.join('<tr>' + ''.join(f'<td>{escape(c)}</td>' for c in cells(r)) + '</tr>'
+                    + ''.join('<tr>' + ''.join(f'<td>{cell(c)}</td>' for c in cells(r)) + '</tr>'
                               for r in body) + '</tbody></table></div>')
             rows = []
     for line in text:
