@@ -1,5 +1,66 @@
 # Working notes for this repo
 
+## Day165 — the issuer's text from PR Newswire; a results release read without any figure is held off the trade list (owner, 2026-12-18)
+
+* **The owner, at about 14:30 on 12-18:** "we lost a lot of users and money today. look
+  at catalyst. Catalyst published only LONG ENGH.TO, with 0.60 confidence. There was no
+  Top 2 today." With their website assistant's read: ENGH −5.33% from 09:45 to 14:00
+  against XIU +0.69%; the release showed revenue −9.6% and net income −12.3%.
+* **Why it happened: the model read Enghouse's results from the title alone.**
+  * newswire.ca refuses the page here (HTTP 403 since 11-04) and FMP holds no copy
+    (Enghouse has no New York listing), so the FULL arm sent the item with `text: ''`.
+  * Its reason: "without clear earnings figures, the market may interpret the
+    announcement as positive". The flag reads only material and confidence.
+  * **Corrected:** I first told the owner the model had the title and the feed's
+    summary. It had the title alone; `items()` never sends the summary.
+  * Re-asked for diagnosis (not recorded): the title alone, SHORT 0.55 and 0.60; with
+    the release's text, SHORT 0.60 and 0.70, citing the declines.
+* **The owner said "yes build" to two changes,** registered first
+  (`PREREGISTER_day165_unread_results.md`; amendment 5 of day-155b; a display amendment
+  of day-160). Live from the 12-21 morning; read `NEWS_DESK_OPERATIONS.md`.
+  1. **PR Newswire's copy** (`prn_copy.py`, `ENABLED = True`). When newswire.ca refuses
+     a body and FMP has no copy, the 09:20 and 09:32 reads and the edition read
+     prnewswire.com's copy of the same release: the same slug, within five minutes, at
+     least 300 characters.
+     * Requests: the news sitemap's pages only back past the oldest release sought, then
+       one GET per matched page; each once, a 60 s budget (45 s for the edition), 2
+       refusals stop it. robots.txt allows all of it.
+     * Kept in `$RB_STATE_DIR/news_bodies/prn-<sha1>.json`, so later reads ask nothing.
+     * Staged files count `bodies_from_prnewswire` and `prnewswire_failed`; the edition
+       labels it "Matched PR Newswire copy".
+  2. **Held off the trade list** (`news_desk.UNREAD_GATE = True`, `HELD = 'day165'`). A
+     flagged call on a results release (`fmp_checks.is_results`, newest title) whose read
+     states no result (`RESULT_STATED`: an amount, a percentage, per share, or a word of
+     direction, in its titles and the text sent) is held.
+     * Off the 09:31 list (`early_list`; `early_held`), the 09:48 list (`trade['held']`,
+       frozen), the Top 2 pair and the export's research calls (`trade_list.held`).
+     * Each email names it under its list without a confidence ("⚠ Held off the trade
+       list: LONG ENGH.TO, a results release the model read from its title alone, with
+       no figure …"), so `verify_render` reads the table alone. The full report prints
+       it with its confidence in its own table.
+     * The flag, its forward verdict and record line, every call and ledger row are
+       unchanged.
+* **The ledger** gains `read_from` (`title`, `newswire`, `fmp`, `prnewswire`) and
+  `figures` (`yes`/`no`), blank on older rows; a blank row is never held.
+* **The record before** (descriptive, 09:45 → close against XIU through 12-17): held 15
+  calls, 6 right (40%), +0.29% a call, all at 0.60–0.65; kept 140, 84 right (60%),
+  +0.63%. A coin flip: the rule rests on failing closed on missing data, not on it.
+* **Day-139's decision** reads its first 40 pre-open sessions; 36 are recorded, so its
+  last four will read PR Newswire's copies where one exists. Its verdict is unchanged.
+* **Fixed on the way:** `news_edition.issuer_text` never imported `safe_detail`, so a
+  body newswire.ca did serve raised NameError and was set aside as unavailable.
+* **Dry run on 12-18's releases** (14:56 ET, scratch state and ledger, not recorded):
+  PR Newswire gave 3 of 9 events their text (Enghouse, Hemlo, Lightspeed) in 5.6 s; FMP
+  gave Agnico's; CIBC, IGM, National Bank, Rockpoint and TD have no copy there. The model
+  then read SHORT ENGH.TO 0.65 ("Revenue and net income declined year-over-year") and
+  LONG HMMC.TO 0.60, both material.
+* `tests/test_day165.py`: 21 tests. `tests/conftest.py` pins both switches off unless a
+  test is marked `day165`; no test asks prnewswire.com. The full suite passed: 3,778.
+* **Not claimed:** that either change makes a call right. On day-122's replay the full
+  text did no better than the title (FULL − HEADLINE +0.06%, t = 0.45).
+* **12-18's noon check** went at 12:00 ET (Gmail `1a28a1910f5f0152`, HTML OK, recorded):
+  SHORT WCP.TO +0.06% since 09:45.
+
 ## Day164b — lab item 25: NULL, rejection #83; 12-18's morning; why Part 6 had one call (2026-12-18)
 
 * **Lab item 25: NULL, rejection #83** (`AUDIT_day164_vwap.md`;

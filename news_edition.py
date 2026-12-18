@@ -35,6 +35,7 @@ PUBLISHERS = {'newswire.ca', 'www.newswire.ca', 'globenewswire.com', 'www.globen
               # day-157: FMP's copies of Cision's releases sit on PR Newswire, newswire.ca's US arm
               'prnewswire.com', 'www.prnewswire.com'}
 FMP_MATCH_WINDOW = dt.timedelta(minutes=5)
+PRN_BUDGET = 45            # day-165: seconds of PR Newswire requests in one edition run
 
 
 def local_now():
@@ -237,6 +238,7 @@ def fmp_issuer_text(release, ticker, root, *, timeout, get=None):
 def issuer_text(release, ticker, root, *, timeout, get=None):
     """Accept same-release FMP text or a publisher body from the allowed wire."""
     from urllib.parse import urlsplit
+    from diagnostics import safe_detail
 
     try:
         return fmp_issuer_text(release, ticker, root, timeout=timeout, get=get)
@@ -252,7 +254,19 @@ def issuer_text(release, ticker, root, *, timeout, get=None):
         if result.status_code != 200:
             raise ValueError(f'PUBLISHER_HTTP_{result.status_code}')
         return result.text
-    text = desk.body(source_url, Path(root) / 'news_bodies', fetch=fetch)
+    try:
+        text = desk.body(source_url, Path(root) / 'news_bodies', fetch=fetch)
+    except Exception:
+        # day-165: newswire.ca refuses release pages here; PR Newswire's copy of the same
+        # release (same slug, within five minutes, at least 300 characters), else unavailable
+        import prn_copy
+        if not prn_copy.ENABLED:
+            raise
+        try:
+            text, _ = prn_copy.shared(PRN_BUDGET).text(release, Path(root) / 'news_bodies', timeout=timeout)
+        except ValueError:
+            raise ValueError('ISSUER_BODY_UNAVAILABLE') from None
+        return safe_detail(text, desk.BODY_CHARS), prn_copy.LABEL
     if len(text) < MIN_BODY:
         raise ValueError('ISSUER_BODY_TOO_SHORT')
     return safe_detail(text, desk.BODY_CHARS), 'Publisher body'

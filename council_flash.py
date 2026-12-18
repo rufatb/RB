@@ -737,6 +737,16 @@ def early_today(now, path=None):
         return None
 
 
+def early_held_today(now, path=None):
+    """Day-165: the 09:20 read's flagged calls held off the 09:31 list
+    (`news_desk.early_held`). Never raises."""
+    try:
+        import news_desk as N
+        return N.early_held(_now(now).date().isoformat(), path or N.LEDGER)
+    except Exception:
+        return []
+
+
 def early_at_open(calls, now, *, quote, atr=None):
     """Each early call with where its Toronto listing opened and stands, signed to the call."""
     rows = []
@@ -764,16 +774,20 @@ def _early_names(early, limit=4):
     return ', '.join(names[:limit]) + (' +%d more' % (len(names) - limit) if len(names) > limit else '')
 
 
-def early_lines(early):
-    """The 09:31 email's trade list, first: None (the read did not run) says so."""
+def early_lines(early, held=None):
+    """The 09:31 email's trade list, first: None (the read did not run) says so.
+    Day-165: `held` (calls held off the list) is named under it, without a confidence."""
+    import news_desk as N
     if early is None:
         return ['', '## ★ Trade list for an entry now',
                 "The news desk's 09:20 read did not run today, so there is no list for the open: the "
                 'trade list comes in the 09:48 email.']
+    if not early and held:
+        return ['', '## ★ Trade list for an entry now',
+                "Nothing to enter at the open from the news desk's 09:20 read.", N.held_line(held)]
     if not early:
         return ['', '## ★ Trade list for an entry now',
                 "No call cleared the flag in the news desk's 09:20 read: nothing to enter at the open."]
-    import news_desk as N
     out = ['', "## ★ Trade list for an entry now · the news desk's 09:20 read",
            '| Call | Own conf. | Release | Price now | Open vs prior close, for the call | Now vs prior close, for the call |',
            '|---|---:|---|---|---|---|']
@@ -785,6 +799,8 @@ def early_lines(early):
         out.append('| %s %s | %.2f | %s%s | %s | %s | %s |' % (
             c['side'], c['ticker'], float(c['confidence']), (when + ' · ') if when else '',
             N._clip(c.get('title'), 80), price, _fmt(c.get('open_for_read')), now_cell))
+    if held:
+        out.append(N.held_line(held))
     out.append('Flagged = marked material with the model\'s own confidence 0.60 or more. ' + EARLY_NOTE)
     return out
 
@@ -872,7 +888,7 @@ def record_open_checks(rows, now, path=None):
     return len(new)
 
 
-def compose_open_decision(council, rows, now, section=None, reads=None, early=False):
+def compose_open_decision(council, rows, now, section=None, reads=None, early=False, early_held=None):
     """Day-150: the 09:31 email — one verdict per pick, and where each release
     read opened. None when there is neither a pick nor a read to check. Day-163c:
     `early` (the news desk's 09:20 read's flagged calls, priced) goes first; False
@@ -906,7 +922,7 @@ def compose_open_decision(council, rows, now, section=None, reads=None, early=Fa
              'Checked at %s ET against the live quote (FMP last trade). The full report follows at ~09:46.'
              % now.strftime('%H:%M')]
     if early is not False:
-        lines += early_lines(early)
+        lines += early_lines(early, early_held)
     if rows:
         lines += ['', '## The 09:00 picks at the open',
                   '| Pick | Verdict | Why | Price now | Open vs prior close, for the pick | Now vs prior close, for the pick | Against its sector fund | Wrong if | Wrong if, from here |',
@@ -1101,7 +1117,8 @@ def prepare_open(state_dir, now=None, *, quote=None):
             priced = early_at_open(early, now, quote=quote, atr=atr) if early else early
             made = compose_open_decision(council if sat else None, rows, now, section=sec,
                                          reads=reads_at_open(reads, now, quote=quote, atr=atr),
-                                         early=priced)
+                                         early=priced,
+                                         early_held=early_held_today(now) if early is not False else None)
         except Exception:                     # the new email must never cost the one it replaced
             made = None
         try:                                  # the record never costs the email

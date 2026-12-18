@@ -96,3 +96,21 @@ in-sample numbers are a description. **Only the forward sessions judge it.**
 ## Cost
 
 None. Every field the rule reads is already in the ledger.
+
+## Display amendment (day-165, 2026-12-18, before any session it covers): a results release read without a figure is held off the list
+
+* **The flag and its verdict are unchanged.** `clears_bar` still marks material
+  calls with their own confidence at 0.60 or more, `flag_verdict` still reads
+  every such call, and its record line is unchanged.
+* **What changes is the trade list drawn from it** (the 09:31 list, the 09:48
+  list, the Top 2 pair and the website export's research calls). A flagged call
+  on a results release (day-163d's rule on its newest title) whose read states
+  no result (`news_desk.RESULT_STATED` on its titles and the text it was given;
+  the ledger's `figures` is `no`) is held off the list and named below it,
+  without a confidence. It stays in the ledger and is scored.
+* **Why.** On 12-18 the list's one call, LONG ENGH.TO 0.60, was Enghouse's
+  results read from the title alone; the model's reason said it had no figures.
+  Before the rule (descriptive, 09:45 → close against XIU through 12-17): held
+  15 calls, 6 right, +0.29% a call; kept 140, 84 right, +0.63%. A coin flip,
+  which is what a guess is: the rule rests on failing closed on missing data,
+  not on that record. `PREREGISTER_day165_unread_results.md`, change 2.

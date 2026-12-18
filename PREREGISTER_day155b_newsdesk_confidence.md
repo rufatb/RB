@@ -281,3 +281,28 @@ that will have a highest score".
 * **Nothing is known of a return under this amendment:** no call was recorded
   under it before 12-07. The 12-04 rerun (asked at 09:54 ET, emailed, not in
   the ledger) answered National Bank once, LONG 0.70.
+
+## Amendment 5 (2026-12-18, before any session it covers): PR Newswire's copy of a refused release
+
+* **What happened on 2026-12-18.** The trade list's one call, LONG ENGH.TO 0.60,
+  was Enghouse's fourth-quarter results read from the title alone: newswire.ca
+  refuses release pages to this host (HTTP 403 since 11-04, never bypassed),
+  and FMP holds no copy because Enghouse does not trade in New York. The
+  release said revenue and net income fell.
+* **The input, from 2026-12-21.** When newswire.ca refuses a release's body and
+  FMP holds no copy (amendment 3), the FULL arm (09:32) and the pre-open arm
+  (09:20) read PR Newswire's copy of the same release (`prn_copy.py`): the same
+  slug, published within five minutes, at least 300 characters of release body.
+  PR Newswire is Cision's US site; on 12-18 it held Enghouse's, Hemlo's and
+  Lightspeed's releases at the same minute as newswire.ca. Requests: its news
+  sitemap's pages until one reaches back past the oldest release sought, then
+  one GET per matched release page; each once, inside a 60-second budget.
+  Full terms: `PREREGISTER_day165_unread_results.md`, change 1.
+* **The ledger** gains two last columns, blank on every older row: `read_from`
+  (`title`, or the text's sources: `newswire`, `fmp`, `prnewswire`) and
+  `figures` (whether what the model read states a result).
+* **The question, the prompt and the scoring are unchanged,** and so are the
+  verdicts' populations and bars. The HEADLINE arm still reads titles only.
+* **Nothing is known of a return under this amendment:** no call was recorded
+  under it before 12-21. A diagnostic re-ask of 12-18's releases with the copies
+  (scratch ledger, not recorded) read ENGH.TO SHORT 0.65.

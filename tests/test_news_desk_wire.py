@@ -139,4 +139,4 @@ def test_each_call_records_where_its_symbol_came_from(tmp_path):
     assert got == {('AAA.TO', 'full'): 'opening', ('AAA.TO', 'headline'): 'opening',
                    ('BBB.TO', 'full'): 'tag', ('BBB.TO', 'headline'): 'tag',
                    ('CCC.TO', 'full'): 'opening', ('CCC.TO', 'headline'): 'opening'}
-    assert N.FIELDS[-1] == 'tickers_from'              # a new last column; older rows read blank
+    assert N.FIELDS[-3:] == ('tickers_from', 'read_from', 'figures')   # new last columns (day-165 added two); older rows read blank

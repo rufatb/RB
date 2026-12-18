@@ -122,6 +122,39 @@ order. The list was already in that order (`order_key`). From the 12-18 morning:
   July–September replay (day-163c), and Catalyst's own 22-session backtest found no
   reliable advantage either.
 
+Held off the trade list (day-165, the owner's "yes build" of 2026-12-18, after LONG
+ENGH.TO 0.60, Enghouse's results read from the title alone, was the list's one call).
+From the 12-21 morning (`news_desk.UNREAD_GATE = True`, `HELD = 'day165'`):
+- A flagged call is held off when its release is a results release (day-163d's
+  `fmp_checks.is_results` on its newest title) and what the model read states no result:
+  no amount, percentage, per-share figure or word of the result's direction
+  (`news_desk.RESULT_STATED`) in its titles or the text it was sent. The ledger's
+  `figures` column records it (`yes`/`no`); a row from before is blank and never held.
+- Held from the 09:31 list (`early_list`; `early_held` gives the held ones), the 09:48
+  list (`trade['held']`, frozen), the Top 2 pair (drawn after) and the export's
+  research calls (`trade_list.held` carries them apart).
+- Each email names a held call under its list: "⚠ Held off the trade list: LONG ENGH.TO,
+  a results release the model read from its title alone, with no figure …", side and
+  ticker without a confidence, so `verify_render` reads the table alone. The full report
+  and the page print it with its confidence in its own table, below the flag's.
+- Unchanged: the flag (`clears_bar`), its forward verdict and record line, every call and
+  ledger row. `UNREAD_GATE = False` restores the list as it was.
+
+PR Newswire's copy (day-165, from the 12-21 morning; `prn_copy.ENABLED = True`): when
+newswire.ca refuses a release's body and FMP holds no copy, the 09:20 and 09:32 reads and
+the edition read PR Newswire's copy of the same release: the same slug (the address's last
+segment less its number) published within five minutes, at least 300 characters of
+release body. `prn_copy.Lookup` reads the news sitemap's pages, newest first, only until
+one reaches back past the oldest release sought (at most 25, a 0.3 s pause), then one GET
+per matched release; each request once, a 60-second budget a staging (45 s for the
+edition), and it stops asking after 2 refusals. A copy is kept in
+`$RB_STATE_DIR/news_bodies/prn-<sha1 of the newswire.ca address>.json`, so the later reads
+of the morning ask nothing. The staged files count `bodies_from_prnewswire` and
+`prnewswire_failed`; the ledger's `read_from` names the text's source (`title`,
+`newswire`, `fmp`, `prnewswire`). The edition labels the text "Matched PR Newswire
+copy". On 12-18 it covered 3 of 9 events (Enghouse, Hemlo, Lightspeed); Canada-only
+releases (the banks' notices, fund distributions) are not on PR Newswire.
+
 Issuer text (day-157, 2026-12-02): newswire.ca refuses its release pages to
 this host, so a CNW release is verified from FMP's copy of the same release:
 FMP's press row at the same address or, since FMP's copies sit on PR Newswire,

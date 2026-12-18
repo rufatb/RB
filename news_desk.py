@@ -67,7 +67,7 @@ ARMS = ('full', 'headline')
 FIELDS = ('session', 'ticker', 'arm', 'side', 'confidence', 'material', 'reason', 'releases',
           'first_at', 'title', 'url', 'model', 'prompt_version',
           'w945', 'w945_raw', 'w_day', 'w_day_raw', 'gap', 'gap_raw', 'w5d', 'w5d_raw',
-          'scored_at', 'scored_5d_at', 'asked_at', 'tickers_from')
+          'scored_at', 'scored_5d_at', 'asked_at', 'tickers_from', 'read_from', 'figures')
 # Day-139: the FULL arm asked before the open (PREREGISTER_day139_newsdesk_open.md).
 PREOPEN_ARM = 'preopen'
 PREOPEN_VERSION = PROMPT_VERSION + '+day139-preopen'
@@ -258,6 +258,86 @@ def fmp_copy(release, ticker, state_dir, *, get=None):
     return text
 
 
+PRN_BUDGET = 60            # day-165: seconds of PR Newswire requests in one staging
+
+
+def release_texts(evs, state_dir, *, prn=None):
+    """The FULL arm's release texts: newswire.ca's body, else FMP's copy
+    (amendment 3, day-157), else PR Newswire's (amendment 5, day-165); a release
+    none of them gives goes with its title only, as before.
+
+    ({url: text}, {url: source}, bodies_failed, counts): the source is the
+    ledger's `read_from` name; bodies_failed counts newswire.ca's failures by
+    type, as the staged files always have."""
+    import prn_copy
+    texts, sources, failed = {}, {}, collections.Counter()
+    counts = {'from_fmp': 0, 'from_prnewswire': 0, 'prnewswire_failed': collections.Counter()}
+    fmp_get = _memo_fmp_get()
+    cache = Path(state_dir) / 'news_bodies'
+    if prn is None and prn_copy.ENABLED:
+        prn = prn_copy.Lookup(budget=PRN_BUDGET)
+    for e in evs:
+        for r in e['releases']:
+            try:
+                texts[r['url']] = body(r['url'], cache)
+                sources[r['url']] = 'newswire'
+                continue
+            except Exception as exc:     # counted; FMP's copy, then PR Newswire's, else the title only
+                failed[type(exc).__name__] += 1
+            try:
+                texts[r['url']] = fmp_copy(r, e['ticker'], state_dir, get=fmp_get)
+                sources[r['url']] = 'fmp'
+                counts['from_fmp'] += 1
+                continue
+            except Exception:            # counted below as bodies_failed less the copies found
+                pass
+            if prn is None or not prn_copy.ENABLED:
+                continue
+            try:
+                texts[r['url']], _ = prn.text(r, cache)
+                sources[r['url']] = prn_copy.SOURCE
+                counts['from_prnewswire'] += 1
+            except Exception as exc:     # named in the staged file, never silent
+                counts['prnewswire_failed'][prn_copy._code(exc)] += 1
+    counts['prnewswire_failed'] = dict(counts['prnewswire_failed'])
+    if prn is not None:
+        counts['prnewswire_asked'] = dict(prn.asked)
+    return texts, sources, failed, counts
+
+
+# Day-165 (owner, 2026-12-18): a results release the model read without any figure
+# is never on the trade list (PREREGISTER_day165_unread_results.md, change 2).
+RESULT_STATED = re.compile(
+    r'\$\s?\d|\d[\d,]*(?:\.\d+)?\s?%|\b\d[\d,]*(?:\.\d+)?\s?(?:thousand|million|billion)\b'
+    r'|\bper (?:share|unit)\b'
+    r'|\b(?:record|strong|stronger|weak|weaker|higher|lower|increase[sd]?|decrease[sd]?|grew|growth'
+    r'|rose|fell|decline[sd]?|beat|beats|missed|raise[sd]?|surge[sd]?|profit|loss(?:es)?)\b', re.I)
+
+
+def read_from(e, texts, sources, arm='full'):
+    """What the model was given for this event: 'title' alone, or the text's
+    sources joined by '+' (newswire, fmp, prnewswire)."""
+    if arm == 'headline':
+        return 'title'
+    got = []
+    for r in e['releases']:
+        source = sources.get(r['url']) or 'text'
+        if (texts.get(r['url']) or '').strip() and source not in got:
+            got.append(source)
+    return '+'.join(got) or 'title'
+
+
+def figures(e, texts, arm='full'):
+    """'yes' when what the model read for this event (its titles, and for the FULL
+    arm the text it was sent) states a result (`RESULT_STATED`), else 'no'."""
+    seen = []
+    for r in e['releases']:
+        seen.append(r.get('title') or '')
+        if arm != 'headline':
+            seen.append((texts.get(r['url']) or '')[:BODY_CHARS])
+    return 'yes' if RESULT_STATED.search('\n'.join(seen)) else 'no'
+
+
 def items(evs, arm, texts):
     """The request items for one arm. `texts` maps url -> body (full arm only)."""
     out = []
@@ -378,7 +458,7 @@ def unresolved(problems):
 # ── morning staging ─────────────────────────────────────────────────────────
 
 def stage(state_dir, now=None, *, chart=daily_chart, archive=None, client=None,
-          collect=True, path=LEDGER):
+          collect=True, path=LEDGER, prn=None):
     import newswire
     now = now or dt.datetime.now(ET)
     session = now.date()
@@ -391,19 +471,8 @@ def stage(state_dir, now=None, *, chart=daily_chart, archive=None, client=None,
         import prepare_deepseek
         prepare_deepseek.load_private_key(state_dir)
     evs, excluded = events(session, chart=chart, archive=archive, pending_ok=True)
-    texts, body_failed, from_fmp = {}, collections.Counter(), 0
-    fmp_get = _memo_fmp_get()
-    for e in evs:
-        for r in e['releases']:
-            try:
-                texts[r['url']] = body(r['url'], Path(state_dir) / 'news_bodies')
-            except Exception as exc:     # counted; FMP's copy of the release, else its title only
-                body_failed[type(exc).__name__] += 1
-                try:
-                    texts[r['url']] = fmp_copy(r, e['ticker'], state_dir, get=fmp_get)
-                    from_fmp += 1
-                except Exception:        # counted below as bodies_failed less bodies_from_fmp
-                    pass
+    texts, sources, body_failed, copies = release_texts(evs, state_dir, prn=prn)
+    from_fmp = copies['from_fmp']
     arms = {}
     for arm in ARMS:
         calls, problems, model = answer(evs, arm, texts, client=client)
@@ -419,7 +488,9 @@ def stage(state_dir, now=None, *, chart=daily_chart, archive=None, client=None,
                          'first_at': e['releases'][0]['published_at'],
                          'title': e['releases'][-1]['title'][:200], 'url': e['releases'][-1]['url'],
                          'model': arms[arm]['model'] or MODEL, 'prompt_version': PROMPT_VERSION,
-                         'tickers_from': symbol_source(e)})
+                         'tickers_from': symbol_source(e),
+                         'read_from': read_from(e, texts, sources, arm),
+                         'figures': figures(e, texts, arm)})
     ledger = read(path)
     seen = {(r['session'], r['ticker'], r['arm']) for r in ledger}
     added = [r for r in rows if (r['session'], r['ticker'], r['arm']) not in seen]
@@ -432,6 +503,8 @@ def stage(state_dir, now=None, *, chart=daily_chart, archive=None, client=None,
     out = {'session': session.isoformat(), 'staged_at': now.isoformat(),
            'prompt_version': PROMPT_VERSION, 'events': len(evs), 'excluded': excluded,
            'bodies_failed': dict(body_failed), 'bodies_from_fmp': from_fmp,
+           'bodies_from_prnewswire': copies['from_prnewswire'],
+           'prnewswire_failed': copies['prnewswire_failed'],
            'problems': {a: arms[a]['problems'] for a in ARMS},
            'calls': [r for r in rows if r['arm'] == 'full'],
            'headline': {r['ticker']: r['side'] for r in rows if r['arm'] == 'headline'},
@@ -448,7 +521,7 @@ def blind(staged):
 
 
 def stage_preopen(state_dir, now=None, *, chart=daily_chart, archive=None, client=None,
-                  collect=True, path=LEDGER, clock=None):
+                  collect=True, path=LEDGER, clock=None, prn=None):
     """Day-139: the FULL arm asked BEFORE the open, on the releases published
     by the moment of asking, recorded as arm 'preopen' with `asked_at`.
 
@@ -471,19 +544,8 @@ def stage_preopen(state_dir, now=None, *, chart=daily_chart, archive=None, clien
         import prepare_deepseek
         prepare_deepseek.load_private_key(state_dir)
     evs, excluded = events(session, chart=chart, archive=archive, pending_ok=True, until=now)
-    texts, body_failed, from_fmp = {}, collections.Counter(), 0
-    fmp_get = _memo_fmp_get()
-    for e in evs:
-        for r in e['releases']:
-            try:
-                texts[r['url']] = body(r['url'], Path(state_dir) / 'news_bodies')
-            except Exception as exc:     # counted; FMP's copy of the release, else its title only
-                body_failed[type(exc).__name__] += 1
-                try:
-                    texts[r['url']] = fmp_copy(r, e['ticker'], state_dir, get=fmp_get)
-                    from_fmp += 1
-                except Exception:
-                    pass
+    texts, sources, body_failed, copies = release_texts(evs, state_dir, prn=prn)
+    from_fmp = copies['from_fmp']
     calls, problems, model = answer(evs, 'full', texts, client=client)
     answered = clock()
     if answered.astimezone(ET).time() >= PREOPEN_CUTOFF:
@@ -499,7 +561,9 @@ def stage_preopen(state_dir, now=None, *, chart=daily_chart, archive=None, clien
                          'title': e['releases'][-1]['title'][:200], 'url': e['releases'][-1]['url'],
                          'model': model or MODEL, 'prompt_version': PREOPEN_VERSION,
                          'asked_at': answered.astimezone(ET).isoformat(timespec='seconds'),
-                         'tickers_from': symbol_source(e)})
+                         'tickers_from': symbol_source(e),
+                         'read_from': read_from(e, texts, sources),
+                         'figures': figures(e, texts)})
     ledger = read(path)
     seen = {(r['session'], r['ticker'], r['arm']) for r in ledger}
     added = [r for r in rows if (r['session'], r['ticker'], r['arm']) not in seen]
@@ -508,7 +572,8 @@ def stage_preopen(state_dir, now=None, *, chart=daily_chart, archive=None, clien
     out = {'session': session.isoformat(), 'status': 'RECORDED', 'asked_from': now.isoformat(),
            'answered_at': answered.isoformat(), 'prompt_version': PREOPEN_VERSION,
            'events': len(evs), 'excluded': excluded, 'bodies_failed': dict(body_failed),
-           'bodies_from_fmp': from_fmp,
+           'bodies_from_fmp': from_fmp, 'bodies_from_prnewswire': copies['from_prnewswire'],
+           'prnewswire_failed': copies['prnewswire_failed'],
            'problems': problems, 'calls': rows, 'added': len(added)}
     Path(state_dir, PREOPEN_STAGED).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     return out
@@ -1125,22 +1190,38 @@ def early_list(session, path=LEDGER):
                  'material': True, 'title': r.get('title'), 'first_at': r.get('first_at'),
                  'reason': r.get('reason'), 'asked_at': r.get('asked_at')}
                 for r in sorted(rows.values(), key=order_key)
-                if clears_bar(r) and not deal_closed(r.get('title'))]
+                if clears_bar(r) and not deal_closed(r.get('title')) and not held_off(r)]
     except Exception:
         return None
 
 
-def early_line(early, calls):
+def early_held(session, path=LEDGER):
+    """Day-165: the 09:20 read's flagged calls held off the 09:31 list (`held_off`),
+    side, ticker and title only. Never raises: a ledger that cannot be read gives []."""
+    try:
+        rows = {}
+        for r in read(path):
+            if r.get('arm') == PREOPEN_ARM and r.get('session') == session:
+                rows.setdefault(r['ticker'], r)
+        return [_held_entry(r) for r in sorted(rows.values(), key=order_key)
+                if clears_bar(r) and not deal_closed(r.get('title')) and held_off(r)]
+    except Exception:
+        return []
+
+
+def early_line(early, calls, held=()):
     """How this list compares with the 09:20 read's list the 09:31 email carried.
     Tickers only, never a confidence beside one, so `verify_render` reads the table
-    alone."""
+    alone. Day-165: a name held off at 09:32 (`held`, its tickers) is named so."""
     if not early:
         return 'The 09:31 email had no trade list: no call cleared the flag in the 09:20 read.'
     later = {c['ticker']: c['side'] for c in calls}
     first = {c['ticker'] for c in early}
+    held = set(held or ())
     again = [c['ticker'] for c in early if later.get(c['ticker']) == c['side']]
     other = [c['ticker'] for c in early if later.get(c['ticker']) not in (None, c['side'])]
-    dropped = [c['ticker'] for c in early if c['ticker'] not in later]
+    kept_off = [c['ticker'] for c in early if c['ticker'] not in later and c['ticker'] in held]
+    dropped = [c['ticker'] for c in early if c['ticker'] not in later and c['ticker'] not in held]
     added = [c['ticker'] for c in calls if c['ticker'] not in first]
     parts = ["The 09:31 email's list (the 09:20 read, for an entry at the open): "
              + ', '.join(f"{c['side']} {c['ticker']}" for c in early) + '.']
@@ -1148,6 +1229,9 @@ def early_line(early, calls):
         parts.append('Flagged again at 09:32: ' + ', '.join(again) + '.')
     if other:
         parts.append('Read the other way at 09:32: ' + ', '.join(other) + '.')
+    if kept_off:
+        parts.append('Held off at 09:32 (a results release read without any figure): '
+                     + ', '.join(kept_off) + '.')
     if dropped:
         parts.append('Not flagged at 09:32: ' + ', '.join(dropped) + '.')
     if added:
@@ -1167,10 +1251,68 @@ def trade_list(research):
         return dict(out, error='NO_FLAG', calls=[])
     calls = [c for c in sorted(research.get('calls') or [], key=order_key)
              if clears_bar(c, bar) and not deal_closed(c.get('title'))]
+    if UNREAD_GATE:                              # day-165: never a results release read without a figure
+        out['held'] = {'version': HELD, 'rule': HELD_RULE,
+                       'calls': [_held_entry(c) for c in calls if held_off(c)]}
+        calls = [c for c in calls if not held_off(c)]
     out = dict(out, calls=calls)
     if TOP2_SHOW:                                # day-163e: Catalyst's pair, frozen beside the list
         out['top2'] = top_two(calls)
     return out
+
+
+# Day-165 (owner, 2026-12-18, "yes build"): on 12-18 the trade list's one call, LONG
+# ENGH.TO 0.60, was Enghouse's results read from the title alone (newswire.ca refuses
+# the body here and FMP holds no copy); the model's own reason said it had no figures,
+# and the results showed revenue and net income down. A flagged call on a results
+# release whose read states no result (`RESULT_STATED`, the `figures` column) is held
+# off the 09:31 list, the 09:48 list, the Top 2 pair and the website export's research
+# calls, and named below the list. Display and export only: the flag (`clears_bar`),
+# its forward verdict, the ledger and every call are unchanged; a row from before
+# carries no `figures` and is never held. Not claimed: that a held call loses; its
+# record before was a coin flip (PREREGISTER_day165_unread_results.md).
+HELD = 'day165'
+UNREAD_GATE = True
+HELD_RULE = ('a results release (day-163d\'s rule on its newest title) whose read states no result: '
+             'no amount, percentage or word of the result\'s direction in its titles or the text read')
+
+
+def held_off(c):
+    """Day-165: a flagged call held off the trade list: a results release
+    (`fmp_checks.is_results` on its newest title) read without any figure
+    (`figures` 'no'). A row from before carries no `figures` and is never held."""
+    if not UNREAD_GATE or str(c.get('figures') or '').strip().lower() != 'no':
+        return False
+    import fmp_checks
+    return fmp_checks.is_results([c.get('title') or ''])
+
+
+def _held_entry(c):
+    return {'side': c['side'], 'ticker': c['ticker'], 'confidence': round(float(c['confidence']), 4),
+            'title': c.get('title'), 'first_at': c.get('first_at'),
+            'read_from': c.get('read_from') or None}
+
+
+def is_held(trade):
+    held = (trade or {}).get('held')
+    return isinstance(held, dict) and held.get('version') == HELD
+
+
+def held_line(held):
+    """The ⚠ line under the list. Side and ticker, never a confidence beside them, so
+    `verify_render` reads the table alone."""
+    held = list(held or [])
+    if not held:
+        return None
+    names = ', '.join(c['side'] + ' ' + c['ticker'] for c in held)
+    titled = all((c.get('read_from') or 'title') == 'title' for c in held)
+    if len(held) == 1:
+        how = 'from its title alone, with no figure' if titled else 'without any figure'
+        return (f"⚠ Held off the trade list: {names}, a results release the model read {how}. "
+                "Its side is a guess; it stays in the record and is scored.")
+    how = 'from their titles alone, with no figure' if titled else 'without any figure'
+    return (f"⚠ Held off the trade list: {names}, results releases the model read {how}. "
+            "Their sides are guesses; they stay in the record and are scored.")
 
 
 def is_trade(sec):
@@ -1283,6 +1425,7 @@ def trade_lines(sec, concise=False):
     from news_edition import MORNING_TITLE, edition_lines
     trade, research = sec['trade'], sec.get('research') or {}
     calls = trade.get('calls') or []
+    held = (trade['held'].get('calls') or []) if is_held(trade) else []    # day-165
     out = ['', '## ' + MORNING_TITLE,
            f"**{BAR_MARK} Trade list** · the news desk's flagged calls (marked material, its own confidence "
            f"{float(trade.get('confidence', BAR_CONFIDENCE)):.2f} or more) · 09:45 ET to the close."]
@@ -1294,6 +1437,8 @@ def trade_lines(sec, concise=False):
     elif not calls and research.get('status') not in {'READY', 'PARTIAL'}:
         out.append(f"The desk's own read is unavailable today: {research.get('reason')}. "
                    "Nothing on the trade list.")
+    elif not calls and held:
+        out.append('Nothing on the trade list today.')
     elif not calls:
         out.append('No call cleared the flag today: nothing on the trade list.')
     else:
@@ -1305,6 +1450,8 @@ def trade_lines(sec, concise=False):
             out.append(line)
         out += ['', '| Call | Own conf. | Release | Why |', '|---|---:|---|---|']
         out += [_trade_row(c, top=(c['side'], c['ticker']) in pair) for c in calls]
+    if held and not trade.get('error'):
+        out.append(held_line(held))
     asked, answered = _num(research.get('events')), len(research.get('calls') or [])
     if asked and asked > answered and not trade.get('error'):
         out.append(f"⚠ The model left {_plural(int(asked - answered), 'release')} of {int(asked)} "
@@ -1318,7 +1465,7 @@ def trade_lines(sec, concise=False):
                        f"({flip}), on the full report.")
     early = trade.get('early')                   # day-163c: the list the 09:31 email carried
     if isinstance(early, dict) and early.get('version') == EARLY:
-        out.append(early_line(early.get('calls') or [], calls))
+        out.append(early_line(early.get('calls') or [], calls, held={c['ticker'] for c in held}))
     bar = research.get('bar')
     bar = bar if isinstance(bar, dict) and bar.get('version') == BAR else None
     if bar and concise:                          # day-163b: the email's record is one short line
@@ -1327,7 +1474,7 @@ def trade_lines(sec, concise=False):
             out.append(line)
     elif bar:
         out += bar_lines(bar, calls)[1:]          # the record; the list itself names the calls
-    on = {(c['side'], c['ticker']) for c in calls}
+    on = {(c['side'], c['ticker']) for c in calls} | {(c['side'], c['ticker']) for c in held}
     rest = [c for c in research.get('calls') or [] if (c['side'], c['ticker']) not in on]
     if concise:
         closed = sum(1 for c in rest if _is_material(c.get('material')) and deal_closed(c.get('title')))
@@ -1357,6 +1504,12 @@ def trade_lines(sec, concise=False):
         out += [f"⚠ {c['side']} {c['ticker']} is no trade: its release says its takeover has closed, "
                 "so the shares sit at the deal price until they are delisted."
                 for c in material if deal_closed(c.get('title'))]
+    if held:                                     # day-165: flagged, held off the list
+        out += ['', 'Held off the trade list (a results release the model read without any figure):', '',
+                '| Call | Own conf. | Release | Why |', '|---|---:|---|---|']
+        out += [_trade_row(r) for c in held
+                for r in [next((x for x in research.get('calls') or []
+                                if (x['side'], x['ticker']) == (c['side'], c['ticker'])), c)]]
     if routine:
         out.append('Routine releases, no view (the model expects no move): ' + '; '.join(
             f"{c['ticker']} — {str(c.get('title'))[:70]}" for c in routine) + '.')

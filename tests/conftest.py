@@ -130,6 +130,21 @@ def _pre_day163e_top2(request, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _pre_day165(request, monkeypatch):
+    """Day-165 (owner, 2026-12-18): the news desk reads PR Newswire's copy of a release
+    newswire.ca refuses (`prn_copy.ENABLED`), and a results release read without any
+    figure is held off the trade list (`news_desk.UNREAD_GATE`). The suite was written
+    before them, so every test runs with both off unless it is marked `day165`
+    (tests/test_day165.py): no test asks prnewswire.com."""
+    if request.node.get_closest_marker('day165'):
+        return
+    import news_desk
+    import prn_copy
+    monkeypatch.setattr(prn_copy, 'ENABLED', False)
+    monkeypatch.setattr(news_desk, 'UNREAD_GATE', False)
+
+
+@pytest.fixture(autouse=True)
 def _pre_day150_rules(request, monkeypatch):
     """Day-150 (owner, 2026-11-10) changed three switches for the morning of
     2026-11-11: a quality floor on Claude's Top 2 (`council.FLOOR`), one

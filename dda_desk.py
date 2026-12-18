@@ -456,6 +456,15 @@ def public_news(news, session):
                     'flagged': top2.get('flagged'),
                     'tie': top2.get('tie'),
                     'note': 'Display only and not proven: the pair has not beaten the whole list on any test.'}
+            # day-165 (owner, 2026-12-18): flagged calls held off the list, a results release
+            # the model read without any figure; not in research_calls. A section from before
+            # exports as it did.
+            if news_desk.is_held(trade):
+                held = trade['held']
+                projection['trade_list']['held'] = {
+                    'version': held['version'], 'rule': held.get('rule'),
+                    'calls': ['%s %s' % (c['side'], c['ticker']) for c in held.get('calls') or []],
+                    'note': 'Flagged but held off the trade list: not to be shown as calls.'}
     return projection
 
 
