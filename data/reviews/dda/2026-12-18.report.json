@@ -1,0 +1,168 @@
+{
+ "exported_at": "2026-12-18T09:46:28.241691-05:00",
+ "report": {
+  "generated_at": "2026-12-18T09:46:19.035149-05:00",
+  "intraday": {
+   "news_desk": {
+    "answered": 2,
+    "calls": [],
+    "candidates": 21,
+    "edition": "morning",
+    "edition_id": "53839928ee2a501bdd5dd45dee08811da402bdf511ed18cfaf2dd5cb1dfed714",
+    "edition_version": "news-desk-edition-v1",
+    "parent_edition_id": null,
+    "prompt_version": "news-desk-edition-v1",
+    "reason": "issuer body unavailable",
+    "research_calls": [
+     {
+      "arm": "full",
+      "asked_at": null,
+      "confidence": 0.6,
+      "first_at": "2026-12-17T17:00:00-05:00",
+      "flagged": true,
+      "material": true,
+      "reason": "The quarterly results were released after the close; without clear earnings figures, the market may interpret the announcement as positive and continue the trend.",
+      "session": "2026-12-18",
+      "side": "LONG",
+      "ticker": "ENGH.TO",
+      "title": "Enghouse Releases Fourth Quarter and Year End Results",
+      "url": "https://www.newswire.ca/news-releases/enghouse-releases-fourth-quarter-and-year-end-results-849530061.html"
+     }
+    ],
+    "research_flag": {
+     "forward_from": "2026-12-09",
+     "record": {
+      "below": {
+       "calls": 176,
+       "mean": -0.258,
+       "right": 79
+      },
+      "clear": {
+       "calls": 154,
+       "mean": 0.605,
+       "right": 90
+      },
+      "first": {
+       "calls": 45,
+       "mean": 0.331,
+       "right": 26
+      },
+      "forward": {
+       "below": {
+        "calls": 37,
+        "mean": -0.163,
+        "right": 16
+       },
+       "clear": {
+        "calls": 27,
+        "mean": 0.562,
+        "right": 17
+       },
+       "first": {
+        "calls": 7,
+        "mean": 1.419,
+        "right": 6
+       },
+       "others": {
+        "calls": 20,
+        "mean": 0.261,
+        "right": 11
+       },
+       "sessions": 7,
+       "t": 1.17
+      },
+      "others": {
+       "calls": 109,
+       "mean": 0.718,
+       "right": 64
+      },
+      "sessions": 47,
+      "since": "2026-10-02",
+      "t": 3.06
+     },
+     "registration": "PREREGISTER_day160_newsdesk_bar.md",
+     "rule": "material and own confidence >= 0.60",
+     "version": "day160"
+    },
+    "sealed_at": "2026-12-18T09:31:27.060849-05:00",
+    "status": "PARTIAL",
+    "trade_list": {
+     "calls": [
+      "LONG ENGH.TO"
+     ],
+     "error": null,
+     "note": "The flagged calls alone: research_calls carries exactly these, and calls is empty.",
+     "rule": "material and own confidence >= 0.60",
+     "top2_by_confidence": {
+      "calls": [],
+      "flagged": 1,
+      "note": "Display only and not proven: the pair has not beaten the whole list on any test.",
+      "rule": "with 3 or more flagged calls, the two highest own confidences; equal confidences in alphabetical ticker order",
+      "tie": null,
+      "version": "day163e"
+     },
+     "version": "day163"
+    },
+    "verified_reads": [
+     {
+      "answered_at": "2026-12-18T09:31:27.060585-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-18T09:31:21.863930-05:00",
+      "confidence": 0.7,
+      "evidence_quote": "acquire PetroChina's 50% interest in the Grand Rapids Pipeline System (GRP), a highly contracted intra-Alberta crude oil pipeline system operated by South Bow",
+      "first_at": "2026-12-17T17:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If the acquisition price is considered too high or financing dilutive, the stock could fall.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Acquiring the remaining 50% of the Grand Rapids Pipeline consolidates control of a highly contracted asset, which should improve cash flow stability and could lead to cost synergies, making the stock attractive.",
+      "session": "2026-12-18",
+      "side": "LONG",
+      "ticker": "SOBO.TO",
+      "title": "South Bow to Acquire Remaining 50% Interest in Grand Rapids Pipeline System",
+      "url": "https://www.globenewswire.com/news-release/2026/12/17/3424098/0/en/south-bow-to-acquire-remaining-50-interest-in-grand-rapids-pipeline-system.html"
+     },
+     {
+      "answered_at": "2026-12-18T09:31:27.060585-05:00",
+      "arm": "full",
+      "asked_at": "2026-12-18T09:31:21.863930-05:00",
+      "confidence": 0.55,
+      "evidence_quote": "acquired 4,000,000 common shares (\"Common Shares\") of W2 Critical Minerals Corp.",
+      "first_at": "2026-12-18T08:00:00-05:00",
+      "invalid_at": null,
+      "invalidation": "If Agnico Eagle's share price opens lower and news is seen as value-accretive strategic diversification, short thesis would fail.",
+      "material": true,
+      "model": "deepseek-v4-pro",
+      "prompt_version": "news-desk-edition-v1",
+      "reason": "Agnico Eagle's C$1 million investment in W2 Critical Minerals is immaterial relative to its market cap and likely already reflected, but it signals a shift away from core operations, which could pressure shares.",
+      "session": "2026-12-18",
+      "side": "SHORT",
+      "ticker": "AEM.TO",
+      "title": "AGNICO EAGLE ANNOUNCES INVESTMENT IN W2 CRITICAL MINERALS CORP.",
+      "url": "https://www.newswire.ca/news-releases/agnico-eagle-announces-investment-in-w2-critical-minerals-corp--880796136.html"
+     }
+    ],
+    "window_end": "2026-12-18T09:30:00-05:00",
+    "window_start": "2026-12-17T16:00:00-05:00"
+   },
+   "top_two": {
+    "picks": [
+     {
+      "agreement": "Claude 0.38; council 2 of 4 endorse, 1 object",
+      "confidence": 0.38,
+      "invalid_at": null,
+      "reason": "CA: faded a +1.40% gap to close below vwap 15.83, rel_sector -1.96, sma50 -11.3%, rsi 35; WTI -1.03% pre-market adds pressure beyond the open.",
+      "side": "SHORT",
+      "ticker": "WCP.TO"
+     }
+    ],
+    "reason": "No long today: Claude's LONG FFH.TO (its own 0.40; council 0 of 4 endorse, 3 object) was below the quality floor (day-150: Claude 0.50 or higher, or two council members endorsing).",
+    "rule_version": "day144-claude-leads+day146-runs+day150-floor"
+   }
+  },
+  "session": "2026-12-18"
+ },
+ "schema_version": 1,
+ "session": "2026-12-18"
+}
