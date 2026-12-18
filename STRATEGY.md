@@ -6756,3 +6756,44 @@ by `fmp_checks.py --run`. Read `AUDIT_day163d_fmp_checks.md`; output
   * H1 could not be settled in under about ten years of results days.
   * H2 would need about 150 more sessions with a cross-listed call.
 * **Counts:** 82 rejections through day-163d; 5 adoptions.
+
+## Day-164: REJECTION #83 — the prior close against its VWAP, the council's "closed above VWAP" reading: null, powered
+
+Council lab item 25, registered 12-17 (`PREREGISTER_day164_vwap.md`), run once
+on 12-18 by `vwap_side.py --run` (counting 2aa8ec7, scoring 24794d4, both
+committed before any return). Read `AUDIT_day164_vwap.md`; summary
+`data/vwap_side_day164.json`. FMP fifteen-minute bars downloaded for the test,
+day-143's cache for the outcome, about 150 FMP calls for the live count; no
+model.
+* **The question.** On 12-17 the Top 2's SHORT ATD.TO rested on "Closed 83.80,
+  below VWAP 84.06 … may see continued distribution", and its LONG CLS.TO was
+  endorsed on "a close … above VWAP 323.56". 149 of 828 final votes since
+  11-25 cite the VWAP, 100 on the close's own side. Does a pick on the prior
+  close's side (LONG when d−1's last close sat above its VWAP, SHORT below;
+  `metrics.vwap`'s arithmetic on the complete 26-bar session) win from 09:45
+  to the close, against XIU?
+* **The population:** the 150 names, 2024-01 → 2026-10-29: 99,442 setups on
+  709 sessions (52% LONG), as registered; 98,870 scored.
+* **NULL, powered.**
+  * −0.013% a setup, t = −1.34, 49.7% right. The blocks split one and three
+    (+0.02, −0.05, −0.02, −0.00%).
+  * The legs disagree: LONG +0.004% (t = 0.24), SHORT −0.032% (t = −2.08).
+  * The placebo puts the setups below 99.8% of the draws (+0.003% ± 0.006%);
+    the mean, the blocks, the legs and the panels all fail REVERSES.
+  * The secondary panels, on the one-bar proxy, disagree: the list's ten years
+    +0.009% (its LONG leg +0.026%, t = 2.57, the survivor shape), the
+    point-in-time S&P 500 −0.003%.
+  * A planted 0.20% shows at t = 20.22; the smallest detectable effect is
+    0.028%.
+* **Beside it:**
+  * open → 09:45, before the entry, −0.006% (t = −0.77): nothing carries even
+    before the entry, as item 23;
+  * where the reading is strongest it leans the other way, below any bar: far
+    from the VWAP −0.100% (t = −2.30), on heavy volume −0.048% (t = −2.48);
+  * Claude's live nominations on the close's own side: 133, 78 right, +0.20%;
+    against it 46, 21 right, −0.46% (−0.22% without SHORT HUT.TO on 11-25).
+    Far too few to judge.
+* **So:** nothing live changes, and no pass-over or tie-break is proposed. The
+  prior close's side of its VWAP is a reason in neither direction after 09:45;
+  the members' prompts are not re-worded against this result.
+* **Counts:** 83 rejections through day-164; 5 adoptions.

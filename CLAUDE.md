@@ -1,5 +1,77 @@
 # Working notes for this repo
 
+## Day164b — lab item 25: NULL, rejection #83; 12-18's morning; why Part 6 had one call (2026-12-18)
+
+* **Lab item 25: NULL, rejection #83** (`AUDIT_day164_vwap.md`;
+  `vwap_side.py --run`, scoring 24794d4; `data/vwap_side_day164.json`; 36 s,
+  no model).
+  * A pick on the prior close's VWAP side (LONG after a close above d−1's
+    VWAP, SHORT below), 09:45 → close against XIU: −0.013% a setup over
+    98,870, t = −1.34, 49.7% right. The blocks split one and three; the legs
+    disagree (LONG +0.004%, SHORT −0.032%).
+  * The placebo puts the setups below 99.8% of draws that average +0.003%;
+    the other REVERSES legs fail.
+  * The secondary panels (the one-bar proxy) disagree: the list's ten years
+    +0.009% (its LONG leg t = 2.57, the survivor shape), the S&P 500 −0.003%.
+  * Powered: a planted 0.20% shows at t = 20.22 (smallest detectable 0.028%).
+  * Beside it:
+    * open → 09:45, before the entry, −0.006% (t = −0.77): nothing carries
+      even before the entry, as item 23;
+    * where the reading is strongest it leans the other way, below any bar:
+      far from the VWAP −0.100% (t = −2.30), heavy volume −0.048%;
+    * Claude's live nominations on the close's own side: 133, 78 right,
+      +0.20%; against it 46, 21 right, −0.46% (−0.22% without SHORT HUT.TO on
+      11-25). Far too few to judge.
+  * Nothing live changes; the members' prompts are not re-worded.
+* **Next lab step:** no free row is left again; the next slot proposes and
+  registers a new free item.
+* **12-18's morning was on time.** The machine restarted at about 08:12 ET
+  with the disk intact; the four keys matched the 11-26 fingerprints. The
+  08:12 pre-open desk recorded 4 calls, 1 material: LONG SOBO.TO 0.65
+  (e7fcdf1).
+
+  | Email | Sent (ET) | Gmail id | Note |
+  |---|---|---|---|
+  | Decision | 08:57 | `1a28971e48d9a2ca` | SHORT WCP.TO, no long; 1 release read |
+  | Open check | 09:31 | `1a28990ea268dc3c` | ★ LONG ENGH.TO, LONG RGSI.TO 0.65; SHORT AEM.TO, SHORT HMMC.TO, LONG LSPD.TO 0.60; KEEP WCP.TO |
+  | Report | 09:48 | `1a289a03ebb64b18` | 1/2 legs ABSTAINED, NEWS DESK PARTIAL |
+
+  * **The Top 2:** SHORT WCP.TO (Claude 0.38; 2 of 4 endorse, Gemini
+    objecting, so it stands on the floor's endorsement leg; no "wrong if").
+    * No long: Claude's LONG FFH.TO (0.40; 0 of 4, 3 object on the Muddy
+      Waters allegations) fell below the floor.
+    * The council's own choice: LONG BB.TO and SHORT WCN.TO, 4 of 4 each.
+  * Claude's desk (sealed 08:55:01) and ballot (08:56:49) came through
+    OpenRouter; the council sat with all four and no errors.
+  * The received HTML VERIFIED (edition `53839928ee2a…`, PARTIAL, 2 verified
+    reads across 21 candidate issuers: LONG SOBO.TO 0.70 featured, SHORT
+    AEM.TO 0.55); `report_matches_export` true; the audit exited 6 for the
+    status alone; one primary email in Sent.
+  * **Day-163e's first live morning:** one flagged call (LONG ENGH.TO 0.60),
+    so no pair. The email said "Fewer than 3 flagged calls today (1), so no
+    Top 2 pair, as on Catalyst"; the export carried
+    `trade_list.top2_by_confidence` with `calls` empty and `flagged` 1; the
+    audit printed `top2` [].
+  * Records 3c8b1ce (the job's own push, after one retry behind a DDA push),
+    d6afbb3 (report run) and a8b38da (open check). Page v66.
+* **The owner, just after 09:31:** "where the fuck is the email for early news
+  desk picks like yesterday?" The 09:31 open check had gone at 09:31:45, a
+  minute before. The reply gave its ★ list as well.
+* **The owner, at 10:00: "how come theres only one news desk pick today?"**
+  Told (descriptive):
+  * a quiet morning: 9 releases on liquid names, 5 of them routine (two
+    distribution estimates, TD's note redemption, CIBC's ranking,
+    Lightspeed's hire);
+  * the 09:32 read kept all five sides of the 09:20 read's ★ list but rated
+    four of them 0.52–0.55, under the 0.60 bar: RGSI 0.65 → 0.55, AEM 0.60 →
+    0.55, HMMC 0.60 → 0.53, LSPD 0.60 → 0.52 and routine. Both reads had the
+    same text: the title and the feed's summary for 8 of the 9 (one FMP copy);
+  * since October, 101 of the 129 calls flagged at 09:20 were flagged again at
+    09:32 (78%); today 1 of 5;
+  * the 09:32 list's median is 3 flagged calls; it had one or none on 9 of 52
+    sessions, today included.
+  * Nothing changes: neither read is shown to be more accurate.
+
 ## Day164 — lab item 25 registered: the prior close against its VWAP, the council's "closed above VWAP" reading (2026-12-17)
 
 * **Lab item 25 registered** (`PREREGISTER_day164_vwap.md`).
@@ -6178,8 +6250,8 @@ proxy**, never evidence of exact 09:46/15:59 execution. Preserve both records.
 
 ## Before touching anything, read STRATEGY.md
 
-It is the running record of every change tested — **82 rejections through
-day-163d (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
+It is the running record of every change tested — **83 rejections through
+day-164 (#64 the council veto, day-148; #65 the commodity nowcast; #66 the
 pre-open desk on history, day-151; #67 a name's intraday habit, day-152; #68
 the noon exit on the live picks, day-153; #69 the quality floor on Claude's
 past nominations, day-154; #70 the faded gap, day-155c; #71 and #72 the news
@@ -6189,7 +6261,8 @@ close at the 52-week extreme, day-158; #76 a risk-off morning and beta,
 day-159; #77 an RSI extreme at the prior close, day-161; #78 the close at
 the session's high or low, day-162; #79 a pick on the trend's own side,
 day-163; #80 the trade list out of sample and four refinements, #81 the 09:31
-entry, day-163c; #82 two FMP checks on the news desk's calls, day-163d);
+entry, day-163c; #82 two FMP checks on the news desk's calls, day-163d; #83
+the prior close against its VWAP, day-164);
 5 adoptions** (skipping the morning's widest-swinging names
 is the fifth adoption). On day-144 the owner switched adoptions #4 and #5 off, with the
 09:46 void, and made Claude's picks lead the Top 2: a decision, not a test. On
