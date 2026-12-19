@@ -355,6 +355,7 @@ def _compute(cfg_path=None, shadow=True, no_net=False, *, now=None,
         except Exception as exc:
             clock['eligible'] = False
             error('calendar_final_check',exc)
+    publication_delay = execution.publication_delay_sec(now)
     # Baseline ledger preserved separately; exact execution measurements live
     # in Store. A late report never creates a retrospectively chosen board.
     pub = {'picks':0,'pair':0,'already':False,'errors':[]}
@@ -365,6 +366,7 @@ def _compute(cfg_path=None, shadow=True, no_net=False, *, now=None,
                 errors.append({'layer':'baseline_publication','error':'PUBLISH_ERROR','detail':why})
         except Exception as exc:
             error('baseline_publication',exc)
+    pub['publication_delay_sec'] = publication_delay
     legs = execution.evaluate_legs(res,cfg,quotes,clock,shadow)
     from report_store import read_observations
     try:
@@ -689,6 +691,7 @@ def _compute(cfg_path=None, shadow=True, no_net=False, *, now=None,
     # and its tests are kept as the record (Day-90 contract).
     report = {'schema_version':2,'session':now.date().isoformat(),'generated_at':now.isoformat(),
               'provenance':{'code_commit':release,
+                            'publication_delay_sec':publication_delay,
                             'config_sha256':hashlib.sha256(encode(cfg).encode()).hexdigest(),
                             'r945_sha256':hashlib.sha256((ROOT/'r945.py').read_bytes()).hexdigest(),
                             'ledger_snapshot_sha256':ledger_hash,

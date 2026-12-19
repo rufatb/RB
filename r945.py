@@ -940,7 +940,19 @@ def run(cfg, workers=None, *, require_cache=False):
                  "cache_degraded": cache_degraded, "cache_fallbacks": cache_fallbacks,
                 "training_history": history_diagnostics}
     pcfg = cfg.get("pair") or {}
-    return {"now": now.isoformat(timespec="seconds"), "n_names": len(out),
+    # This historical comparison requires two extra fits. Keep it off the
+    # scheduled publication path unless explicitly enabled for research.
+    research = {}
+    if cfg.get("shadow_vp") is True and not too_early:
+        try:
+            import shadow_vp
+            research["shadow_vp"] = shadow_vp.compare(
+                hist_rows, out, min_p=min_p, groups=cfg.get("peer_groups"),
+                selector=pcfg.get("selector", "densest"),
+                legs_per_side=pcfg.get("legs_per_side", 2))
+        except Exception as exc:
+            research["shadow_vp"] = {"status": "ERROR", "error": type(exc).__name__}
+    return {**research, "now": now.isoformat(timespec="seconds"), "n_names": len(out),
             "longs": longs, "shorts": shorts, "excluded": excluded,
             "pair": pair_of_day(longs, shorts, cfg.get("peer_groups"),
                                 pcfg.get("selector", "densest"),
@@ -1444,7 +1456,7 @@ def publish(res: dict, cfg: dict, assessed_costs=None) -> dict:
     out["pair"] = len(pair_picks)
 
     picks = res["longs"] + res["shorts"]
-    if not picks or res.get("too_early"):
+    if res.get("too_early") or res.get("coverage_fail"):
         return out
     date = res["now"][:10]
     book_cap = (rcfg.get("account_equity", 0)
@@ -1463,6 +1475,27 @@ def publish(res: dict, cfg: dict, assessed_costs=None) -> dict:
         # traded a size the ledger does not score.
         out["restored"], out["restore_note"] = _restore_published(
             res, pair_picks, todays, book_cap)
+        return out
+
+    # A previous, fully evaluated zero-pick board is also final. Never
+    # append selections from a later run to its already recorded prices.
+    if any(r.get("date") == date for r in ledger.load_prints()):
+        out["already"] = True
+        return out
+    if (cfg.get("shadow_vp") is True and res["now"][11:16] == "09:46"
+            and (res.get("shadow_vp") or {}).get("status") == "OK"):
+        try:
+            import shadow_vp
+            out["shadow_vp_logged"] = shadow_vp.log(res["shadow_vp"], date)
+        except Exception as exc:
+            out["shadow_vp_error"] = type(exc).__name__
+    if not picks:
+        evaluated = res.get("evaluated") or []
+        if evaluated and res["now"][11:16] == "09:46":
+            try:
+                out["prints"] = ledger.append_universe_prints(evaluated, date)
+            except Exception as exc:
+                out["errors"].append(f"Universe prices could not be saved ({type(exc).__name__})")
         return out
 
     # MEASURE THE SPREAD AT PUBLISH, because it cannot be recovered later

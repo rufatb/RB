@@ -67,6 +67,15 @@ def test_it_pushes_the_record_it_writes():
         assert f in s, f"{f} is never staged — its rows would not travel"
 
 
+def test_missed_record_cannot_masquerade_as_an_already_published_board():
+    c = code()
+    check = c.index('grep -q "^$session," ledger.csv universe_prints.csv')
+    assert c.index('deliver_report.py') < check < c.index('no new record rows')
+    assert 'RECORD NOT WRITTEN' in c[check:]
+    assert 'exit 7' in c[check:c.index('no new record rows')]
+    assert 'exit 7' in c[c.index('log "record pushed"'):]
+
+
 def test_it_never_pushes_code_only_the_record():
     """An unattended job must not publish edits nobody has read."""
     c = code()

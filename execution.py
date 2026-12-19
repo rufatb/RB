@@ -12,6 +12,26 @@ from quotes import CORROBORATED, number, stamp
 ET = ZoneInfo('America/New_York')
 
 
+def publication_delay_sec(now):
+    """Seconds after the 09:46:00 ET publication window opens.
+
+    Negative before the window. Recorded into the frozen report's provenance
+    so exact-window studies can filter late records. Pure + testable.
+
+    Duck-types datetimes instead of isinstance: the wall-clock tests stub
+    `datetime.datetime` itself (subclass), and an isinstance check against the
+    patched module would reject the plain datetimes its astimezone() returns.
+    Naive datetimes still fail closed."""
+    if hasattr(now, 'tzinfo') and hasattr(now, 'astimezone') and hasattr(now, 'replace'):
+        if now.tzinfo is None or now.utcoffset() is None:
+            raise ValueError('naive publication clock')
+        now = now.astimezone(ET)
+    else:
+        now = stamp(now).astimezone(ET)
+    opens = now.replace(hour=9, minute=46, second=0, microsecond=0)
+    return (now - opens).total_seconds()
+
+
 def clock_status(now, calendar='TSX'):
     """Exchange calendar including holidays/early closes; fail closed if unknown."""
     import pandas_market_calendars as mcal

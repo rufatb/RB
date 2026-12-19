@@ -258,7 +258,15 @@ git add -- data/us_preopen_calls.csv 2>/dev/null
 # same "publish edits nobody has read" failure this job stages narrowly to
 # avoid. The snapshot is a record: forward collection cannot re-derive it.
 git add -- "$today_snap" 2>/dev/null
+# Preserve delivery claims and any other records even on a missing board.
+# Report an unrecorded morning to the scheduler only after the push.
+record_missing=0
+if ! grep -q "^$session," ledger.csv universe_prints.csv; then
+    record_missing=1
+    log "RECORD NOT WRITTEN — no selections or universe prices for $session"
+fi
 if git diff --cached --quiet; then
+    [ "$record_missing" -eq 0 ] || exit 7
     log "no new record rows (already published today) — nothing to push"
     [ "$provenance_clean" -eq 1 ] || exit 6
     exit 0
@@ -270,6 +278,7 @@ git commit -q -m "record: $(TZ=America/Toronto date +%F) board (automated 09:46 
 for attempt in 1 2 3 4; do
     if git push -q origin HEAD 2>&1; then
         log "record pushed"
+        [ "$record_missing" -eq 0 ] || exit 7
         [ "$provenance_clean" -eq 1 ] || exit 6
         exit 0
     fi
